@@ -108,8 +108,8 @@ struct FilmControlSettings: View {
             }
             Section(tr("Mouse", "鼠标")) {
                 bindings(mouse: true)
-                Text(tr("If Logi Options+ intercepts a button, assign it a keyboard shortcut below in the HoopWise profile.",
-                        "如果 Logi Options+ 接管了按钮，请在 HoopWise 配置中为它分配下方的快捷键。"))
+                Text(tr("If Logi Options+ intercepts a button, assign it a keyboard shortcut below in the Hoopsidian profile.",
+                        "如果 Logi Options+ 接管了按钮，请在 Hoopsidian 配置中为它分配下方的快捷键。"))
                     .font(.caption).foregroundStyle(.secondary)
             }
             Section(tr("Quick keys", "快捷键")) {

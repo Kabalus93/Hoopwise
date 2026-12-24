@@ -219,7 +219,7 @@ enum MacSelfTestAthletes {
         }
         check("bundle written and read back (\(file.count / 1024) KB, \(back.students.count) athletes, \(back.contracts.count) contracts)",
               back.students.map(\.id) == two.map(\.id) && back.contracts.count == bundle.contracts.count)
-        check("file name \(StudentTransferBundle.fileName())", StudentTransferBundle.fileName().hasPrefix("Hoopwise-Students-")
+        check("file name \(StudentTransferBundle.fileName())", StudentTransferBundle.fileName().hasPrefix("Hoopsidian-Students-")
               && StudentTransferBundle.fileName().hasSuffix(".hoopwise.json"))
         let count = data.students.count
         let result = data.importStudentBundle(back)

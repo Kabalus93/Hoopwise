@@ -282,7 +282,7 @@ struct StudentExportSheetMac: View {
             Divider()
             HStack {
                 Text(chosen.isEmpty ? tr("Pick at least one athlete. Profile photos and history are included.", "至少选一名学员。头像和历史记录会一起导出。")
-                                    : tr("Includes \(Self.summary(chosen, in: data)). Open it in HoopWise ▸ Import Athletes.", "包括 \(Self.summary(chosen, in: data))。在 HoopWise ▸ 导入学员 中打开。"))
+                                    : tr("Includes \(Self.summary(chosen, in: data)). Open it in Hoopsidian ▸ Import Athletes.", "包括 \(Self.summary(chosen, in: data))。在 Hoopsidian ▸ 导入学员 中打开。"))
                     .font(.caption).foregroundStyle(.secondary)
                     .accessibilityIdentifier("transfer.summary")
                 Spacer()
@@ -396,7 +396,7 @@ struct StudentImportSheetMac: View {
             ContentUnavailableView {
                 Label(tr("Choose an Export File", "选择导出文件"), systemImage: "tray.and.arrow.down")
             } description: {
-                Text(tr("A Hoopwise-Students-….hoopwise.json file from another coach's HoopWise.", "另一位教练的 HoopWise 导出的 Hoopwise-Students-….hoopwise.json 文件。"))
+                Text(tr("A Hoopsidian-Students-….hoopwise.json file from another coach's Hoopsidian.", "另一位教练的 Hoopsidian 导出的 Hoopsidian-Students-….hoopwise.json 文件。"))
             } actions: {
                 Button(tr("Choose a File…", "选择文件…")) { picking = true }
             }
@@ -409,12 +409,12 @@ struct StudentImportSheetMac: View {
         do {
             let parsed = try StudentTransferBundle.decode(Data(contentsOf: url))
             guard parsed.schemaVersion <= StudentTransferBundle.currentSchemaVersion else {
-                error = tr("This file was exported by a newer version of HoopWise.", "这个文件来自更新版本的 HoopWise。")
+                error = tr("This file was exported by a newer version of Hoopsidian.", "这个文件来自更新版本的 Hoopsidian。")
                 return
             }
             bundle = parsed; error = nil; result = nil
         } catch {
-            self.error = tr("Couldn't read this file. It may be damaged or not a HoopWise export.", "无法读取这个文件，可能已损坏或不是 HoopWise 导出文件。")
+            self.error = tr("Couldn't read this file. It may be damaged or not a Hoopsidian export.", "无法读取这个文件，可能已损坏或不是 Hoopsidian 导出文件。")
         }
     }
 

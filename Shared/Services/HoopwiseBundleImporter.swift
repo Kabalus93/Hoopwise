@@ -39,9 +39,9 @@ struct HoopwiseBundleImporter {
             case .fileNotFound(let url):
                 return "File not found at \(url.lastPathComponent)."
             case .invalidJSON:
-                return "This file isn't a valid Hoopwise bundle."
+                return "This file isn't a valid Hoopsidian bundle."
             case .unsupportedSchemaVersion(let found, let supported):
-                return "This bundle uses schema v\(found). Update Hoopwise to import (this build supports up to v\(supported))."
+                return "This bundle uses schema v\(found). Update Hoopsidian to import (this build supports up to v\(supported))."
             case .contentHashMismatch:
                 return "This file appears corrupted (content hash mismatch). Ask the sender to re-export and share again."
             case .alreadyImported(_, let importedAt, let sourceCoachName):

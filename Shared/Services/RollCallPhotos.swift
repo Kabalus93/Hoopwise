@@ -14,7 +14,7 @@ import AppKit
 /// Until now the photo was a compressed file in the app's Documents folder
 /// and the session's synced `attendancePhotoPath` named that file — so the
 /// iPad and the Mac saw a path to a file only the phone had. Now the photo
-/// goes into the coach's Photos library (album Photos › Hoopwise › Roll
+/// goes into the coach's Photos library (album Photos › Hoopsidian › Roll
 /// calls, like the media vault's athlete albums) and `attendancePhotoPath`
 /// holds a REFERENCE: the photo's iCloud Photos identifier (which every
 /// device turns back into its own photo, as the vault does), the identifier

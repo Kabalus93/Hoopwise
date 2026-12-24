@@ -249,7 +249,7 @@ struct HoopwiseBundleExporter {
     }
 
     /// Builds the bundle on demand and writes it to a temp file with a
-    /// human-readable name like `Hoopwise-2026-05-09.hoopwise`. Returns the
+    /// human-readable name like `Hoopsidian-2026-05-09.hoopwise`. Returns the
     /// URL — caller hands it to the iOS share sheet.
     func exportToTempFile() throws -> URL {
         let bundle = try buildBundle()
@@ -581,7 +581,7 @@ struct HoopwiseBundleExporter {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
         let dateString = formatter.string(from: bundle.manifest.exportedAt)
-        let fileName = "Hoopwise-\(dateString).hoopwise"
+        let fileName = "Hoopsidian-\(dateString).hoopwise"
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
 
         do {

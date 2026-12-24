@@ -4,7 +4,7 @@ import Foundation
 // delete from hoopwise footage … it feels like once added it's sealed in. I
 // can only do it one media at the time"). Pure: what a removal takes and how
 // it is put back. REMOVE NEVER DELETES FROM PHOTOS — the footage stays in the
-// library; Hoopwise only forgets it (his answer: "remove"). A highlight's
+// library; Hoopsidian only forgets it (his answer: "remove"). A highlight's
 // STAT is left alone unless the coach asks for it to go too (the default
 // keeps it — GameHighlights.stats says which stats a highlight stands for).
 

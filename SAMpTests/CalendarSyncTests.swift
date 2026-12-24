@@ -1,7 +1,7 @@
 import XCTest
 @testable import Hoopwise
 
-/// What Hoopwise writes to Apple Calendar: the right sessions, matched to
+/// What Hoopsidian writes to Apple Calendar: the right sessions, matched to
 /// existing events by their hoopwise:// URL, never duplicated.
 @MainActor
 final class CalendarSyncTests: XCTestCase {

@@ -148,7 +148,7 @@ struct ProfileSettings: View {
 
     private func accept(_ data: Data?) -> Bool {
         guard let data, let image = NSImage(data: data), let jpeg = image.jpegData(compressionQuality: 0.85) else {
-            photoProblem = tr("That file is not a picture HoopWise can use.", "这个文件不是可用的图片。")
+            photoProblem = tr("That file is not a picture Hoopsidian can use.", "这个文件不是可用的图片。")
             return false
         }
         photoProblem = nil

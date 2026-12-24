@@ -15,7 +15,7 @@ import MultipeerConnectivity
 //      its camera; the game's setup opens here, and its Start starts the
 //      camera). One line under them says what is linked (→ the camera panel).
 //   2. GAME FILM (+ imports from Photos or Files) — every video of the game,
-//      recorded with Hoopwise or imported; a tap opens it (cut, credit
+//      recorded with Hoopsidian or imported; a tap opens it (cut, credit
 //      players); Score · Continue · Edit scores a game from it.
 //   3. SESSION PHOTOS AND VIDEOS — GAME HIGHLIGHTS (every player's
 //      highlights stitched into one reel) and PLAYER HIGHLIGHTS (a player's
@@ -272,8 +272,8 @@ struct SessionMediaTab: View {
                     }
                 }
                 if films.isEmpty {
-                    Text(isChinese ? "用 Hoopwise 录的比赛会出现在这里；随手拍的视频用 + 导入，就能在这里记分。"
-                                   : "Games filmed with Hoopwise appear here. Import any other video of the game with + to score it here.")
+                    Text(isChinese ? "用 Hoopsidian 录的比赛会出现在这里；随手拍的视频用 + 导入，就能在这里记分。"
+                                   : "Games filmed with Hoopsidian appear here. Import any other video of the game with + to score it here.")
                         .font(.caption).foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(14)
@@ -355,7 +355,7 @@ struct SessionMediaTab: View {
         .padding(.horizontal, 12).padding(.vertical, 10)
     }
 
-    /// "Gimbal · iPhone 17" for a film Hoopwise recorded, "Imported video"
+    /// "Gimbal · iPhone 17" for a film Hoopsidian recorded, "Imported video"
     /// for one brought in.
     private func filmTitle(_ film: StudyFilm) -> String {
         guard let info = film.game, info.sequence == nil else { return film.title }

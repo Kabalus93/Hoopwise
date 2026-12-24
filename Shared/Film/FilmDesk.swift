@@ -1,7 +1,7 @@
 import SwiftUI
 
 // THE FILM DESK — Film Study as one screen (17 Dec 2026, Luther's mockup
-// "HoopWise Film: visual guide and page wiring", Direction B). The picture
+// "Hoopsidian Film: visual guide and page wiring", Direction B). The picture
 // fills the window; dark glass controls float over it and stay while it plays;
 // one dock at the bottom centre; one strip under it. Step 1 of 7: the shell —
 // picture, top bar, the dock (play, time, speed) and the strip as a whole-film

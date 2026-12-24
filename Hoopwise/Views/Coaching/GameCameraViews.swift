@@ -505,8 +505,8 @@ struct GameCameraPanel: View {
                         Label(isChinese ? "比赛相机设置" : "Game Camera settings", systemImage: "gearshape")
                     }
                 } footer: {
-                    Text(isChinese ? "别人的手机：扫码后用 Hoopwise 拍摄，录像不进对方的“照片”，传到这台 iPad 后在对方手机上删除。"
-                                   : "Someone else's phone scans the code and films with Hoopwise. Its film never goes into their Photos: it comes to this iPad, then it is deleted there.")
+                    Text(isChinese ? "别人的手机：扫码后用 Hoopsidian 拍摄，录像不进对方的“照片”，传到这台 iPad 后在对方手机上删除。"
+                                   : "Someone else's phone scans the code and films with Hoopsidian. Its film never goes into their Photos: it comes to this iPad, then it is deleted there.")
                 }
             }
             .navigationTitle(isChinese ? "比赛相机" : "Game Camera")
@@ -554,8 +554,8 @@ struct GameCameraPanel: View {
                     ProgressView(value: sending) { Text(isChinese ? "对方正在发送录像" : "Their film is on its way") }
                 }
                 if camera.isGuest, let unsent = status.unsent, unsent > 0, camera.receiving == nil {
-                    Text(isChinese ? "对方手机上还有 \(unsent) 段录像没发来：请靠近，并保持两边都打开 Hoopwise。"
-                                   : "\(unsent) film\(unsent == 1 ? "" : "s") still on their phone — stay close with Hoopwise open on both.")
+                    Text(isChinese ? "对方手机上还有 \(unsent) 段录像没发来：请靠近，并保持两边都打开 Hoopsidian。"
+                                   : "\(unsent) film\(unsent == 1 ? "" : "s") still on their phone — stay close with Hoopsidian open on both.")
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 if let warning = status.warning { Text(warning).foregroundStyle(.orange) }

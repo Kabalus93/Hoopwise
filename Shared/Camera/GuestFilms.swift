@@ -10,7 +10,7 @@ import Foundation
 // · GuestOffers (the coach's iPad): films a guest said it recorded and that
 //   have not been filed yet — so a film that arrives later another way
 //   (AirDrop into Photos) is still filed with the right timing.
-// · GuestFilmStore (the guest's phone): its recordings in Hoopwise's own
+// · GuestFilmStore (the guest's phone): its recordings in Hoopsidian's own
 //   folder until the coach's iPad confirms it filed them; deleted after
 //   7 days if they never reach it.
 

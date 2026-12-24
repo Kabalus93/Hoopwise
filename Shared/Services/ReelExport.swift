@@ -315,7 +315,7 @@ enum ReelExport {
         videoLayer.add(animation, forKey: "zoom")
     }
 
-    /// Puts a video into Photos (Hoopwise › <album>); its local identifier.
+    /// Puts a video into Photos (Hoopsidian › <album>); its local identifier.
     static func saveToPhotos(_ url: URL, album: String) async -> String? {
         let ids = await VaultFileImport.importIntoPhotos([url])
         guard let id = ids.first else { return nil }

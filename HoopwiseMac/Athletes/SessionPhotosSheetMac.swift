@@ -79,8 +79,8 @@ struct SessionPhotosSheetMac: View {
             ContentUnavailableView {
                 Label(tr("Photos Access Needed", "需要访问照片"), systemImage: "photo.on.rectangle")
             } description: {
-                Text(tr("HoopWise reads the photos shot during this session; they stay in your Photos library.",
-                        "HoopWise 读取这节课期间拍的照片，照片本身留在“照片”App 中。"))
+                Text(tr("Hoopsidian reads the photos shot during this session; they stay in your Photos library.",
+                        "Hoopsidian 读取这节课期间拍的照片，照片本身留在“照片”App 中。"))
             } actions: {
                 Button(tr("Allow Access", "允许访问")) { Task { await load(asking: true) } }.buttonStyle(.borderedProminent)
             }

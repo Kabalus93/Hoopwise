@@ -60,7 +60,7 @@ struct GuideProgramCard: View {
                 following(guide, pathway)
             } else {
                 Text(zh ? "按训练指南安排这个班：路径的各阶段会填好每节课的计划。"
-                        : "Plan this class from the HoopWise Guide: its pathway's phases fill each session's plan.")
+                        : "Plan this class from the Hoopsidian Guide: its pathway's phases fill each session's plan.")
                     .font(.subheadline).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Button { choosing = true } label: {

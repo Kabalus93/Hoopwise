@@ -1,7 +1,7 @@
 import Foundation
 
 // TRACKED SHOOTING DRILLS (20 Nov 2026, Luther: "drills that are part of
-// Hoopwise — if added to a session it appears as an add-on in the plan with a
+// Hoopsidian — if added to a session it appears as an add-on in the plan with a
 // functioning mechanism … track the makes from each spot … any type of
 // session … made vs miss or made in a set amount of time … add to athletes
 // and make it part of the bigger picture student eval").

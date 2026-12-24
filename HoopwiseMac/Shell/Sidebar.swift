@@ -39,7 +39,7 @@ struct Sidebar: View {
             Image(nsImage:NSApplication.shared.applicationIconImage)
                 .resizable().interpolation(.high).frame(width:33,height:33)
                 .accessibilityHidden(true)
-            Text("HoopWise").font(.system(size:16,weight:.bold,design:.rounded)).tracking(-0.4)
+            Text("Hoopsidian").font(.system(size:16,weight:.bold,design:.rounded)).tracking(-0.4)
             Spacer()
             Button { model.paletteShown = true } label: {
                 HStack(spacing:4) {

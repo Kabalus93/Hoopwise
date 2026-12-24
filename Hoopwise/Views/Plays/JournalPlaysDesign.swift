@@ -1,8 +1,8 @@
 import SwiftUI
 
-// HoopWise Journal's design tokens and components, as the Plays screens use
+// Hoopsidian Journal's design tokens and components, as the Plays screens use
 // them (Luther, November 2026: the Journal's Plays tab, taken as is). The
-// J prefix keeps them apart from Hoopwise's own Theme; the values are the
+// J prefix keeps them apart from Hoopsidian's own Theme; the values are the
 // Journal's, unchanged.
 
 /// The primary card: glass, radius 16, standard padding, no shadow.

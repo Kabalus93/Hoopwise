@@ -196,7 +196,7 @@ struct PlaySheetTests {
     }
 
     /// Luther's club sheet ("Reacción a balón interior"), redrawn in
-    /// HoopWise with the same positions, lines and words, to compare the
+    /// Hoopsidian with the same positions, lines and words, to compare the
     /// two side by side. TEST_RUNNER_HOOPWISE_RENDER_PLAYSHEET=1 writes
     /// club-sheet.pdf / .png beside hub-sheet.
     @MainActor

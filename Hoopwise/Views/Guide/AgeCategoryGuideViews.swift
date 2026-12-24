@@ -283,7 +283,7 @@ struct AgeCategoryScreen: View {
                             skills(age: age)
                             classes(age: age)
                     } else {
-                        Text(zhGuide ? "训练指南还没有这个年龄组的规则。" : "The HoopWise Guide has no rules for this age yet.")
+                        Text(zhGuide ? "训练指南还没有这个年龄组的规则。" : "The Hoopsidian Guide has no rules for this age yet.")
                             .foregroundStyle(.secondary).guideCard()
                     }
                 }

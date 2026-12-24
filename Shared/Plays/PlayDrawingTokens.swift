@@ -7,7 +7,7 @@ import AppKit
 
 // The play drawings' tokens (moved from Hoopwise/Views/Plays/
 // JournalPlaysDesign.swift, 14 Dec 2026, so the native Mac draws a court with
-// the same colours as the iPhone and iPad). HoopWise Journal's values,
+// the same colours as the iPhone and iPad). Hoopsidian Journal's values,
 // unchanged; on iOS every expression is the one it was.
 
 enum JSpacing {

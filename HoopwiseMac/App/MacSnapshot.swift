@@ -3,7 +3,7 @@ import AppKit
 
 /// Draws every visible window of the app (title bar and toolbar included)
 /// into ~/HoopwiseEvidence/<name>-<n>.png — evidence screenshots for the
-/// native rebuild without screen recording or bringing HoopWise forward.
+/// native rebuild without screen recording or bringing Hoopsidian forward.
 @MainActor
 enum MacSnapshot {
     static func write(name: String) {

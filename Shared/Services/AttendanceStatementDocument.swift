@@ -188,7 +188,7 @@ enum AttendanceStatementDocument {
         var kind = PDFTextStyle(font: PDFFont.bilingual(size: 9), color: secondary)
         kind.alignment = .right
         let band = doc.reserve(height: 14)
-        drawInRect(doc, band, "HOOPWISE", wordmark)
+        drawInRect(doc, band, "HOOPSIDIAN", wordmark)
         drawInRect(doc, band, "出勤结算单 · Attendance Statement", kind)
 
         doc.spacer(22)

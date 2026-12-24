@@ -1,7 +1,7 @@
 import Foundation
 
 // THE XBOTGO CHAMELEON (16–17 Dec 2026, Luther: "is there any way it can be
-// integrated and made to work with Hoopwise?"). An AI tracking gimbal for a
+// integrated and made to work with Hoopsidian?"). An AI tracking gimbal for a
 // phone. XbotGo publishes no SDK; this is its Bluetooth LE protocol as read
 // from a capture of its own app (the iPhone's Bluetooth logging profile) and
 // then replayed from the Mac:
@@ -18,7 +18,7 @@ import Foundation
 //   sees the play ("FIN:x1146 y811 … YawErr-133 … Ctrl:X-50 Y273 zoomSz0") in
 //   a 2560 × 1440 picture — and "SDKStop" when switched off.
 // · "Track me" is the other way round: the PHONE steers, streaming pan
-//   commands about 9 times a second. That stream is how Hoopwise aims it by
+//   commands about 9 times a second. That stream is how Hoopsidian aims it by
 //   hand (the XbotGo app has no manual control).
 //
 // ONLY COMMANDS SEEN IN THE CAPTURE ARE EVER SENT. Unknown bytes written to a

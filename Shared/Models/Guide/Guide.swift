@@ -1,6 +1,6 @@
 import Foundation
 
-// MARK: - The HoopWise Guide (1 Dec 2026, Luther)
+// MARK: - The Hoopsidian Guide (1 Dec 2026, Luther)
 //
 // A training curriculum: one skill ladder (eight areas × eight stages, from
 // the USA Basketball curriculum), age rules with three tracks per age (C

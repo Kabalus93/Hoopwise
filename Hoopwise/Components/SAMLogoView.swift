@@ -1,7 +1,7 @@
 import SwiftUI
 
-// MARK: - Hoopwise Logo View
-/// The official Hoopwise app logo - uses the actual logo image asset
+// MARK: - Hoopsidian Logo View
+/// The official Hoopsidian app logo - uses the actual logo image asset
 /// Falls back to programmatic rendering if image is not available
 struct HoopwiseLogoView: View {
     var size: CGFloat = 100
@@ -49,7 +49,7 @@ struct HoopwiseLogoView: View {
                 .fill(
                     LinearGradient(
                         colors: [
-                            Color(red: 0.95, green: 0.45, blue: 0.25), // Hoopwise Orange
+                            Color(red: 0.95, green: 0.45, blue: 0.25), // Hoopsidian Orange
                             Color(red: 0.85, green: 0.35, blue: 0.20)  // Darker orange
                         ],
                         startPoint: .topLeading,
@@ -229,7 +229,7 @@ struct HoopwiseLogoWithText: View {
             HoopwiseLogoView(size: logoSize)
             
             VStack(spacing: 2) {
-                Text("Hoopwise")
+                Text("Hoopsidian")
                     .font(.system(size: logoSize * 0.35, weight: .bold, design: .rounded))
                     .foregroundColor(.primary)
                     .tracking(logoSize * 0.05)

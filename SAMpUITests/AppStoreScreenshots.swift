@@ -6,7 +6,7 @@ import XCTest
 /// HOOPWISE_SCREENSHOTS=1, so ⌘U never runs it:
 ///
 ///   TEST_RUNNER_HOOPWISE_SCREENSHOTS=1 TEST_RUNNER_HOOPWISE_LANG=en \
-///   xcodebuild test-without-building … -only-testing:HoopwiseUITests/AppStoreScreenshots
+///   xcodebuild test-without-building … -only-testing:HoopsidianUITests/AppStoreScreenshots
 ///
 /// Each screen is a kept attachment named NN-name; pull them out of the
 /// .xcresult with `xcrun xcresulttool export attachments`.

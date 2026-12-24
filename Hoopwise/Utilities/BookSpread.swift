@@ -2,11 +2,11 @@ import SwiftUI
 import os
 
 /// AN OPEN iPHONE DUO (12 December 2026, Luther: "the duo version of
-/// Hoopwise … not just an adaptation but a conscious effort").
+/// Hoopsidian … not just an adaptation but a conscious effort").
 ///
-/// Folded, the Duo's outer screen (466 × 678 pt) is a phone and Hoopwise is
+/// Folded, the Duo's outer screen (466 × 678 pt) is a phone and Hoopsidian is
 /// the phone app. Open, its inner screen is 951 × 669 pt — wider than tall,
-/// SHORT, and folded like a book down the middle. Hoopwise lays a page out as
+/// SHORT, and folded like a book down the middle. Hoopsidian lays a page out as
 /// a SPREAD there: one page each side of the fold, nothing important lying
 /// across it, headers kept low because height is the scarce side.
 ///

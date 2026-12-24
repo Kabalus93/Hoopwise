@@ -497,7 +497,7 @@ enum SpotlightIndex {
     }
     #endif
 
-    /// Empties HoopWise's part of Spotlight (the switch turned off).
+    /// Empties Hoopsidian's part of Spotlight (the switch turned off).
     static func clear() async {
         try? await index.deleteAllSearchableItems()
         await deleteEntityEntries()

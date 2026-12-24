@@ -11,9 +11,9 @@ import Vision
 // GameCameraController.swift and Shared/Camera/GuestFilms.swift say how).
 // · GuestInvitationSheet — the iPad shows a QR code for the session.
 // · GuestCameraLauncher — a scanned code (`hoopwise://camera/join?…`, from the
-//   iPhone's own Camera or Hoopwise's "Film for a coach") opens
+//   iPhone's own Camera or Hoopsidian's "Film for a coach") opens
 //   GuestCameraScreen ABOVE everything — onboarding included: a parent who
-//   installed Hoopwise to film a game never has to set it up.
+//   installed Hoopsidian to film a game never has to set it up.
 // · GuestCameraScreen — films for the coach; the film is sent to the iPad,
 //   then deleted here; never in this phone's Photos.
 // · AddGameFilmSheet — the iPad files a film from its Photos (a guest's film
@@ -64,9 +64,9 @@ struct GuestInvitationSheet: View {
                         .accessibilityIdentifier("gameCamera.guest.qr")
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    row("1", isChinese ? "对方需要装好 Hoopwise（目前通过 TestFlight）。" : "They need Hoopwise installed (TestFlight for now).")
-                    row("2", isChinese ? "扫码后点“在 Hoopwise 中打开”。也可以在 Hoopwise 里选“帮教练录像”再扫。"
-                                       : "Scan, then tap Open in Hoopwise — or in Hoopwise, Film for a coach.")
+                    row("1", isChinese ? "对方需要装好 Hoopsidian（目前通过 TestFlight）。" : "They need Hoopsidian installed (TestFlight for now).")
+                    row("2", isChinese ? "扫码后点“在 Hoopsidian 中打开”。也可以在 Hoopsidian 里选“帮教练录像”再扫。"
+                                       : "Scan, then tap Open in Hoopsidian — or in Hoopsidian, Film for a coach.")
                     row("3", isChinese ? "比赛开始时它会和其他相机一起自动录像。" : "It starts and stops with your other cameras.")
                     row("4", isChinese ? "录像不会进对方的“照片”：结束后传到这台 iPad，再从对方手机上删除。"
                                        : "The film never goes into their Photos: afterwards it comes to this iPad, then it is deleted there.")
@@ -208,7 +208,7 @@ struct GuestCameraScreen: View {
                 Text(isChinese ? "正在发给教练的 iPad · \(Int((sending * 100).rounded()))%" : "Sending to the coach's iPad · \(Int((sending * 100).rounded()))%")
                     .font(.subheadline.weight(.semibold))
                 ProgressView(value: sending).tint(.white)
-                Text(isChinese ? "两边都保持打开 Hoopwise，并靠近一点。" : "Keep Hoopwise open on both, and stay close.")
+                Text(isChinese ? "两边都保持打开 Hoopsidian，并靠近一点。" : "Keep Hoopsidian open on both, and stay close.")
                     .font(.caption).foregroundStyle(.white.opacity(0.8))
             }
             .padding(14)
@@ -304,7 +304,7 @@ struct GuestCameraScreen: View {
     }
 }
 
-// MARK: - Scanning the code inside Hoopwise
+// MARK: - Scanning the code inside Hoopsidian
 
 /// "Film for a coach": scans the iPad's code with the camera.
 struct GuestCodeScanner: View {
@@ -317,7 +317,7 @@ struct GuestCodeScanner: View {
                 if DataScannerViewController.isSupported && DataScannerViewController.isAvailable {
                     QRScannerView { text in
                         guard let url = URL(string: text), GuestJoin(url: url) != nil else {
-                            problem = isChinese ? "这不是 Hoopwise 比赛相机的码" : "That is not a Hoopwise game camera code"
+                            problem = isChinese ? "这不是 Hoopsidian 比赛相机的码" : "That is not a Hoopsidian game camera code"
                             return
                         }
                         dismiss()

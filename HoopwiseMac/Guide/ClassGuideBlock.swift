@@ -38,7 +38,7 @@ struct ClassGuideBlock: View {
                 if let guide, let pathway = Guide.shared.pathway(age: guide.age, track: guide.track) {
                     following(guide, pathway)
                 } else {
-                    Text(tr("Plan this class from the HoopWise Guide: its pathway's phases fill each session's plan.",
+                    Text(tr("Plan this class from the Hoopsidian Guide: its pathway's phases fill each session's plan.",
                             "按训练指南安排这个班：路径的各阶段会填好每节课的计划。"))
                         .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     Button(tr("Follow the Guide…", "按指南上课…")) { choosing = true }

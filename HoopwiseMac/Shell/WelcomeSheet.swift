@@ -2,7 +2,7 @@ import SwiftUI
 import PhotosUI
 
 // FIRST RUN (LEDGER ONB-001, APP-002; the iPhone's OnboardingView): "Welcome to
-// HoopWise" — your photo (from Photos or a file) and your name, Continue. On
+// Hoopsidian" — your photo (from Photos or a file) and your name, Continue. On
 // the Mac it opens only when nothing says who the coach is yet: a coach whose
 // name already came over from iCloud is welcomed silently (the flag is set).
 
@@ -34,7 +34,7 @@ struct WelcomeSheet: View {
     var body: some View {
         VStack(spacing: 18) {
             VStack(spacing: 6) {
-                Text(tr("Welcome to HoopWise", "欢迎来到 HoopWise")).font(.system(size: 28, weight: .bold))
+                Text(tr("Welcome to Hoopsidian", "欢迎来到 Hoopsidian")).font(.system(size: 28, weight: .bold))
                 Text(tr("Tell us your name to get started", "请输入您的姓名")).foregroundStyle(.secondary)
             }
             Menu {

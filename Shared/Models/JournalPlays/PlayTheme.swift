@@ -3,10 +3,10 @@ import Observation
 
 // PLAY DRAWING THEMES (7 Dec 2026, Luther: "add this style to hoopwise play
 // editor as a theme that can be picked in the play editor setting / coach
-// board. one would be original Hoopwise style and the other be this style
+// board. one would be original Hoopsidian style and the other be this style
 // let's call it classic").
 //
-// HoopWise — the app's own look: players in blue rings, dashed circles where
+// Hoopsidian — the app's own look: players in blue rings, dashed circles where
 //   they end up, ink lines, zigzag dribbles, the court in soft lines that
 //   follow light and dark.
 // Classic — a club coaching sheet's look (his "Reacción a balón interior"
@@ -18,7 +18,7 @@ import Observation
 // One choice for the device (UserDefaults `plays.theme`), read by every
 // court a play is drawn on: the editor, the Coach board, drill drawings, the
 // play page and its playback, thumbnails, the Home card. A printed play sheet
-// chooses its own style (Classic unless the coach picks HoopWise).
+// chooses its own style (Classic unless the coach picks Hoopsidian).
 enum PlayTheme: String, CaseIterable, Identifiable, Sendable {
     case hoopwise, classic
 
@@ -27,7 +27,7 @@ enum PlayTheme: String, CaseIterable, Identifiable, Sendable {
     /// Name (through jp — see JournalPlayStringsAdded).
     var label: JPString {
         switch self {
-        case .hoopwise: "HoopWise"
+        case .hoopwise: "Hoopsidian"
         case .classic: "Classic"
         }
     }
@@ -56,7 +56,7 @@ final class PlayThemeStore {
     }
 }
 
-/// "Style ▸ HoopWise / Classic" — the same menu in the editor's top bar, the
+/// "Style ▸ Hoopsidian / Classic" — the same menu in the editor's top bar, the
 /// Coach board, the play page and the Plays library.
 struct PlayThemeMenu: View {
     var compactLabel = false

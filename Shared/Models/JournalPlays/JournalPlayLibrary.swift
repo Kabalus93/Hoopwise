@@ -89,7 +89,7 @@ enum JournalPlayLibrary {
         return added
     }
 
-    /// Hoopwise syncs plays through iCloud, which the Journal did not. A
+    /// Hoopsidian syncs plays through iCloud, which the Journal did not. A
     /// phone reinstalled (or a second phone) seeds before CloudKit has brought
     /// the library back, so the same starter can arrive twice. Keep the
     /// OLDEST copy of each starter (the one other devices already have) and

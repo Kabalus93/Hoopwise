@@ -31,7 +31,7 @@ struct OnboardingView: View {
             Spacer(minLength: 24)
 
             VStack(spacing: 8) {
-                Text(isChinese ? "欢迎来到 Hoopwise" : "Welcome to Hoopwise")
+                Text(isChinese ? "欢迎来到 Hoopsidian" : "Welcome to Hoopsidian")
                     .font(.system(size: 28, weight: .bold))
                 Text(isChinese ? "请输入您的姓名" : "Tell us your name to get started")
                     .font(.system(size: 15))
@@ -86,7 +86,7 @@ struct OnboardingView: View {
             Spacer()
 
             #if os(iOS)
-            // Someone who installed Hoopwise only to film a game for a coach
+            // Someone who installed Hoopsidian only to film a game for a coach
             // never has to set it up.
             Button {
                 scanningCameraCode = true

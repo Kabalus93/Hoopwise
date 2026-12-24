@@ -14,7 +14,7 @@ import SwiftUI
 ///   · days, time and length were three screens for one answer;
 ///   · the questions were in English only.
 /// Now the steps follow the kind of class (`steps`), the weekly schedule is one
-/// screen, and the last question is HOW THE CLASS IS PLANNED: the HoopWise
+/// screen, and the last question is HOW THE CLASS IS PLANNED: the Hoopsidian
 /// Guide (recommended when the age has a programme — level C · B · A, suggested
 /// from the chosen athletes' evaluations), phases laid out by the cycle
 /// planner with a first plan for every session, or session by session.
@@ -476,8 +476,8 @@ struct AddProgramOnboardingView: View {
 
                 if !isPrivate, programType != .clinic {
                     Label(guideAge(for: ageGroup) != nil
-                          ? (isChinese ? "训练指南有 \(ageGroup.rawValue) 的课程（C · B · A 三个级别）。" : "The HoopWise Guide has a programme for \(ageGroup.rawValue), at three levels (C · B · A).")
-                          : (isChinese ? "训练指南还没有 \(ageGroup.rawValue) 的课程。" : "The HoopWise Guide has no programme for \(ageGroup.rawValue) yet."),
+                          ? (isChinese ? "训练指南有 \(ageGroup.rawValue) 的课程（C · B · A 三个级别）。" : "The Hoopsidian Guide has a programme for \(ageGroup.rawValue), at three levels (C · B · A).")
+                          : (isChinese ? "训练指南还没有 \(ageGroup.rawValue) 的课程。" : "The Hoopsidian Guide has no programme for \(ageGroup.rawValue) yet."),
                           systemImage: "point.topleft.down.to.point.bottomright.curvepath")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
@@ -811,7 +811,7 @@ struct AddProgramOnboardingView: View {
                 VStack(spacing: 12) {
                     if let age {
                         choiceCard(icon: "point.topleft.down.to.point.bottomright.curvepath",
-                                   title: isChinese ? "按训练指南上课" : "Follow the HoopWise Guide",
+                                   title: isChinese ? "按训练指南上课" : "Follow the Hoopsidian Guide",
                                    detail: isChinese
                                     ? "\(age) 的成文课程：四个阶段，每阶段 \(perPhase) 节课。每节课的热身、技能和比赛都已排好，全组做到了再往下走。"
                                     : "A written programme for \(age): four phases of \(perPhase) sessions. Every session comes planned — warm-up, skills, game — and moves on when the group is ready.",

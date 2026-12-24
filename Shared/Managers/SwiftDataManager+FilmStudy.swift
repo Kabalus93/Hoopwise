@@ -134,7 +134,7 @@ extension SwiftDataManager {
         }
     }
 
-    /// Exports the cut as a new video in Photos › Hoopwise › <athlete>, files
+    /// Exports the cut as a new video in Photos › Hoopsidian › <athlete>, files
     /// it in the athlete's media and remembers it on the tag.
     private func makeCopy(of cut: FilmCut, film: StudyFilm, for tag: FilmTag) {
         guard let athleteId = tag.uuid else { return }
@@ -172,7 +172,7 @@ extension SwiftDataManager {
 }
 
 /// An athlete's copy of a cut: the part of the film exported as a new video
-/// in Photos (Hoopwise › <athlete>), the film itself untouched.
+/// in Photos (Hoopsidian › <athlete>), the film itself untouched.
 @MainActor
 enum FilmCopy {
     static func make(from media: VaultPhoto, start: Double, end: Double, album: String) async -> VaultPhoto? {

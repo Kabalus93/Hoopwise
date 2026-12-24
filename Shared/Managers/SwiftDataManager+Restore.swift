@@ -22,8 +22,8 @@ extension SwiftDataManager {
         setFilm(snapshot.id) { $0 = snapshot }
     }
 
-    /// Removes a film from Hoopwise and hands back what Undo needs. The video
-    /// stays in Photos (or iCloud Drive › Hoopwise › Game Film).
+    /// Removes a film from Hoopsidian and hands back what Undo needs. The video
+    /// stays in Photos (or iCloud Drive › Hoopsidian › Game Film).
     @discardableResult
     func removeFilm(_ id: UUID) -> StudyFilm? {
         guard let film = studyFilm(id) else { return nil }

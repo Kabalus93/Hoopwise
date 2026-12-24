@@ -3,7 +3,7 @@ import SwiftData
 import Testing
 @testable import Hoopwise
 
-/// The Journal's Plays tests run on Hoopwise's one in-memory test store
+/// The Journal's Plays tests run on Hoopsidian's one in-memory test store
 /// (CLAUDE.md: one container per test process, no CloudKit), wiped of plays
 /// before each test. Serialized because they share it.
 @MainActor
@@ -57,7 +57,7 @@ struct JournalPlayModelTests {
     }
 }
 
-/// The Plays strings follow Hoopwise's in-app language, not the system's.
+/// The Plays strings follow Hoopsidian's in-app language, not the system's.
 @MainActor
 struct JournalPlayStringsTests {
     @Test func stringsFollowTheAppLanguage() {

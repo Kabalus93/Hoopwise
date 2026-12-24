@@ -1,7 +1,7 @@
 import Foundation
 
 #if os(macOS)
-// MARK: - Claude Desktop connector: THE HOOPWISE GUIDE (1 Dec 2026, phase 5)
+// MARK: - Claude Desktop connector: THE HOOPSIDIAN GUIDE (1 Dec 2026, phase 5)
 //
 // The handoff's step 8: "Expose all of it through the MCP tools, so Claude in
 // chat can review the content independently." The Guide is BUNDLED content
@@ -268,7 +268,7 @@ extension ConnectorToolRegistry {
             ConnectorTool(
                 name: "get_guide",
                 description: """
-                The HoopWise Guide, a curriculum bundled with the app (read-only here; its source is tools/guide/ \
+                The Hoopsidian Guide, a curriculum bundled with the app (read-only here; its source is tools/guide/ \
                 in the repository). part: overview (default — sources, ages, tracks, the session's three blocks, \
                 every pathway with its phases' purposes, and how much of each age's rung map names library items), \
                 ladder (8 skill areas × 8 stages: what a player learns at each stage, English + unreviewed Chinese), \

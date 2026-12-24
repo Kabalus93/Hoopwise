@@ -6,7 +6,7 @@ import UIKit
 // MARK: - The Guide's printed sheets (1 Dec 2026)
 //
 // Both bilingual, English with Chinese under it, on A4, for a coach or a
-// parent without HoopWise (the handoff's "Printed sheets"). Layout borrowed
+// parent without Hoopsidian (the handoff's "Printed sheets"). Layout borrowed
 // from the sheets Luther supplied, never their words or branding:
 //   · PHASE SHEET — one page, three columns: Goal (the skill area and what the
 //     player should reach), Items (the drills and games), Details (the
@@ -312,7 +312,7 @@ private struct SheetFrame<Content: View>: View {
             Spacer(minLength: 0)
             Rectangle().fill(hair).frame(height: 0.5)
             HStack {
-                Text(academy.isEmpty ? "HoopWise Guide" : "\(academy) · HoopWise Guide")
+                Text(academy.isEmpty ? "Hoopsidian Guide" : "\(academy) · Hoopsidian Guide")
                     .withAcademyLogo(academy.isEmpty ? 0 : 11, spacing: 4)
                     .environment(\.academyOrganization, organization)
                 Spacer()

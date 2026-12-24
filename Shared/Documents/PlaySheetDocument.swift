@@ -65,7 +65,7 @@ struct PlaySheet {
     var focusStandard: String = ""
     var focusDrills: [String] = []
     /// The courts' drawing style: Classic (the coaching sheet's look) unless
-    /// the coach picks HoopWise when sharing.
+    /// the coach picks Hoopsidian when sharing.
     var theme: PlayTheme = .classic
 
     /// The name a sentence uses for a numbered player.

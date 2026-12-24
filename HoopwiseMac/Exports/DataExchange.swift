@@ -30,8 +30,8 @@ struct BundleShareSheet: View {
         let stats = HoopwiseBundleExporter(dataManager: data, organization: organization).previewStats()
         VStack(alignment: .leading, spacing: 14) {
             Label(tr("Share Organization Data", "共享组织数据"), systemImage: "square.and.arrow.up").font(.title2.weight(.semibold))
-            Text(tr("A .hoopwise file another coach opens in HoopWise: athletes, drills, coaches and venues. Photos of athletes go with them; money and guardians' private notes do not.",
-                    "一个 .hoopwise 文件，另一位教练可以在 HoopWise 中打开：学员、训练、教练和场地。"))
+            Text(tr("A .hoopwise file another coach opens in Hoopsidian: athletes, drills, coaches and venues. Photos of athletes go with them; money and guardians' private notes do not.",
+                    "一个 .hoopwise 文件，另一位教练可以在 Hoopsidian 中打开：学员、训练、教练和场地。"))
                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             if mustChoose {
                 Label(tr("Choose one organization with the switch first.", "先用切换选择一个机构。"), systemImage: "building.2").foregroundStyle(.orange)

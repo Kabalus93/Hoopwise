@@ -138,7 +138,7 @@ struct MainWindow: View {
         case .route(.session(let id)): data.sessionEvents.first { $0.id == id }?.title ?? tr("Session", "课程")
         case .route(.athlete(let id)): data.students.first { $0.id == id }?.primaryDisplayName ?? tr("Athlete", "学员")
         case .route(.game), .route(.filmScore): tr("Game", "比赛")
-        case nil: "HoopWise"
+        case nil: "Hoopsidian"
         }
     }
 }
@@ -236,7 +236,7 @@ struct WelcomeView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label("HoopWise", systemImage: "basketball")
+            Label("Hoopsidian", systemImage: "basketball")
         } description: {
             Text(tr("Choose a session under Up Next, or search for anything.",
                     "在“接下来”中选择一节课，或搜索任何内容。"))

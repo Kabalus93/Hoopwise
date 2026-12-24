@@ -7,7 +7,7 @@ import AppKit
 
 /// The media vault's side of Photos (26 Nov 2026): permission, turning vault
 /// entries into this device's photos, images, the photos shot during a class,
-/// and the "Hoopwise" albums. Nothing here writes the store.
+/// and the "Hoopsidian" albums. Nothing here writes the store.
 @MainActor
 enum PhotoVault {
     // MARK: Permission
@@ -134,32 +134,37 @@ enum PhotoVault {
         return out
     }
 
-    // MARK: Albums — Photos › Hoopwise › <athlete>
+    // MARK: Albums — Photos › Hoopsidian › <athlete>
 
-    /// Puts the photos in the athlete's album inside a "Hoopwise" folder, so
+    /// Puts the photos in the athlete's album inside a "Hoopsidian" folder, so
     /// they are found from Photos too. Best effort: a refusal leaves the vault
     /// as it is.
     static func file(localIds: [String], inAlbumFor athleteName: String) {
         file(localIds: localIds, inAlbumNamed: athleteName)
     }
 
-    /// Any album inside the "Hoopwise" folder (an athlete's, "Roll calls").
+    /// Any album inside the "Hoopsidian" folder (an athlete's, "Roll calls").
     static func file(localIds: [String], inAlbumNamed athleteName: String) {
         guard status == .authorized, !localIds.isEmpty, !athleteName.isEmpty else { return }
         let assets = PHAsset.fetchAssets(withLocalIdentifiers: localIds, options: nil)
         guard assets.count > 0 else { return }
         Task.detached {
             let library = PHPhotoLibrary.shared()
-            func folder() -> PHCollectionList? {
+            func folder(named title: String) -> PHCollectionList? {
                 let lists = PHCollectionList.fetchCollectionLists(with: .folder, subtype: .any, options: nil)
                 var found: PHCollectionList?
-                lists.enumerateObjects { l, _, stop in if l.localizedTitle == "Hoopwise" { found = l; stop.pointee = true } }
+                lists.enumerateObjects { l, _, stop in if l.localizedTitle == title { found = l; stop.pointee = true } }
                 return found
             }
+            func folder() -> PHCollectionList? { folder(named: "Hoopsidian") ?? folder(named: "Hoopwise") }
             do {
-                if folder() == nil {
+                if let legacy = folder(named: "Hoopwise"), folder(named: "Hoopsidian") == nil {
                     try await library.performChanges {
-                        PHCollectionListChangeRequest.creationRequestForCollectionList(withTitle: "Hoopwise")
+                        PHCollectionListChangeRequest(for: legacy)?.title = "Hoopsidian"
+                    }
+                } else if folder() == nil {
+                    try await library.performChanges {
+                        PHCollectionListChangeRequest.creationRequestForCollectionList(withTitle: "Hoopsidian")
                     }
                 }
                 guard let parent = folder() else { return }

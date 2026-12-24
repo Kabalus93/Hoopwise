@@ -950,7 +950,7 @@ final class ConnectorToolRegistry {
             // ---------------- META ----------------
             ConnectorTool(
                 name: "open_in_app",
-                description: "Open a record on screen in the Hoopwise app so the user can see it. record_type: athlete | session; record_id is the athlete_id or session_id.",
+                description: "Open a record on screen in the Hoopsidian app so the user can see it. record_type: athlete | session; record_id is the athlete_id or session_id.",
                 schema: objectSchema([
                     "record_type": ["type": "string"],
                     "record_id": ["type": "string"],

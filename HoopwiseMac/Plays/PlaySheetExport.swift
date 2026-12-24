@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 // the first page as it will go, PLAYERS ON THE COURT (anyone — an athlete or
 // a coach — at a number; their photo on every court; remembered per play),
 // For (the team / one player / sheets for everyone — one file each), Numbers
-// or Players, photos, Style (Classic or HoopWise), Defenders (asked every
+// or Players, photos, Style (Classic or Hoopsidian), Defenders (asked every
 // time — nothing goes until answered), then Save PDF / Save Picture / Print /
 // Share. Opened from a play's menu (⇧⌘E) or a team's play (teamId).
 
@@ -87,7 +87,7 @@ struct PlaySheetExport: View {
                 Section(tr("Look", "样式")) {
                     Picker(tr("Style", "绘图样式"), selection: $style) {
                         Text(tr("Classic", "经典")).tag(PlayTheme.classic)
-                        Text("HoopWise").tag(PlayTheme.hoopwise)
+                        Text("Hoopsidian").tag(PlayTheme.hoopwise)
                     }
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("playSheet.style")

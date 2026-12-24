@@ -6,10 +6,10 @@ import UIKit
 
 // MARK: - Sessions in Apple Calendar (October 2026, Luther)
 //
-// One-way: Hoopwise writes its sessions into a calendar of its own, named
-// "Hoopwise", on the phone. The coach switches it on in Profile →
+// One-way: Hoopsidian writes its sessions into a calendar of its own, named
+// "Hoopsidian", on the phone. The coach switches it on in Profile →
 // Notifications; nothing is written before that, and switching it off removes
-// the calendar (it only ever holds Hoopwise's events).
+// the calendar (it only ever holds Hoopsidian's events).
 //
 // - WHICH sessions: from 7 days ago to 60 days ahead, every session that
 //   happens (skipped and cancelled ones are taken OUT — the calendar shows
@@ -28,10 +28,13 @@ enum CalendarSync {
 
     static let enabledKey = "calendarSync.enabled"
     static let calendarIdKey = "calendarSync.calendarId"
-    static var calendarTitle: String { isLocalTest ? "Hoopwise (test)" : "Hoopwise" }
+    static var calendarTitle: String { isLocalTest ? "Hoopsidian (test)" : "Hoopsidian" }
+    /// The calendar title before the rename. An existing calendar keeps its
+    /// events and takes the new title.
+    static var legacyCalendarTitle: String { isLocalTest ? "Hoopwise (test)" : "Hoopwise" }
 
     /// DEBUG, env HOOPWISE_CALENDAR_LOCAL=1: the simulators are signed into the
-    /// coach's iCloud, so agent runs write a phone-only "Hoopwise (test)"
+    /// coach's iCloud, so agent runs write a phone-only "Hoopsidian (test)"
     /// calendar in the LOCAL source and never touch iCloud; …=remove deletes
     /// it. The enabled flag is forced on for the run.
     static var isLocalTest: Bool {
@@ -63,7 +66,7 @@ enum CalendarSync {
         var url: URL { URL(string: "hoopwise://session/\(sessionId.uuidString)")! }
     }
 
-    /// An event already in the Hoopwise calendar.
+    /// An event already in the Hoopsidian calendar.
     struct Existing: Equatable {
         let eventId: String
         /// nil when the event is not one of ours (no hoopwise URL).
@@ -111,7 +114,7 @@ enum CalendarSync {
                 if expected > 0 { lines.append(isChinese ? "\(expected) 名球员" : "\(expected) players") }
                 let plan = s.curriculum.totalDrillCount
                 if plan > 0 { lines.append(isChinese ? "训练计划：\(plan) 项活动" : "Plan: \(plan) activities") }
-                lines.append(isChinese ? "在 Hoopwise 中打开" : "Open in Hoopwise")
+                lines.append(isChinese ? "在 Hoopsidian 中打开" : "Open in Hoopsidian")
                 let location = s.location?.trimmingCharacters(in: .whitespacesAndNewlines)
                 return Entry(sessionId: s.id, title: s.title,
                              start: s.startTime, end: max(s.endTime, s.startTime.addingTimeInterval(60)),
@@ -202,7 +205,7 @@ enum CalendarSync {
         return changes
     }
 
-    /// Switching off: the Hoopwise calendar goes, with only its own events.
+    /// Switching off: the Hoopsidian calendar goes, with only its own events.
     static func removeCalendar() {
         guard hasAccess, let calendar = hoopwiseCalendar(create: false) else { return }
         try? store.removeCalendar(calendar, commit: true)
@@ -235,11 +238,14 @@ enum CalendarSync {
     private static func hoopwiseCalendar(create: Bool) -> EKCalendar? {
         let idKey = isLocalTest ? calendarIdKey + ".test" : calendarIdKey
         if let id = UserDefaults.standard.string(forKey: idKey),
-           let calendar = store.calendar(withIdentifier: id), calendar.title == calendarTitle { return calendar }
+           let calendar = store.calendar(withIdentifier: id),
+           calendar.title == calendarTitle || calendar.title == legacyCalendarTitle {
+            return renamedIfNeeded(calendar)
+        }
         if let found = store.calendars(for: .event)
-            .first(where: { $0.title == calendarTitle && $0.allowsContentModifications }) {
+            .first(where: { ($0.title == calendarTitle || $0.title == legacyCalendarTitle) && $0.allowsContentModifications }) {
             UserDefaults.standard.set(found.calendarIdentifier, forKey: idKey)
-            return found
+            return renamedIfNeeded(found)
         }
         guard create else { return nil }
         let calendar = EKCalendar(for: .event, eventStore: store)
@@ -258,6 +264,13 @@ enum CalendarSync {
             return nil
         }
         UserDefaults.standard.set(calendar.calendarIdentifier, forKey: idKey)
+        return calendar
+    }
+
+    private static func renamedIfNeeded(_ calendar: EKCalendar) -> EKCalendar {
+        guard calendar.title != calendarTitle else { return calendar }
+        calendar.title = calendarTitle
+        try? store.saveCalendar(calendar, commit: true)
         return calendar
     }
     #endif

@@ -355,7 +355,7 @@ struct AthleteCardBack: View {
             if showsProgress { progressContent } else { comparisonContent }
         }
         // The academy stands at the card's foot on its own (17 Nov 2026,
-        // Luther: no coach name, no HoopWise credit) — not as the stack's
+        // Luther: no coach name, no Hoopsidian credit) — not as the stack's
         // last line: there a spacer and two gaps came with it, and a card
         // with two strengths ran 16 points past its margins.
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -1201,7 +1201,7 @@ enum AthleteCardRenderer {
             (text as NSString).draw(at: CGPoint(x: column(col), y: y), withAttributes: attributes)
         }
         let side = back ? (zh ? "背面" : "BACK") : (zh ? "正面" : "FRONT")
-        write(zh ? "\(side) · 第 \(sheet)/\(sheets) 张 · HoopWise 球员卡" : "\(side) · sheet \(sheet) of \(sheets) · HoopWise player cards",
+        write(zh ? "\(side) · 第 \(sheet)/\(sheets) 张 · Hoopsidian 球员卡" : "\(side) · sheet \(sheet) of \(sheets) · Hoopsidian player cards",
               column: 0, y: top)
         for (col, line) in CardPrint.sheetLines(flip: flip, guide: guide, chinese: zh).enumerated() {
             write(line, column: col, y: bottom)

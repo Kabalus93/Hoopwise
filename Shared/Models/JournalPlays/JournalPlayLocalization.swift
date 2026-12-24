@@ -1,8 +1,8 @@
 import Foundation
 import SwiftUI
 
-// The Plays screens came from HoopWise Journal, which follows the SYSTEM
-// language through a String Catalog. Hoopwise has its own in-app language
+// The Plays screens came from Hoopsidian Journal, which follows the SYSTEM
+// language through a String Catalog. Hoopsidian has its own in-app language
 // (LocalizationManager) and no catalog, and adding a zh-Hans localization to
 // the bundle would change Locale.current and system UI app-wide. So the Plays
 // strings resolve here instead: `JPString` builds the catalog key from a

@@ -32,7 +32,7 @@ struct FlightyCoachProfileView: View {
     @State private var savingBackup = false
     @State private var choosingBackup = false
     @State private var backupDocument = DataBackupDocument(data: Data())
-    @State private var backupFileName = "Hoopwise Backup.zip"
+    @State private var backupFileName = "Hoopsidian Backup.zip"
     @State private var backupError: String?
     @State private var pendingBackup: (data: Data, manifest: DataBackup.Manifest)?
     @State private var notificationPermissionDenied = false
@@ -435,7 +435,7 @@ struct FlightyCoachProfileView: View {
                 }
             }
 
-            // Sessions in Apple Calendar (CalendarSync): a "Hoopwise"
+            // Sessions in Apple Calendar (CalendarSync): a "Hoopsidian"
             // calendar of their own, kept in step after every change.
             Toggle(isOn: Binding(
                 get: { calendarSyncOn },
@@ -447,8 +447,8 @@ struct FlightyCoachProfileView: View {
             Text(isChinese ? "通知" : "Notifications")
         } footer: {
             Text(calendarSyncMessage ?? (isChinese
-                 ? "在「日历」App 中新建 Hoopwise 日历，显示前 7 天到之后 60 天的课程；课程改动或取消时自动更新。"
-                 : "Adds a Hoopwise calendar to the Calendar app with your sessions from the last 7 days to the next 60. It updates when a session moves or is cancelled."))
+                 ? "在「日历」App 中新建 Hoopsidian 日历，显示前 7 天到之后 60 天的课程；课程改动或取消时自动更新。"
+                 : "Adds a Hoopsidian calendar to the Calendar app with your sessions from the last 7 days to the next 60. It updates when a session moves or is cancelled."))
         }
         .onChange(of: localSettings) { _, newSettings in
             dataManager.updateAppSettings(newSettings)
@@ -466,8 +466,8 @@ struct FlightyCoachProfileView: View {
                 } else {
                     calendarSyncOn = false
                     calendarSyncMessage = isChinese
-                        ? "没有日历权限。请在「设置 › Hoopwise › 日历」中选择「完全访问」。"
-                        : "Calendar access is off. Allow Full Access in Settings › Hoopwise › Calendars."
+                        ? "没有日历权限。请在「设置 › Hoopsidian › 日历」中选择「完全访问」。"
+                        : "Calendar access is off. Allow Full Access in Settings › Hoopsidian › Calendars."
                 }
             }
         } else {
@@ -509,7 +509,7 @@ struct FlightyCoachProfileView: View {
                 Label(isChinese ? "货币" : "Currency", systemImage: "dollarsign.circle")
             }
 
-            // PLAY DRAWING STYLE (PlayTheme.swift): HoopWise or Classic, for
+            // PLAY DRAWING STYLE (PlayTheme.swift): Hoopsidian or Classic, for
             // every court a play or drill is drawn on, on this device.
             Picker(selection: Binding(get: { PlayThemeStore.shared.theme },
                                                  set: { PlayThemeStore.shared.theme = $0 })) {
@@ -550,8 +550,8 @@ struct FlightyCoachProfileView: View {
             Text(isChinese ? "偏好设置" : "Preferences")
         } footer: {
             Text(isChinese
-                 ? "在聚焦搜索和 Siri 中显示：学员（含照片，使用卡通头像的学员显示头像）、训练班、课程、战术、训练和术语可在本机搜索中找到，Siri 可以打开它们或告诉你下一节课。只保存在本机，不包含家长联系方式、金额或健康备注。关闭后清除。Siri 的其他权限在 设置 → Siri → Hoopwise。\n\n战术画法用于本机上所有战术和训练图：HoopWise 为应用自身风格，经典为教练战术单风格（白底黑线球场、粗体号码、深蓝线条）。\n\n拍学员头像后，在本机自动抠出人物。背景颜色显示该学员在组内的水平：红 最佳 · 黄 较好 · 绿 平均 · 蓝 低于平均 · 紫 组内末位。分享或打印卡片时可另选颜色。照片不会离开设备。"
-                 : "Show in Spotlight & Siri: athletes (with their photo — a drawn face where the app uses one), classes, sessions, plays, drills and the glossary can be found from this device's search, and Siri can open them or tell you your next class. Kept on this device only; never guardian contacts, money or medical notes. Turning it off clears it. Siri's own settings are in Settings → Siri → Hoopwise.\n\nPlay Drawing Style applies to every play and drill drawing on this device: HoopWise is the app's own look; Classic is a coaching sheet's (black court on white, bold numbers, navy lines).\n\nAfter you take an athlete's photo, the person is cut out on this device. The colour behind them shows their level in their group: red best · yellow better · green average · blue below average · purple bottom of the group. When sharing or printing a card you can keep it or pick another. Photos never leave the device.")
+                 ? "在聚焦搜索和 Siri 中显示：学员（含照片，使用卡通头像的学员显示头像）、训练班、课程、战术、训练和术语可在本机搜索中找到，Siri 可以打开它们或告诉你下一节课。只保存在本机，不包含家长联系方式、金额或健康备注。关闭后清除。Siri 的其他权限在 设置 → Siri → Hoopsidian。\n\n战术画法用于本机上所有战术和训练图：Hoopsidian 为应用自身风格，经典为教练战术单风格（白底黑线球场、粗体号码、深蓝线条）。\n\n拍学员头像后，在本机自动抠出人物。背景颜色显示该学员在组内的水平：红 最佳 · 黄 较好 · 绿 平均 · 蓝 低于平均 · 紫 组内末位。分享或打印卡片时可另选颜色。照片不会离开设备。"
+                 : "Show in Spotlight & Siri: athletes (with their photo — a drawn face where the app uses one), classes, sessions, plays, drills and the glossary can be found from this device's search, and Siri can open them or tell you your next class. Kept on this device only; never guardian contacts, money or medical notes. Turning it off clears it. Siri's own settings are in Settings → Siri → Hoopsidian.\n\nPlay Drawing Style applies to every play and drill drawing on this device: Hoopsidian is the app's own look; Classic is a coaching sheet's (black court on white, bold numbers, navy lines).\n\nAfter you take an athlete's photo, the person is cut out on this device. The colour behind them shows their level in their group: red best · yellow better · green average · blue below average · purple bottom of the group. When sharing or printing a card you can keep it or pick another. Photos never leave the device.")
         }
     }
 
@@ -768,7 +768,7 @@ struct FlightyCoachProfileView: View {
         .confirmationDialog(isChinese ? "从这个备份恢复？" : "Restore from this backup?",
                             isPresented: Binding(get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } }),
                             titleVisibility: .visible) {
-            Button(isChinese ? "恢复并关闭 Hoopwise" : "Restore and Close Hoopwise", role: .destructive) {
+            Button(isChinese ? "恢复并关闭 Hoopsidian" : "Restore and Close Hoopsidian", role: .destructive) {
                 guard let pending = pendingBackup else { return }
                 do {
                     try DataBackup.stageRestore(pending.data)
@@ -781,8 +781,8 @@ struct FlightyCoachProfileView: View {
         } message: {
             if let m = pendingBackup?.manifest {
                 Text(isChinese
-                     ? "备份于 \(m.createdAt.formatted(date: .abbreviated, time: .shortened))：\(m.count("SDStudent")) 名学员 · \(m.count("SDSessionEvent")) 节课 · \(m.count("SDContract")) 份合同。备份中的每条记录会替换这里同一条记录；之后新增的保留，之后删除的会回来。Hoopwise 会关闭——再次打开即开始恢复。"
-                     : "Backed up \(m.createdAt.formatted(date: .abbreviated, time: .shortened)): \(m.count("SDStudent")) athletes · \(m.count("SDSessionEvent")) sessions · \(m.count("SDContract")) contracts. Each record in the backup replaces the same record here; records added since are kept, records deleted since come back. Hoopwise will close; open it again to restore.")
+                     ? "备份于 \(m.createdAt.formatted(date: .abbreviated, time: .shortened))：\(m.count("SDStudent")) 名学员 · \(m.count("SDSessionEvent")) 节课 · \(m.count("SDContract")) 份合同。备份中的每条记录会替换这里同一条记录；之后新增的保留，之后删除的会回来。Hoopsidian 会关闭——再次打开即开始恢复。"
+                     : "Backed up \(m.createdAt.formatted(date: .abbreviated, time: .shortened)): \(m.count("SDStudent")) athletes · \(m.count("SDSessionEvent")) sessions · \(m.count("SDContract")) contracts. Each record in the backup replaces the same record here; records added since are kept, records deleted since come back. Hoopsidian will close; open it again to restore.")
             }
         }
 
@@ -841,15 +841,15 @@ struct FlightyCoachProfileView: View {
             .accessibilityIdentifier("profile.moveData")
             .confirmationDialog(isChinese ? "把开发版的数据迁入这个版本？" : "Bring over the data from the development version?",
                                 isPresented: $confirmingProductionMove, titleVisibility: .visible) {
-                Button(isChinese ? "迁入并关闭 Hoopwise" : "Bring It Over and Close Hoopwise") {
+                Button(isChinese ? "迁入并关闭 Hoopsidian" : "Bring It Over and Close Hoopsidian") {
                     ProductionMove.requestMove()
                     exit(0)
                 }
                 Button(isChinese ? "取消" : "Cancel", role: .cancel) {}
             } message: {
                 Text(isChinese
-                     ? "这台设备上开发版的全部数据（学员、课程、合同和付款、战术、训练……）会复制到这个版本的 iCloud，然后同步到你的其他设备。只做一次，并在数据最完整的设备上做。Hoopwise 会关闭——再次打开即开始。"
-                     : "Everything the development version holds on this device — athletes, sessions, contracts and payments, plays, drills — is copied into this version's iCloud and then syncs to your other devices. Do it once, on the device whose copy is most complete. Hoopwise will close; open it again to start.")
+                     ? "这台设备上开发版的全部数据（学员、课程、合同和付款、战术、训练……）会复制到这个版本的 iCloud，然后同步到你的其他设备。只做一次，并在数据最完整的设备上做。Hoopsidian 会关闭——再次打开即开始。"
+                     : "Everything the development version holds on this device — athletes, sessions, contracts and payments, plays, drills — is copied into this version's iCloud and then syncs to your other devices. Do it once, on the device whose copy is most complete. Hoopsidian will close; open it again to start.")
             }
         }
     }
@@ -883,7 +883,7 @@ struct FlightyCoachProfileView: View {
                     .frame(width: 32, height: 32)
                     .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Hoopwise")
+                    Text("Hoopsidian")
                         .font(.body)
                     Text(isChinese ? "篮球训练管理系统" : "Basketball Training Manager")
                         .font(.caption)

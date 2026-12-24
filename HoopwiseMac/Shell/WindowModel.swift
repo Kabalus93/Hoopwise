@@ -136,7 +136,7 @@ extension FocusedValues {
 }
 
 /// The main window that was key last: a link, Spotlight result or Siri request
-/// goes there, also when HoopWise is not in front (no window is key then).
+/// goes there, also when Hoopsidian is not in front (no window is key then).
 @MainActor
 enum MainWindowRegistry {
     static weak var lastActive: WindowModel?

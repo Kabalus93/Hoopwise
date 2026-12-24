@@ -150,7 +150,7 @@ final class ConnectorServer {
                 "capabilities": ["tools": [:]],
                 "serverInfo": ["name": "hoopwise", "version": "1.0"],
                 "instructions": """
-                Hoopwise is a basketball coach's app. Find people with search_athletes and classes \
+                Hoopsidian is a basketball coach's app. Find people with search_athletes and classes \
                 with list_sessions before acting, and pass the short refs they return (8 characters) \
                 as athlete_id / session_id — a session can also be named by when (its start) plus \
                 program. Names may be Chinese, pinyin or English. To put someone in ONE class use \
@@ -172,7 +172,7 @@ final class ConnectorServer {
                 (check list_drills first; update_drill rather than duplicate); a series of progressions of \
                 one exercise is ONE drill with one instruction per progression. add_drill_to_session puts a \
                 drill in a session's Warm-up or Skills. \
-                GUIDE: the HoopWise Guide is a bundled curriculum (get_guide, get_guide_pathway, get_guide_slots, \
+                GUIDE: the Hoopsidian Guide is a bundled curriculum (get_guide, get_guide_pathway, get_guide_slots, \
                 get_guide_session_plan) — review it against its cited sources and report problems; never invent \
                 content. A group class follows it with follow_guide; get_guide_class shows where it stands.
                 """,

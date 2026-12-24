@@ -1,6 +1,6 @@
 import XCTest
 
-/// Hub → Plays (HoopWise Journal's Plays tab, November 2026) clicks through:
+/// Hub → Plays (Hoopsidian Journal's Plays tab, November 2026) clicks through:
 /// the library opens a play, the play plays its concept in place, the
 /// pencil opens the step editor, and a wrinkle opens playing. Luther found the first port inert — a
 /// play row did nothing — so this runs the real taps. Isolated demo store.

@@ -1,7 +1,7 @@
 import XCTest
 @testable import Hoopwise
 
-/// The HoopWise Guide's bundled content (tools/guide/ → GuideData.swift).
+/// The Hoopsidian Guide's bundled content (tools/guide/ → GuideData.swift).
 /// tools/guide/gen.py validates the content before it writes; these pin that
 /// what the app decodes is whole and that the lookups answer from it.
 final class GuideTests: XCTestCase {

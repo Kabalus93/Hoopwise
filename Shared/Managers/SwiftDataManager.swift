@@ -289,7 +289,7 @@ class SwiftDataManager: ObservableObject {
             // Same deploy-once rule as the play types above: registered now so
             // the next CloudKit schema deploy carries it.
             SDDirectoryGroup.self,
-            // The Plays library from HoopWise Journal (Hub → Plays, November
+            // The Plays library from Hoopsidian Journal (Hub → Plays, November
             // 2026): play → part → step. Pending the same Dev→Production
             // deploy (rule 7d) as everything above.
             JournalPlay.self,

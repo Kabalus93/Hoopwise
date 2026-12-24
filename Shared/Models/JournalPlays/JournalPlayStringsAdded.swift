@@ -1,6 +1,6 @@
 import Foundation
 
-// Plays strings written in Hoopwise, after the port. JournalPlayStrings is
+// Plays strings written in Hoopsidian, after the port. JournalPlayStrings is
 // generated from the Journal's catalog and must not be hand-edited, so text
 // the Journal never had lives here; `jp` reads the generated table first.
 nonisolated enum JournalPlayStringsAdded {
@@ -127,7 +127,7 @@ nonisolated enum JournalPlayStringsAdded {
         "Export play sheet": .init(en: "Export play sheet", enOne: nil, zh: "导出战术单"),
         "Key action": .init(en: "Key action", enOne: nil, zh: "关键动作"),
         "Style": .init(en: "Style", enOne: nil, zh: "画法"),
-        "HoopWise": .init(en: "HoopWise", enOne: nil, zh: "HoopWise"),
+        "Hoopsidian": .init(en: "Hoopsidian", enOne: nil, zh: "Hoopsidian"),
         "Classic": .init(en: "Classic", enOne: nil, zh: "经典"),
         "Players in blue rings, the app's own colours.": .init(en: "Players in blue rings, the app's own colours.", enOne: nil, zh: "蓝色圆圈球员，应用自身的配色。"),
         "A coaching sheet: black court on white, bold numbers, navy lines.": .init(en: "A coaching sheet: black court on white, bold numbers, navy lines.", enOne: nil, zh: "教练战术单：白底黑线球场、粗体号码、深蓝线条。"),

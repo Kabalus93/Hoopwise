@@ -36,7 +36,7 @@ struct GuidePhaseGridFacts {
               let p = GuidePhaseGrid.phaseModel(pathway: pathway, phase: phase) else { return nil }
         let org = OrganizationStore.homeIdentity
         return GuidePhaseGridFacts(
-            academy: org.name.isEmpty ? (org.chineseName.isEmpty ? "HoopWise" : org.chineseName) : org.name,
+            academy: org.name.isEmpty ? (org.chineseName.isEmpty ? "Hoopsidian" : org.chineseName) : org.name,
             age: age, track: track, phase: phase,
             purpose: GuideLine(en: p.purpose, zh: p.purposeZh),
             checks: zip(p.checks, p.checksZh ?? p.checks).map { GuideLine(en: $0, zh: $1) },
@@ -54,7 +54,7 @@ struct GuidePhaseGridFacts {
         let org = OrganizationStore.homeIdentity
         let byId = Dictionary(drills.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         return GuidePhaseGridFacts(
-            academy: org.name.isEmpty ? (org.chineseName.isEmpty ? "HoopWise" : org.chineseName) : org.name,
+            academy: org.name.isEmpty ? (org.chineseName.isEmpty ? "Hoopsidian" : org.chineseName) : org.name,
             age: guide.age, track: guide.track, phase: phase,
             purpose: GuideLine(en: p.purpose, zh: p.purposeZh),
             checks: zip(p.checks, p.checksZh ?? p.checks).map { GuideLine(en: $0, zh: $1) },

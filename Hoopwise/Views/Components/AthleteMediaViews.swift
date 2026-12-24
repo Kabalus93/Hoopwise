@@ -745,8 +745,8 @@ struct SessionPhotosSheet: View {
                     ContentUnavailableView {
                         Label(isChinese ? "需要访问照片" : "Photos access needed", systemImage: "photo.on.rectangle")
                     } description: {
-                        Text(isChinese ? "Hoopwise 读取这节课期间拍的照片，照片本身留在“照片”App 中。"
-                                       : "Hoopwise reads the photos shot during this session; they stay in your Photos library.")
+                        Text(isChinese ? "Hoopsidian 读取这节课期间拍的照片，照片本身留在“照片”App 中。"
+                                       : "Hoopsidian reads the photos shot during this session; they stay in your Photos library.")
                     } actions: {
                         Button(isChinese ? "允许访问" : "Allow access") { Task { await load(asking: true) } }
                             .buttonStyle(.borderedProminent)

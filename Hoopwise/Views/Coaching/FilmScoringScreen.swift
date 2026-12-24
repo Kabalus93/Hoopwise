@@ -273,8 +273,8 @@ struct FilmScoringScreen: View {
         let inFiles = film.media.file != nil
         if footage.missing.contains(film.id) {
             if inFiles {
-                return isChinese ? "录像还没通过 iCloud 云盘传到这台设备（Hoopwise › Game Film）"
-                                 : "The film has not reached this device through iCloud Drive (Hoopwise › Game Film) yet"
+                return isChinese ? "录像还没通过 iCloud 云盘传到这台设备（Hoopsidian › Game Film）"
+                                 : "The film has not reached this device through iCloud Drive (Hoopsidian › Game Film) yet"
             }
             return isChinese ? "录像还没通过 iCloud 照片传到这台设备" : "The film has not reached this device through iCloud Photos yet"
         }

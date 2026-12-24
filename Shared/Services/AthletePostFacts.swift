@@ -1,6 +1,6 @@
 import Foundation
 
-// WHAT A POST SAYS (26 Nov 2026, Luther: "Hoopwise can automatically overlay a
+// WHAT A POST SAYS (26 Nov 2026, Luther: "Hoopsidian can automatically overlay a
 // cool stat on it … templates that adjust to the player's stats"). Pure: from
 // the athlete's games, one block of numbers for a photo — their best game of
 // the latest class with games, this month's averages, or every game's. Only

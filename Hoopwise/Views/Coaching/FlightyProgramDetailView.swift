@@ -200,7 +200,7 @@ struct FlightyProgramDetailView: View {
                                      openReel: { classReel = dataManager.studyReel($0) })
                     ClassInsightsCard(program: program)
 
-                    // The HoopWise Guide (1 Dec 2026): a group class can follow
+                    // The Hoopsidian Guide (1 Dec 2026): a group class can follow
                     // a pathway whose phases fill its sessions.
                     if showsGuide { GuideProgramCard(program: $program) }
 

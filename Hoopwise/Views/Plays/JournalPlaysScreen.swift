@@ -15,7 +15,7 @@ import SwiftUI
 /// columns, three from 1080 pt. Hold a play (right-click on the Mac) → Move
 /// to files it somewhere else.
 ///
-/// HoopWise Journal's Plays tab, taken as is (Luther, November 2026); it
+/// Hoopsidian Journal's Plays tab, taken as is (Luther, November 2026); it
 /// replaced League in the Hub. In the Journal it was a tab root with its own
 /// NavigationStack; here it is pushed onto the Hub's stack, so it declares
 /// destinations instead of owning a path, and a new play opens through

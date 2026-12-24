@@ -1,7 +1,7 @@
 import Foundation
 
 // MARK: - Bundle Format
-/// Versioned wire format for sharing student data between Hoopwise installs.
+/// Versioned wire format for sharing student data between Hoopsidian installs.
 /// Every per-student entity travels with the student so the recipient gets
 /// a complete record, including profile photo bytes (Data is base64 in JSON).
 struct StudentTransferBundle: Codable {
@@ -49,10 +49,10 @@ extension StudentTransferBundle {
         return try decoder.decode(StudentTransferBundle.self, from: data)
     }
 
-    /// "Hoopwise-Students-<yyyy-MM-dd>.hoopwise.json"
+    /// "Hoopsidian-Students-<yyyy-MM-dd>.hoopwise.json"
     static func fileName(now: Date = Date()) -> String {
         let stamp = ISO8601DateFormatter().string(from: now).prefix(10)
-        return "Hoopwise-Students-\(stamp).\(StudentTransferBundle.fileExtension).json"
+        return "Hoopsidian-Students-\(stamp).\(StudentTransferBundle.fileExtension).json"
     }
 }
 

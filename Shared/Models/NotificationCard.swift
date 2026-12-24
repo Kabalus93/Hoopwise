@@ -3,10 +3,10 @@ import UserNotifications
 
 // MARK: - Notification cards (October 2026, Luther's design)
 //
-// Every Hoopwise notification carries a KIND and two lines — a bold headline
+// Every Hoopsidian notification carries a KIND and two lines — a bold headline
 // and a detail line. The collapsed banner is iOS's own (title = headline,
 // body = detail); pressing it opens the expanded card drawn by the
-// HoopwiseNotifications content extension: the kind's gradient, "HOOPWISE"
+// HoopwiseNotifications content extension: the kind's gradient, "HOOPSIDIAN"
 // in tracked caps, the headline big and the detail under it. The extension
 // reads only what is stamped here, so the app and the card cannot disagree.
 //

@@ -4,7 +4,7 @@ import ActivityKit
 
 // `SessionActivityAttributes` and `SessionPhase` are declared in
 // `Hoopwise/Models/SessionActivityAttributes.swift`. That file must be a
-// member of BOTH the Hoopwise app target AND the SAMWidgets extension target
+// member of BOTH the Hoopsidian app target AND the SAMWidgets extension target
 // so the same Swift type identity is shared across processes (ActivityKit
 // matches `Activity.request(attributes:)` to widget configurations by
 // fully-qualified type, including module).
@@ -224,8 +224,8 @@ struct ActivityClock {
     }
 
     var headline: String {
-        if isChinese { return isUpcoming ? "HOOPWISE · 即将上课" : "HOOPWISE · 正在上课" }
-        return isUpcoming ? "HOOPWISE · STARTING SOON" : "HOOPWISE · SESSION LIVE"
+        if isChinese { return isUpcoming ? "HOOPSIDIAN · 即将上课" : "HOOPSIDIAN · 正在上课" }
+        return isUpcoming ? "HOOPSIDIAN · STARTING SOON" : "HOOPSIDIAN · SESSION LIVE"
     }
 
     func subtitle(for name: String) -> String {

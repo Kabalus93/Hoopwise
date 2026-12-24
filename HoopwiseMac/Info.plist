@@ -3,14 +3,14 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDisplayName</key>
-	<string>HoopWise</string>
+	<string>Hoopsidian</string>
 	<key>CFBundleName</key>
-	<string>HoopWise</string>
+	<string>Hoopsidian</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>Hoopwise Bundle</string>
+			<string>Hoopsidian Bundle</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
@@ -35,15 +35,15 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>HoopWise adds your sessions to a Hoopwise calendar and keeps them up to date when a session moves or is cancelled.</string>
+	<string>Hoopsidian adds your sessions to a Hoopsidian calendar and keeps them up to date when a session moves or is cancelled.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>HoopWise uses the camera, or your iPhone through Continuity Camera, to take profile photos of athletes.</string>
+	<string>Hoopsidian uses the camera, or your iPhone through Continuity Camera, to take profile photos of athletes.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>HoopWise records your voice over a film reel when you ask it to.</string>
+	<string>Hoopsidian records your voice over a film reel when you ask it to.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>HoopWise reads your photo library to pick profile photos and to show each athlete's media vault — the photos stay in your library.</string>
+	<string>Hoopsidian reads your photo library to pick profile photos and to show each athlete's media vault — the photos stay in your library.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>HoopWise saves photos and puts athletes' photos in Hoopwise albums in your library.</string>
+	<string>Hoopsidian saves photos and puts athletes' photos in Hoopsidian albums in your library.</string>
 	<key>UTExportedTypeDeclarations</key>
 	<array>
 		<dict>
@@ -53,7 +53,7 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>Hoopwise Bundle</string>
+			<string>Hoopsidian Bundle</string>
 			<key>UTTypeIdentifier</key>
 			<string>com.hoopwise.bundle</string>
 			<key>UTTypeTagSpecification</key>
@@ -76,7 +76,7 @@
 			<key>NSUbiquitousContainerIsDocumentScopePublic</key>
 			<true/>
 			<key>NSUbiquitousContainerName</key>
-			<string>Hoopwise</string>
+			<string>Hoopsidian</string>
 			<key>NSUbiquitousContainerSupportedFolderLevels</key>
 			<string>Any</string>
 		</dict>

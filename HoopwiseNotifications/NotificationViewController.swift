@@ -3,7 +3,7 @@ import SwiftUI
 import UserNotifications
 import UserNotificationsUI
 
-/// The expanded card for every Hoopwise notification (October 2026, Luther's
+/// The expanded card for every Hoopsidian notification (October 2026, Luther's
 /// design). The collapsed banner stays iOS's own; this is what a press shows.
 /// Everything it draws comes from `NotificationCard.read`.
 final class NotificationViewController: UIViewController, UNNotificationContentExtension {
@@ -48,7 +48,7 @@ struct NotificationCardView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Text("HOOPWISE")
+                Text("HOOPSIDIAN")
                     .font(.system(size: 13, weight: .semibold))
                     .kerning(1.2)
                 Spacer()

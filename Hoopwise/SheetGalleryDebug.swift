@@ -1370,7 +1370,7 @@ extension SheetGalleryDebug {
 /// both are found by name / team on later runs).
 @MainActor
 enum TeamPracticeDemo {
-    static let teamName = "Hoopwise Hawks"
+    static let teamName = "Hoopsidian Hawks"
 
     static func seed(_ dm: DataManager) -> SessionEvent? {
         let athletes = Array(dm.students.prefix(6))

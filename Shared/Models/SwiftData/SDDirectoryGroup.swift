@@ -2,7 +2,7 @@ import Foundation
 import SwiftData
 
 /// A user-created directory group — the Contacts "group" concept applied to
-/// Hoopwise entities. Generic across directory pages (`entityKind`) so ONE
+/// Hoopsidian entities. Generic across directory pages (`entityKind`) so ONE
 /// CloudKit record type covers Athletes now and Sessions/Programs later —
 /// each extra record type costs a Dev→Production deploy plus an iOS release
 /// (CLAUDE.md rule 7), so the type is defined once, broadly.

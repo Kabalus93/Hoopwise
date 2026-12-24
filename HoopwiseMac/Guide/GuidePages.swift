@@ -136,7 +136,7 @@ struct GuideAgePage: View {
                         .frame(maxWidth: .infinity, alignment: .top)
                     }
                 } else {
-                    Text(tr("The HoopWise Guide has no rules for this age yet.", "训练指南还没有这个年龄组的规则。"))
+                    Text(tr("The Hoopsidian Guide has no rules for this age yet.", "训练指南还没有这个年龄组的规则。"))
                         .foregroundStyle(.secondary)
                 }
             }

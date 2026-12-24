@@ -1,6 +1,6 @@
 import Foundation
 
-/// The play rules from HoopWise Journal (its `JournalMath`, plays part).
+/// The play rules from Hoopsidian Journal (its `JournalMath`, plays part).
 /// Pure functions on `JournalPlayDiagram`, in metres.
 nonisolated enum JournalPlayMath {}
 

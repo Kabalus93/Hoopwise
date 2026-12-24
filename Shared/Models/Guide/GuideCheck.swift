@@ -3,10 +3,10 @@ import Foundation
 // MARK: - The Guide's phase checks as tracked drills (1 Dec 2026, phase 4)
 //
 // The handoff's "Tests": one measure per individual skill area, each a TRACKED
-// DRILL so HoopWise logs a result per athlete and compares it with their
+// DRILL so Hoopsidian logs a result per athlete and compares it with their
 // history and their peers (CustomTracking — the coach's own tracked drills use
 // the same definitions, station, profile section and peer standing). The
-// measures are the handoff's own design and carry the "HoopWise original"
+// measures are the handoff's own design and carry the "Hoopsidian original"
 // mark; two parts are borrowed and credited (the CBA's 2-second penalty, the
 // mini guide's passes in 20 seconds).
 //
@@ -54,8 +54,8 @@ nonisolated enum GuideCheck: String, CaseIterable, Identifiable, Sendable {
         chinese ? "指南测试：" + areaTitle(chinese: true) : englishName
     }
 
-    private static let originalNote = "HoopWise original. No pass mark yet: results are recorded, not marked pass or fail."
-    private static let originalNoteZh = "HoopWise 原创。暂无及格线：只记录成绩，不判定通过与否。"
+    private static let originalNote = "Hoopsidian original. No pass mark yet: results are recorded, not marked pass or fail."
+    private static let originalNoteZh = "Hoopsidian 原创。暂无及格线：只记录成绩，不判定通过与否。"
 
     var englishDescription: String {
         [row?.what, borrowedLine(chinese: false), Self.originalNote].compactMap { $0 }.joined(separator: " ")

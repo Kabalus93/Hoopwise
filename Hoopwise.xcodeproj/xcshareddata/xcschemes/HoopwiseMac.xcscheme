@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "5A3E0C01000000000B000004"
-               BuildableName = "HoopWise.app"
+               BuildableName = "Hoopsidian.app"
                BlueprintName = "HoopwiseMac"
                ReferencedContainer = "container:Hoopwise.xcodeproj">
             </BuildableReference>
@@ -45,7 +45,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "5A3E0C01000000000B000004"
-            BuildableName = "HoopWise.app"
+            BuildableName = "Hoopsidian.app"
             BlueprintName = "HoopwiseMac"
             ReferencedContainer = "container:Hoopwise.xcodeproj">
          </BuildableReference>

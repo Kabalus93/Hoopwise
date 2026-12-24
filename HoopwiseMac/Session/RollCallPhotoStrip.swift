@@ -8,7 +8,7 @@ import UniformTypeIdentifiers
 // Save with Names… (the iPhone's export: the band in Chinese — count present,
 // when it was taken, coach · venue, the names — as one picture), Share, and
 // Remove (the photo stays in Photos). A saved photo is written on this Mac
-// first, then into Photos › Hoopwise › Roll calls so every device sees it —
+// first, then into Photos › Hoopsidian › Roll calls so every device sees it —
 // never from the development copy, which shares the real Photos library.
 
 struct RollCallPhotoStrip: View {

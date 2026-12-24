@@ -155,7 +155,7 @@ struct ReelEditorScreen: View {
         .alert(isChinese ? "需要麦克风" : "Microphone needed", isPresented: $micRefused) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(isChinese ? "在“设置”里允许 HoopWise 使用麦克风后才能录旁白。" : "Allow HoopWise to use the microphone in Settings to record a voice-over.")
+            Text(isChinese ? "在“设置”里允许 Hoopsidian 使用麦克风后才能录旁白。" : "Allow Hoopsidian to use the microphone in Settings to record a voice-over.")
         }
         .onDisappear {
             if recorder.isRecording { _ = recorder.stop() }

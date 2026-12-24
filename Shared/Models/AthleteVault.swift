@@ -3,8 +3,8 @@ import CoreGraphics
 
 // THE MEDIA VAULT (26 Nov 2026, Luther: "a media vault per player … the photos
 // I shot of the athlete … quickly find media from a player and post it or share
-// it … Hoopwise can automatically overlay a cool stat on it"; decided: the
-// coach's PHOTOS LIBRARY is the store, Hoopwise keeps the index; photos first).
+// it … Hoopsidian can automatically overlay a cool stat on it"; decided: the
+// coach's PHOTOS LIBRARY is the store, Hoopsidian keeps the index; photos first).
 //
 // A vault entry names a photo in Photos — never a copy of it. `localId` is the
 // identifier on the device that filed it; `cloudId` is iCloud Photos' identifier
@@ -30,7 +30,7 @@ nonisolated struct VaultPhoto: Codable, Hashable, Identifiable, Sendable {
     /// The photo has been looked at for faces (images only).
     var facesChecked: Bool?
     /// A GAME FILM KEPT AS A FILE, not in Photos (FilmFiles.swift): its path
-    /// inside the Hoopwise folder ("Game Film/Game 3.mov"); `localId` is then
+    /// inside the Hoopsidian folder ("Game Film/Game 3.mov"); `localId` is then
     /// "file:<path>". Optional key, written only when set.
     var file: String?
     var parts: [FilmSourcePart]?

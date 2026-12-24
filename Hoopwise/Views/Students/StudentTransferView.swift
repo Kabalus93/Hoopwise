@@ -172,7 +172,7 @@ private struct TransferExportView: View {
             return "Pick at least one student to export. Profile photos and history are included."
         }
         let bundleSummary = countSummary(for: selectedStudents)
-        return "Includes \(bundleSummary). Recipient opens the file in Hoopwise → Import."
+        return "Includes \(bundleSummary). Recipient opens the file in Hoopsidian → Import."
     }
 
     private func countSummary(for students: [Student]) -> String {
@@ -243,7 +243,7 @@ private struct TransferImportView: View {
             Image(systemName: "square.and.arrow.down.on.square")
                 .font(.system(size: 56, weight: .light))
                 .foregroundStyle(.secondary)
-            Text("Choose a Hoopwise export file")
+            Text("Choose a Hoopsidian export file")
                 .font(.headline)
             Text("The recipient app will skip any student that already exists by ID, so re-importing is safe.")
                 .font(.subheadline)
@@ -385,14 +385,14 @@ private struct TransferImportView: View {
             let data = try Data(contentsOf: url)
             let parsed = try StudentTransferBundle.decode(data)
             guard parsed.schemaVersion <= StudentTransferBundle.currentSchemaVersion else {
-                errorMessage = "This file was exported by a newer version of Hoopwise."
+                errorMessage = "This file was exported by a newer version of Hoopsidian."
                 return
             }
             bundle = parsed
             sourceURL = url
             errorMessage = nil
         } catch {
-            errorMessage = "Couldn't read this file. It may be corrupted or not a Hoopwise export."
+            errorMessage = "Couldn't read this file. It may be corrupted or not a Hoopsidian export."
         }
     }
 

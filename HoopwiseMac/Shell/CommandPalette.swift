@@ -190,7 +190,7 @@ enum PaletteActions {
                 Task { await DataManager.shared.refreshAllCaches() }
             },
             .init(id: "action.settings", kind: .action, title: tr("Settings…", "设置…"),
-                  detail: "HoopWise", symbol: "gearshape", shortcut: "⌘,", route: nil) {
+                  detail: "Hoopsidian", symbol: "gearshape", shortcut: "⌘,", route: nil) {
                 MacSettingsOpener.open()
             },
             .init(id: "action.phasePlan", kind: .action, title: tr("Phase Plan", "阶段计划"),

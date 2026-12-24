@@ -40,7 +40,7 @@ enum DataBackup {
         var errorDescription: String? {
             switch self {
             case .copyFailed(let why): return "The backup could not be made: \(why)"
-            case .notABackup: return "This file is not a Hoopwise backup."
+            case .notABackup: return "This file is not a Hoopsidian backup."
             case .unsafeEntry(let name): return "The backup holds an unexpected file (\(name))."
             }
         }
@@ -90,13 +90,13 @@ enum DataBackup {
         return out.sorted()
     }
 
-    /// "Hoopwise Backup 2026-12-07 0315.zip"
+    /// "Hoopsidian Backup 2026-12-07 0315.zip"
     static func fileName(for date: Date) -> String {
         let f = DateFormatter()
         f.locale = Locale(identifier: "en_US_POSIX")
         f.calendar = Calendar(identifier: .gregorian)
         f.dateFormat = "yyyy-MM-dd HHmm"
-        return "Hoopwise Backup \(f.string(from: date)).zip"
+        return "Hoopsidian Backup \(f.string(from: date)).zip"
     }
 
     // MARK: Reading a backup

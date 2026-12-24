@@ -9,10 +9,10 @@ enum ConnectorBridgeScript {
     static let fileName = "hoopwise-connector.py"
     static let source = #"""
 #!/usr/bin/env python3
-# Hoopwise <-> Claude Desktop bridge (MCP over stdio).
+# Hoopsidian <-> Claude Desktop bridge (MCP over stdio).
 #
 # Claude Desktop starts this script and talks MCP to it on stdin/stdout; it
-# passes each message to the Hoopwise Mac app, which listens on 127.0.0.1 only
+# passes each message to the Hoopsidian Mac app, which listens on 127.0.0.1 only
 # (Services/ClaudeConnector/ConnectorServer.swift). Claude Desktop's config
 # supplies HOOPWISE_URL and HOOPWISE_TOKEN (copy them from the app: Profile ->
 # Claude Desktop). Standard library only.
@@ -35,8 +35,8 @@ for line in sys.stdin:
         message = json.loads(line) if line.startswith("{") else {}
         body = ""
         if "id" in message:
-            text = ("The Hoopwise access key is wrong. Copy the setup again from the app: Profile -> Claude Desktop."
-                    if error.code == 401 else "Hoopwise refused the request (HTTP %d)." % error.code)
+            text = ("The Hoopsidian access key is wrong. Copy the setup again from the app: Profile -> Claude Desktop."
+                    if error.code == 401 else "Hoopsidian refused the request (HTTP %d)." % error.code)
             body = json.dumps({"jsonrpc": "2.0", "id": message["id"], "error": {"code": -32001, "message": text}})
     except Exception as error:
         try:
@@ -47,7 +47,7 @@ for line in sys.stdin:
         if "id" in message:
             body = json.dumps({"jsonrpc": "2.0", "id": message["id"], "error": {
                 "code": -32000,
-                "message": "Hoopwise is not reachable on this Mac. Open the Hoopwise app and try again. (%s)" % error}})
+                "message": "Hoopsidian is not reachable on this Mac. Open the Hoopsidian app and try again. (%s)" % error}})
     if body.strip():
         sys.stdout.write(body.strip() + "\n")
         sys.stdout.flush()

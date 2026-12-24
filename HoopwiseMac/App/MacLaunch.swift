@@ -65,7 +65,7 @@ final class MacLaunch {
 #if DEBUG
 /// HOOPWISE_MAC_OPEN=settings:<tab> | session (the next session, else the
 /// latest) | session:past (the latest with roll call taken) | team[:<name>] — opens a screen at launch so it can be captured by window id
-/// without clicking (the coach's own HoopWise may be open beside it).
+/// without clicking (the coach's own Hoopsidian may be open beside it).
 enum MacDebugOpen {
     @MainActor static func run(data: DataManager) {
         guard let value = ProcessInfo.processInfo.environment["HOOPWISE_MAC_OPEN"] else { return }
@@ -82,7 +82,7 @@ enum MacDebugOpen {
             }
             // HOOPWISE_MAC_SNAPSHOT=<name>[:seconds] — the app draws each of its
             // windows into ~/HoopwiseEvidence/<name>-<n>.png (dev build only;
-            // no screen capture needed, so it works with HoopWise in the background).
+            // no screen capture needed, so it works with Hoopsidian in the background).
             #if HOOPWISE_MACDEV
             if let spec = ProcessInfo.processInfo.environment["HOOPWISE_MAC_SNAPSHOT"] {
                 let bits = spec.split(separator: ":").map(String.init)

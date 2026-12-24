@@ -186,7 +186,7 @@ final class GuideClassTests: XCTestCase {
             let d = check.drillItem
             XCTAssertEqual(d.guideCheck, check)
             XCTAssertEqual(d.tracking, check.tracking, "the definition rides the drill's track: tag")
-            XCTAssertTrue(d.description.contains("HoopWise original"))
+            XCTAssertTrue(d.description.contains("Hoopsidian original"))
             XCTAssertTrue(d.description.contains("No pass mark"))
             XCTAssertFalse(check.description(chinese: true).isEmpty)
         }

@@ -8,7 +8,7 @@ enum MacSettingsTab: String, Hashable {
     @MainActor static var requested: MacSettingsTab?
 }
 
-/// HoopWise ▸ Settings… (⌘,) — the standard tabbed Settings window
+/// Hoopsidian ▸ Settings… (⌘,) — the standard tabbed Settings window
 /// (SPEC.md §4.16). Every row writes what the iPhone and iPad settings write.
 struct MacSettings: View {
     @State private var tab: MacSettingsTab = MacSettingsTab.requested ?? .general
@@ -163,13 +163,13 @@ struct NotificationSettings: View {
                     .disabled(Self.isDevCopy)
             } footer: {
                 Text(Self.isDevCopy ? tr("Not in the development copy — it would write into your real Calendar.", "开发版不可用 — 会写入你真实的日历。")
-                     : calendarMessage ?? tr("Adds a Hoopwise calendar to the Calendar app with your sessions from the last 7 days to the next 60. It updates when a session moves or is cancelled.",
-                                           "在「日历」App 中新建 Hoopwise 日历，显示前 7 天到之后 60 天的课程；课程改动或取消时自动更新。"))
+                     : calendarMessage ?? tr("Adds a Hoopsidian calendar to the Calendar app with your sessions from the last 7 days to the next 60. It updates when a session moves or is cancelled.",
+                                           "在「日历」App 中新建 Hoopsidian 日历，显示前 7 天到之后 60 天的课程；课程改动或取消时自动更新。"))
             }
         }
         .formStyle(.grouped)
         .onAppear { settings = data.appSettings }
-        .alert(tr("Notifications are off for HoopWise", "HoopWise 的通知已关闭"), isPresented: $permissionDenied) {
+        .alert(tr("Notifications are off for Hoopsidian", "Hoopsidian 的通知已关闭"), isPresented: $permissionDenied) {
             Button(tr("Open System Settings", "打开系统设置")) {
                 if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") {
                     NSWorkspace.shared.open(url)
@@ -177,8 +177,8 @@ struct NotificationSettings: View {
             }
             Button(tr("Cancel", "取消"), role: .cancel) {}
         } message: {
-            Text(tr("Allow notifications for HoopWise in System Settings ▸ Notifications.",
-                    "请在 系统设置 ▸ 通知 中允许 HoopWise 发送通知。"))
+            Text(tr("Allow notifications for Hoopsidian in System Settings ▸ Notifications.",
+                    "请在 系统设置 ▸ 通知 中允许 Hoopsidian 发送通知。"))
         }
     }
 
@@ -241,7 +241,7 @@ struct ClaudeSettings: View {
         Form {
             DrillAISettings()
             Section {
-                Toggle(tr("Let Claude Desktop use HoopWise", "允许 Claude Desktop 使用 HoopWise"), isOn: Binding(
+                Toggle(tr("Let Claude Desktop use Hoopsidian", "允许 Claude Desktop 使用 Hoopsidian"), isOn: Binding(
                     get: { connectorOn },
                     set: { on in if on { askingConsent = true } else { setConnector(false) } }))
                 if connectorOn {
@@ -384,7 +384,7 @@ struct SyncSettings: View {
         .confirmationDialog(tr("Restore from this backup?", "从这个备份恢复？"),
                             isPresented: Binding(get: { pendingBackup != nil }, set: { if !$0 { pendingBackup = nil } }),
                             titleVisibility: .visible) {
-            Button(tr("Restore and Quit HoopWise", "恢复并退出 HoopWise"), role: .destructive) {
+            Button(tr("Restore and Quit Hoopsidian", "恢复并退出 Hoopsidian"), role: .destructive) {
                 guard let pending = pendingBackup else { return }
                 do { try DataBackup.stageRestore(pending.data); NSApp.terminate(nil) }
                 catch { backupError = error.localizedDescription }
@@ -392,8 +392,8 @@ struct SyncSettings: View {
             Button(tr("Cancel", "取消"), role: .cancel) { pendingBackup = nil }
         } message: {
             if let m = pendingBackup?.manifest {
-                Text(tr("Backed up \(m.createdAt.formatted(date: .abbreviated, time: .shortened)): \(m.count("SDStudent")) athletes · \(m.count("SDSessionEvent")) sessions · \(m.count("SDContract")) contracts. Each record in the backup replaces the same record here; records added since are kept, records deleted since come back. HoopWise will quit; open it again to restore.",
-                        "备份于 \(m.createdAt.formatted(date: .abbreviated, time: .shortened))：\(m.count("SDStudent")) 名学员 · \(m.count("SDSessionEvent")) 节课 · \(m.count("SDContract")) 份合同。备份中的每条记录会替换这里同一条记录；之后新增的保留，之后删除的会回来。HoopWise 会退出——再次打开即开始恢复。"))
+                Text(tr("Backed up \(m.createdAt.formatted(date: .abbreviated, time: .shortened)): \(m.count("SDStudent")) athletes · \(m.count("SDSessionEvent")) sessions · \(m.count("SDContract")) contracts. Each record in the backup replaces the same record here; records added since are kept, records deleted since come back. Hoopsidian will quit; open it again to restore.",
+                        "备份于 \(m.createdAt.formatted(date: .abbreviated, time: .shortened))：\(m.count("SDStudent")) 名学员 · \(m.count("SDSessionEvent")) 节课 · \(m.count("SDContract")) 份合同。备份中的每条记录会替换这里同一条记录；之后新增的保留，之后删除的会回来。Hoopsidian 会退出——再次打开即开始恢复。"))
             }
         }
         .sheet(isPresented: $showingChargeAudit) { MacChargeAudit() }
@@ -456,7 +456,7 @@ struct AboutSettings: View {
                 HStack(spacing: 12) {
                     Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 48, height: 48)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("HoopWise").font(.mac(.headline))
+                        Text("Hoopsidian").font(.mac(.headline))
                         Text(tr("Basketball Training Manager", "篮球训练管理系统")).font(.mac(.caption)).foregroundStyle(.secondary)
                     }
                     Spacer()

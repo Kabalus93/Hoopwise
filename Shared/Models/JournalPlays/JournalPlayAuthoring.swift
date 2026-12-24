@@ -37,7 +37,7 @@ enum JournalPlayAuthoring {
     // MARK: - The guide (what a writer needs to know)
 
     static let guide = """
-    HOOPWISE PLAY DRAWING — how to write a play the app draws and animates.
+    HOOPSIDIAN PLAY DRAWING — how to write a play the app draws and animates.
 
     COURTS (metres, FIBA):
     • half: x 0–15 across the floor (left sideline → right sideline), y 0–14 from the baseline (y 0) to half court (y 14). \

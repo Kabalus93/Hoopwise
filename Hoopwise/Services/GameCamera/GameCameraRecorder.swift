@@ -67,7 +67,7 @@ final class GameCameraRecorder: NSObject {
     /// Asks for the camera and microphone, sets up and starts the picture.
     func start(fourK: Bool) async -> Bool {
         guard await Self.allowed(.video) else {
-            message = chinese ? "需要相机权限（设置 › Hoopwise）" : "Camera access is off (Settings › Hoopwise)"
+            message = chinese ? "需要相机权限（设置 › Hoopsidian）" : "Camera access is off (Settings › Hoopsidian)"
             return false
         }
         let sound = await Self.allowed(.audio)

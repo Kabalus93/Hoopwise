@@ -3,7 +3,7 @@ import Photos
 
 // A video brought in as a session's game film (the Media tab's GAME FILM +,
 // 19 Dec 2026): from Photos (named, never copied) or from Files (kept in
-// iCloud Drive › Hoopwise › Game Film — FilmFiles.swift). Placed on the game's
+// iCloud Drive › Hoopsidian › Game Film — FilmFiles.swift). Placed on the game's
 // clock by the video's own date, as a handheld angle. A video already filed
 // for the session gives back its film.
 @MainActor

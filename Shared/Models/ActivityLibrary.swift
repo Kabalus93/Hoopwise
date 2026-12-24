@@ -185,7 +185,7 @@ struct LibraryActivity: Codable, Identifiable, Hashable {
     /// Dropped from the library; the key stays so old plans still resolve.
     var removed: Bool? = nil
 
-    // MARK: The HoopWise Guide (1 Dec 2026). All optional; checked by
+    // MARK: The Hoopsidian Guide (1 Dec 2026). All optional; checked by
     // tools/library/gen.py against tools/guide/ladder.json.
 
     /// The rungs this item serves ("passing.3").

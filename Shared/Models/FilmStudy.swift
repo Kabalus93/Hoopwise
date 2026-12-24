@@ -17,7 +17,7 @@ import Observation
 //   their pages already show (the film + this cut's trim), id = the cut's, so
 //   changing the cut changes it there and removing the tag takes it out;
 // · an athlete → a COPY: the cut exported as a new video in Photos ›
-//   Hoopwise › <athlete>, filed in their media vault. It stays as it was
+//   Hoopsidian › <athlete>, filed in their media vault. It stays as it was
 //   made (the agreed "Copy · stays as sent"); removing the tag or the cut
 //   leaves it in their media.
 // The RESULT (make, miss, turnover, foul) is a tag for finding clips later —

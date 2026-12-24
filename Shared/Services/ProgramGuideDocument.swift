@@ -164,7 +164,7 @@ enum ProgramGuideError: LocalizedError {
 /// - Goals are labelled as goals. The guide states plainly that they describe
 ///   what the program teaches, not what a child has achieved.
 /// - No money, no photos, no other families' names.
-/// - The academy (or coach) is the identity; Hoopwise is a footer credit.
+/// - The academy (or coach) is the identity; Hoopsidian is a footer credit.
 enum ProgramGuideDocument {
 
     struct Activity: Equatable {
@@ -258,7 +258,7 @@ enum ProgramGuideDocument {
             coachPhone = clean(dataManager.coach.phone)
         }
 
-        let identity = clean(academyName) ?? coachName ?? "Hoopwise"
+        let identity = clean(academyName) ?? coachName ?? "Hoopsidian"
 
         let drillsById = Dictionary(dataManager.drills.map { ($0.id, $0) },
                                     uniquingKeysWith: { first, _ in first })
@@ -443,7 +443,7 @@ enum ProgramGuideDocument {
 
     // MARK: - Palette
 
-    /// White page, near-black ink, ONE accent (the Hoopwise blue) used for
+    /// White page, near-black ink, ONE accent (the Hoopsidian blue) used for
     /// structure only: the title rule, phase markers and the timeline.
     private static let ink = CGColor(gray: 0.11, alpha: 1)
     private static let secondary = CGColor(gray: 0.42, alpha: 1)
@@ -971,7 +971,7 @@ enum ProgramGuideDocument {
         if let phone = input.coachPhone { left += " · \(phone)" }
         let leftStyle = style(7.5, layout, color: secondary)
         let rightStyle = style(7.5, layout, color: secondary, align: .right)
-        let right = page.map { "Hoopwise · \($0)" } ?? "Hoopwise"
+        let right = page.map { "Hoopsidian · \($0)" } ?? "Hoopsidian"
 
         let height = doc.measure(left, style: leftStyle, width: doc.contentWidth * 0.75).height
         let y = doc.margins.bottom - height - 16 * layout.scale

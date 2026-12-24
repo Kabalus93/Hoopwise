@@ -97,7 +97,7 @@ final class DataBackupTests: XCTestCase {
 
     func testTheFileNameIsStable() {
         let date = Date(timeIntervalSince1970: 1_796_600_000)
-        XCTAssertTrue(DataBackup.fileName(for: date).hasPrefix("Hoopwise Backup 2026-"))
+        XCTAssertTrue(DataBackup.fileName(for: date).hasPrefix("Hoopsidian Backup 2026-"))
         XCTAssertTrue(DataBackup.fileName(for: date).hasSuffix(".zip"))
     }
 }

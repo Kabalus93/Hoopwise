@@ -6,7 +6,7 @@ import SwiftUI
 // · LINKED — a player you study, a play, a drill: the reel itself shows on
 //   that page and follows every later edit (`StudyReel.sentTo`);
 // · COPY — an athlete: the reel exported as a video with the drawings and
-//   voice burned in, in Photos › Hoopwise › <athlete> and their media; it
+//   voice burned in, in Photos › Hoopsidian › <athlete> and their media; it
 //   stays as it was sent.
 // Export: a video to Photos or the share sheet, 16:9, 9:16 or 1:1.
 
@@ -229,7 +229,7 @@ struct ReelExportSheet: View {
             if save {
                 let id = await ReelExport.saveToPhotos(url, album: isChinese ? "录像研究" : "Film Study")
                 try? FileManager.default.removeItem(at: url)
-                outcome = id != nil ? (isChinese ? "已存进“照片”› Hoopwise。" : "Saved to Photos › Hoopwise.")
+                outcome = id != nil ? (isChinese ? "已存进“照片”› Hoopsidian。" : "Saved to Photos › Hoopsidian.")
                                     : (isChinese ? "没能存进“照片”。" : "Could not save to Photos.")
             } else {
                 shared = url

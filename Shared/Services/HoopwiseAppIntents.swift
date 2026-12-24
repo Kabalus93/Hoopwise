@@ -226,7 +226,7 @@ nonisolated struct DrillQuery: EntityStringQuery {
 
 struct OpenAthleteIntent: OpenIntent {
     static let title: LocalizedStringResource = "Open Athlete"
-    static let description = IntentDescription("Opens an athlete's profile in Hoopwise.")
+    static let description = IntentDescription("Opens an athlete's profile in Hoopsidian.")
     @Parameter(title: "Athlete", requestValueDialog: "Which athlete?") var target: AthleteEntity
 
     @MainActor
@@ -238,7 +238,7 @@ struct OpenAthleteIntent: OpenIntent {
 
 struct OpenClassIntent: OpenIntent {
     static let title: LocalizedStringResource = "Open Class"
-    static let description = IntentDescription("Opens a class in Hoopwise.")
+    static let description = IntentDescription("Opens a class in Hoopsidian.")
     @Parameter(title: "Class", requestValueDialog: "Which class?") var target: ClassEntity
 
     @MainActor
@@ -250,7 +250,7 @@ struct OpenClassIntent: OpenIntent {
 
 struct OpenPlayIntent: OpenIntent {
     static let title: LocalizedStringResource = "Show Play"
-    static let description = IntentDescription("Opens a play from your library in Hoopwise.")
+    static let description = IntentDescription("Opens a play from your library in Hoopsidian.")
     @Parameter(title: "Play", requestValueDialog: "Which play?") var target: PlayEntity
 
     @MainActor
@@ -262,7 +262,7 @@ struct OpenPlayIntent: OpenIntent {
 
 struct OpenDrillIntent: OpenIntent {
     static let title: LocalizedStringResource = "Open Drill"
-    static let description = IntentDescription("Opens a drill in Hoopwise.")
+    static let description = IntentDescription("Opens a drill in Hoopsidian.")
     @Parameter(title: "Drill", requestValueDialog: "Which drill?") var target: DrillEntity
 
     @MainActor
@@ -325,7 +325,7 @@ enum SessionAnswers {
 
 struct NextClassIntent: AppIntent {
     static let title: LocalizedStringResource = "Next Class"
-    static let description = IntentDescription("Tells you your next class in Hoopwise.")
+    static let description = IntentDescription("Tells you your next class in Hoopsidian.")
 
     @MainActor
     func perform() async throws -> some IntentResult & ProvidesDialog & ReturnsValue<String> {
@@ -340,7 +340,7 @@ struct NextClassIntent: AppIntent {
 
 struct OpenTodaysSessionIntent: AppIntent {
     static let title: LocalizedStringResource = "Open Today's Session"
-    static let description = IntentDescription("Opens today's session in Hoopwise.")
+    static let description = IntentDescription("Opens today's session in Hoopsidian.")
     static let supportedModes: IntentModes = .foreground
 
     @MainActor
@@ -361,7 +361,7 @@ struct OpenTodaysSessionIntent: AppIntent {
 // with a parameter ("Open \(\.$target) in …") makes Spotlight list every
 // athlete, class, play and drill as a SHORTCUT row — the shortcut's grey
 // symbol, no detail line — in place of the rich Spotlight row with the face,
-// class and grade. So these phrases ask: "Open an athlete in Hoopwise" →
+// class and grade. So these phrases ask: "Open an athlete in Hoopsidian" →
 // Siri asks "Which athlete?" and the answer is matched by name
 // (EntityStringQuery: pinyin, tones and spaces never matter).
 

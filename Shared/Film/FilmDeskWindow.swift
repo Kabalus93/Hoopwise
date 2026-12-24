@@ -4,7 +4,7 @@ import AVFoundation
 import AppKit
 #endif
 
-// THE FILM WINDOW (Direction B, 17 Dec 2026 — Luther's mockup "HoopWise Film:
+// THE FILM WINDOW (Direction B, 17 Dec 2026 — Luther's mockup "Hoopsidian Film:
 // visual guide and page wiring"): Film Study as ONE window on the Mac. Film
 // view here (watch, cut, open a clip, Find, a game film's cameras and
 // highlights); the Reel view is FilmDeskReel. The picture edge to edge, glass
@@ -912,7 +912,7 @@ struct FilmWindow: View {
         saidName = credits.isEmpty ? nil : FilmCredits.name(credits, chinese: zh, name: data.shortName)
     }
 
-    /// Takes the film out of Hoopwise (never out of Photos); the page it
+    /// Takes the film out of Hoopsidian (never out of Photos); the page it
     /// returns to offers Undo, which brings back the film and every clip.
     private func removeThisFilm() {
         let store = data

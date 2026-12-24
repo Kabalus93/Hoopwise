@@ -6,7 +6,7 @@ import Observation
 // how it was found: Shared/Camera/ChameleonProtocol.swift).
 //
 // One gimbal at a time, and the gimbal takes one connection at a time: the
-// XbotGo app must be closed while Hoopwise holds it. Hoopwise asks for
+// XbotGo app must be closed while Hoopsidian holds it. Hoopsidian asks for
 // Bluetooth only when the Game Camera screen opens (`connect`).
 //
 // What it does: connect (and reconnect when the link drops), switch the
@@ -22,7 +22,7 @@ final class ChameleonLink: NSObject {
     enum State: Equatable {
         /// Not asked to connect.
         case off
-        /// Bluetooth is off, or Hoopwise may not use it.
+        /// Bluetooth is off, or Hoopsidian may not use it.
         case unavailable(String)
         case searching
         case connecting
@@ -142,7 +142,7 @@ final class ChameleonLink: NSObject {
             state = .searching
             central.scanForPeripherals(withServices: nil, options: nil)
         case .unauthorized:
-            state = .unavailable(Self.chinese ? "Hoopwise 未获蓝牙权限（设置 › Hoopwise）" : "Bluetooth is off for Hoopwise (Settings › Hoopwise)")
+            state = .unavailable(Self.chinese ? "Hoopsidian 未获蓝牙权限（设置 › Hoopsidian）" : "Bluetooth is off for Hoopsidian (Settings › Hoopsidian)")
         case .poweredOff:
             state = .unavailable(Self.chinese ? "蓝牙已关闭" : "Bluetooth is off")
         case .unsupported:

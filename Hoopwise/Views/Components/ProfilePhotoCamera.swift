@@ -235,11 +235,11 @@ final class ProfileCameraModel: NSObject, ObservableObject {
             break
         case .notDetermined:
             guard await AVCaptureDevice.requestAccess(for: .video) else {
-                message = isChinese ? "需要相机权限（设置 › Hoopwise）" : "Camera access is off (Settings › Hoopwise)"
+                message = isChinese ? "需要相机权限（设置 › Hoopsidian）" : "Camera access is off (Settings › Hoopsidian)"
                 return
             }
         default:
-            message = isChinese ? "需要相机权限（设置 › Hoopwise）" : "Camera access is off (Settings › Hoopwise)"
+            message = isChinese ? "需要相机权限（设置 › Hoopsidian）" : "Camera access is off (Settings › Hoopsidian)"
             return
         }
         canFlip = Self.bestDevice(position: .front) != nil

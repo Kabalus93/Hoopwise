@@ -7,14 +7,14 @@ import UniformTypeIdentifiers
 // GAME FILM IN FILES (18 Dec 2026, Luther: "check if the clips being saved in
 // files (not only photos) would work … it would be nice to not have my
 // personal photos on iCloud be populated by game stuff"). A game film can be a
-// FILE instead of a Photos video: it lives in iCloud Drive › Hoopwise › Game
+// FILE instead of a Photos video: it lives in iCloud Drive › Hoopsidian › Game
 // Film (the app's own iCloud container, so it reaches the iPhone, iPad and Mac
 // like the Photos films do, and shows in the Files app), or — with iCloud
 // Drive off for the app — in the app's own storage on this device.
 //
 // The film's media is still a `VaultPhoto` (films, highlights, reels and
 // session clips all carry one): `file` names the film by its path inside the
-// Hoopwise folder, and `localId` is "file:<path>" so no Photos lookup ever
+// Hoopsidian folder, and `localId` is "file:<path>" so no Photos lookup ever
 // matches it. Everything that plays a film goes through `FilmFiles.video` /
 // `FilmFiles.load`, which take either kind.
 
@@ -30,7 +30,7 @@ nonisolated enum FilmFiles {
     private static let lock = NSLock()
     nonisolated(unsafe) private static var cachedCloud: URL??
 
-    /// iCloud Drive › Hoopwise (the container's Documents), or nil when iCloud
+    /// iCloud Drive › Hoopsidian (the container's Documents), or nil when iCloud
     /// Drive is off for the app / not signed in / not entitled. Never call on
     /// the main thread the first time (the system may take a moment).
     static func cloudRoot() -> URL? {
@@ -94,7 +94,7 @@ nonisolated enum FilmFiles {
     }
 
     /// Files a video the coach picked in Files / Finder as a game film. A file
-    /// already in the Hoopwise folder is used where it is; any other is
+    /// already in the Hoopsidian folder is used where it is; any other is
     /// COPIED in (the original is left alone).
     static func file(_ picked: URL, sessionId: UUID?) async throws -> Filed {
         let scoped = picked.startAccessingSecurityScopedResource()
@@ -189,7 +189,7 @@ nonisolated enum FilmFiles {
     private static func loadFile(_ media: VaultPhoto,
                                  progress: @escaping @Sendable (Double) -> Void) async -> Result<AVAsset, VideoPost.LoadProblem> {
         guard let url = await Task.detached(operation: { url(for: media) }).value else {
-            return .failure(VideoPost.LoadProblem(message: "Not in iCloud Drive › Hoopwise on this device",
+            return .failure(VideoPost.LoadProblem(message: "Not in iCloud Drive › Hoopsidian on this device",
                                                   inCloud: true, cancelled: false, notHere: true))
         }
         if isUbiquitous(url), !isDownloaded(url) {

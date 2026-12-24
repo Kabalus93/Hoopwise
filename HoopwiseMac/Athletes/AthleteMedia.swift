@@ -15,7 +15,7 @@ import UniformTypeIdentifiers
 // Stats. Adding and removing are undoable.
 //
 // The DEVELOPMENT build never writes to Photos (it shares the coach's real
-// library): files are not imported and no Hoopwise album is filed there.
+// library): files are not imported and no Hoopsidian album is filed there.
 
 /// Whether this build may write to the Photos library.
 enum VaultPhotosWrites {

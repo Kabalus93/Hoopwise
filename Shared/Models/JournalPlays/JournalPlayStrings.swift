@@ -1,6 +1,6 @@
 import Foundation
 
-// GENERATED from HoopWise Journal's Localizable.xcstrings (the Plays strings
+// GENERATED from Hoopsidian Journal's Localizable.xcstrings (the Plays strings
 // only). Regenerate with the port script rather than hand-editing.
 nonisolated enum JournalPlayStrings {
     struct Entry { let en: String; let enOne: String?; let zh: String? }

@@ -79,7 +79,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		0549816E2EE9F81300C56E5A /* Hoopwise.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hoopwise.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0549816E2EE9F81300C56E5A /* Hoopsidian.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hoopsidian.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0549817F2EE9F81400C56E5A /* HoopwiseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HoopwiseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		054981892EE9F81400C56E5A /* HoopwiseUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = HoopwiseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D8D33562FA0B74100F1AD64 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
@@ -87,8 +87,8 @@
 		2D8D33B22FA0B80800F1AD64 /* SAMWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SAMWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D8D3AA32FA6582F00F1AD64 /* Configuration.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configuration.xcconfig; sourceTree = "<group>"; };
 		5A3E0C01000000000B000001 /* HoopwiseMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HoopwiseMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		5A3E0C02000000000C000001 /* HoopwiseMacWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HoopwiseMacWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		AB0C0E032FB9000000A10C01 /* HoopwiseNotifications.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HoopwiseNotifications.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A3E0C02000000000C000001 /* HoopsidianMacWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HoopsidianMacWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0C0E032FB9000000A10C01 /* HoopsidianNotifications.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HoopsidianNotifications.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -298,7 +298,7 @@
 		0549816F2EE9F81300C56E5A /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				0549816E2EE9F81300C56E5A /* Hoopwise.app */,
+				0549816E2EE9F81300C56E5A /* Hoopsidian.app */,
 				5A3E0C01000000000B000001 /* HoopwiseMac.app */,
 				0549817F2EE9F81400C56E5A /* HoopwiseTests.xctest */,
 				054981892EE9F81400C56E5A /* HoopwiseUITests.xctest */,
@@ -344,7 +344,7 @@
 			packageProductDependencies = (
 			);
 			productName = SAMp;
-			productReference = 0549816E2EE9F81300C56E5A /* Hoopwise.app */;
+			productReference = 0549816E2EE9F81300C56E5A /* Hoopsidian.app */;
 			productType = "com.apple.product-type.application";
 		};
 		0549817E2EE9F81400C56E5A /* HoopwiseTests */ = {
@@ -459,7 +459,7 @@
 			packageProductDependencies = (
 			);
 			productName = HoopwiseMacWidgets;
-			productReference = 5A3E0C02000000000C000001 /* HoopwiseMacWidgets.appex */;
+			productReference = 5A3E0C02000000000C000001 /* HoopsidianMacWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 		AB0C0E0A2FB9000000A10C01 /* HoopwiseNotifications */ = {
@@ -481,7 +481,7 @@
 			packageProductDependencies = (
 			);
 			productName = HoopwiseNotifications;
-			productReference = AB0C0E032FB9000000A10C01 /* HoopwiseNotifications.appex */;
+			productReference = AB0C0E032FB9000000A10C01 /* HoopsidianNotifications.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -702,7 +702,8 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Hoopwise;
+				PRODUCT_NAME = Hoopsidian;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -748,7 +749,8 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = Hoopwise;
+				PRODUCT_NAME = Hoopsidian;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -907,7 +909,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hoopwise.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hoopwise";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hoopsidian.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hoopsidian";
 				XROS_DEPLOYMENT_TARGET = 26.1;
 			};
 			name = Debug;
@@ -934,7 +936,7 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hoopwise.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hoopwise";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Hoopsidian.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Hoopsidian";
 				XROS_DEPLOYMENT_TARGET = 26.1;
 			};
 			name = Release;
@@ -1076,7 +1078,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HoopwiseMac/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HoopWise;
+				INFOPLIST_KEY_CFBundleDisplayName = Hoopsidian;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1087,7 +1089,7 @@
 				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp.macdev;
 				PRODUCT_MODULE_NAME = Hoopwise;
-				PRODUCT_NAME = HoopwiseMac;
+				PRODUCT_NAME = Hoopsidian;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -1119,7 +1121,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HoopwiseMac/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HoopWise;
+				INFOPLIST_KEY_CFBundleDisplayName = Hoopsidian;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1130,7 +1132,7 @@
 				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp;
 				PRODUCT_MODULE_NAME = Hoopwise;
-				PRODUCT_NAME = HoopWise;
+				PRODUCT_NAME = Hoopsidian;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -1157,7 +1159,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HoopwiseMacWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HoopWise;
+				INFOPLIST_KEY_CFBundleDisplayName = Hoopsidian;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1167,7 +1169,8 @@
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp.macdev.MacWidgets;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = HoopwiseMacWidgets;
+				PRODUCT_NAME = Hoopsidian;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1193,7 +1196,7 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HoopwiseMacWidgets/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HoopWise;
+				INFOPLIST_KEY_CFBundleDisplayName = Hoopsidian;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1203,7 +1206,8 @@
 				MACOSX_DEPLOYMENT_TARGET = 27.0;
 				MARKETING_VERSION = 4.0;
 				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp.MacWidgets;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = HoopwiseMacWidgets;
+				PRODUCT_NAME = Hoopsidian;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -1225,7 +1229,7 @@
 				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HoopwiseNotifications/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HoopwiseNotifications;
+				INFOPLIST_KEY_CFBundleDisplayName = Hoopsidian;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1240,7 +1244,8 @@
 					UserNotificationsUI,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp.HoopwiseNotifications;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = HoopwiseNotifications;
+				PRODUCT_NAME = Hoopsidian;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -1259,7 +1264,7 @@
 				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = HoopwiseNotifications/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = HoopwiseNotifications;
+				INFOPLIST_KEY_CFBundleDisplayName = Hoopsidian;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1274,7 +1279,8 @@
 					UserNotificationsUI,
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = OKTO.SAMp.HoopwiseNotifications;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_MODULE_NAME = HoopwiseNotifications;
+				PRODUCT_NAME = Hoopsidian;
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;

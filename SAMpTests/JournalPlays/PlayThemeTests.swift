@@ -4,7 +4,7 @@ import Testing
 import UIKit
 @testable import Hoopwise
 
-/// Play drawing themes (7 Dec 2026): HoopWise or Classic, one choice for the
+/// Play drawing themes (7 Dec 2026): Hoopsidian or Classic, one choice for the
 /// device, followed by every court; a printed sheet picks its own.
 @MainActor
 @Suite(.serialized)
@@ -62,7 +62,7 @@ struct PlayThemeTests {
         store.theme = .hoopwise
         let own = try #require(picture())
         let floor = pixel(own, x: 60, y: own.height - 40)
-        #expect(floor.3 == 0 || floor.0 < 80, "HoopWise leaves the page's own background")
+        #expect(floor.3 == 0 || floor.0 < 80, "Hoopsidian leaves the page's own background")
     }
 
     @Test func aSheetsStyleWinsOverTheDevice() throws {

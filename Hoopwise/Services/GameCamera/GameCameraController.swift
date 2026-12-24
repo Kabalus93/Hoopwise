@@ -17,7 +17,7 @@ import MultipeerConnectivity
 //   start / stop / tracking / aim, and after Stop saves the film into Photos
 //   and files it (`fileGameFilm`).
 // · GUEST — someone else's phone, joined from the iPad's QR code. It records
-//   like a camera but keeps the film in Hoopwise's own folder — never in the
+//   like a camera but keeps the film in Hoopsidian's own folder — never in the
 //   guest's Photos, never in its store — and sends it to the scorer over the
 //   link after Stop. The scorer files it, then says so, and only then is the
 //   guest's copy deleted (Shared/Camera/GuestFilms.swift).

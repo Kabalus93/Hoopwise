@@ -3,7 +3,7 @@ import XCTest
 
 /// The XbotGo Chameleon's Bluetooth protocol (17 Dec 2026). Every frame here
 /// is one captured from the XbotGo app or from the gimbal itself — the
-/// commands Hoopwise sends must match them byte for byte.
+/// commands Hoopsidian sends must match them byte for byte.
 final class ChameleonProtocolTests: XCTestCase {
     private func bytes(_ hex: String) -> [UInt8] {
         hex.split(separator: " ").map { UInt8($0, radix: 16)! }

@@ -165,7 +165,7 @@ struct PlaySheetShareSheet: View {
     @State private var defenders: Bool?
     @State private var people = true
     /// The courts' style on paper — Classic, the coaching sheet's look,
-    /// unless the coach picks HoopWise.
+    /// unless the coach picks Hoopsidian.
     @State private var style: PlayTheme = .classic
     @State private var photos = true
     @State private var preview: UIImage?

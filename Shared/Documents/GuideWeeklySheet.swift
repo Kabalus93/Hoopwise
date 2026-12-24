@@ -536,7 +536,7 @@ private struct PageHeader: View {
         let tint = GuideWeeklyFacts.tint(level.track)
         VStack(spacing: 0) {
             HStack(alignment: .center) {
-                Text(facts.academy.isEmpty ? "HoopWise" : facts.academy)
+                Text(facts.academy.isEmpty ? "Hoopsidian" : facts.academy)
                     .font(.system(size: 12, weight: .bold)).foregroundStyle(ink)
                     .withAcademyLogo(22, spacing: 7)
                     .environment(\.academyOrganization, facts.organizationId)
@@ -741,7 +741,7 @@ private struct PageFooter: View {
     let page: String
     var body: some View {
         HStack {
-            Text(facts.chineseFirst ? "训练指南 · HoopWise Guide" : "HoopWise Guide · 训练指南")
+            Text(facts.chineseFirst ? "训练指南 · Hoopsidian Guide" : "Hoopsidian Guide · 训练指南")
             Spacer()
             Text(spaced(facts.academy)).font(.system(size: 8, weight: .medium)).foregroundStyle(ink)
             Spacer()

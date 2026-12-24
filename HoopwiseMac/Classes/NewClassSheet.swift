@@ -97,7 +97,7 @@ struct NewClassSheet: View {
                 if draft.asksPlan {
                     Section(tr("How will you plan it?", "课怎么安排？")) {
                         Picker("", selection: $draft.plan) {
-                            if guideAge != nil { Text(tr("Follow the HoopWise Guide (recommended)", "跟随 HoopWise 训练指南（推荐）")).tag(ClassCreation.Plan.guide) }
+                            if guideAge != nil { Text(tr("Follow the Hoopsidian Guide (recommended)", "跟随 Hoopsidian 训练指南（推荐）")).tag(ClassCreation.Plan.guide) }
                             Text(tr("Your own phases", "自己的阶段")).tag(ClassCreation.Plan.cycle)
                             Text(tr("Session by session", "逐节安排")).tag(ClassCreation.Plan.none)
                         }

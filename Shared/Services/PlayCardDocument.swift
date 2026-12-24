@@ -125,7 +125,7 @@ enum PlayCardDocument {
     static func render(_ input: Input, to url: URL? = nil) throws -> URL {
         let renderer = PDFDocumentRenderer(margins: PDFMargins(all: 44))
         renderer.onPageBegin = { doc, page in
-            var footer = "HOOPWISE"
+            var footer = "HOOPSIDIAN"
             if let coach = input.coachName { footer += " · \(coach)" }
             footer += " · \(dateString(input.date)) · \(page)"
             var style = PDFTextStyle(font: PDFFont.bilingual(size: 7.5), color: secondary)
