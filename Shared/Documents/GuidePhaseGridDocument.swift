@@ -70,6 +70,17 @@ private struct PhasePrintBand {
     let places: [GuidePhaseGrid.LanePlace]
     let drillCount: Int
     let rules: [Int: [String]]
+
+    static let gridHeight: CGFloat = 406
+    static let lineHeight: CGFloat = 12
+    static let minimumDrillHeight: CGFloat = 32
+    var drillsOnPage: Int { max(0, min(drillCount, lanes.upperBound) - lanes.lowerBound) }
+    var minimumHeight: CGFloat { fixedHeight + CGFloat(drillsOnPage) * Self.minimumDrillHeight }
+    var fixedHeight: CGFloat {
+        let lines = lanes.count - drillsOnPage
+        let textHeight = CGFloat(lines) * Self.lineHeight
+        return 16 + (drillsOnPage == 0 ? max(40, textHeight) : textHeight)
+    }
 }
 
 /// Stored words for one drill on a stretch export. Empty fields stay empty.
@@ -223,8 +234,7 @@ enum GuidePhaseGridRenderer {
     fileprivate static func columnWidth(_ count: Int) -> CGFloat { (gridWidth - gutter) / CGFloat(count) }
 
     @MainActor
-    // Each printed lane has room for three lines even on a full page.
-    // Split at measured line breaks so a long custom rule can cross pages.
+    // Rules share one compact text block per session. Measure only actual lines.
     static func ruleRows(_ rules: [SessionRule], chineseFirst: Bool, width: CGFloat) -> [String] {
         let english = SessionRule.common(chinese: false)
         let chinese = SessionRule.common(chinese: true)
@@ -241,19 +251,15 @@ enum GuidePhaseGridRenderer {
             } else {
                 title = rule.text
             }
-            let text = (chineseFirst ? "规则 · " : "Rule · ") + title.trimmingCharacters(in: .whitespacesAndNewlines)
+            let text = title.trimmingCharacters(in: .whitespacesAndNewlines)
             let attributed = NSAttributedString(string: text, attributes: [.font: font])
             let typesetter = CTTypesetterCreateWithAttributedString(attributed)
             var start = 0
             while start < attributed.length {
-                var end = start
-                for _ in 0..<3 where end < attributed.length {
-                    let length = CTTypesetterSuggestLineBreak(typesetter, end, Double(width - 24))
-                    guard length > 0 else { end = attributed.length; break }
-                    end += length
-                }
+                let length = CTTypesetterSuggestLineBreak(typesetter, start, Double(width - 24))
+                let end = length > 0 ? start + length : attributed.length
                 let chunk = (text as NSString).substring(with: NSRange(location: start, length: end - start))
-                rows.append(chunk.trimmingCharacters(in: .whitespacesAndNewlines))
+                rows.append((start == 0 ? "• " : "  ") + chunk.trimmingCharacters(in: .whitespacesAndNewlines))
                 start = end
             }
         }
@@ -271,7 +277,7 @@ enum GuidePhaseGridRenderer {
         for start in stride(from: first, through: last, by: per) {
             let sessions = Array(start...min(last,start + per - 1))
             var bands: [PhasePrintBand] = []
-            var available = 8
+            var available = PhasePrintBand.gridHeight
             var part = 1
             for stage in GuidePhaseGrid.stages {
                 let places = GuidePhaseGrid.lanePlaces(boxes: facts.boxes, stage: stage, sessions: sessions)
@@ -282,22 +288,33 @@ enum GuidePhaseGridRenderer {
                         rules[n] = ruleRows(items, chineseFirst: facts.chineseFirst, width: columnWidth(sessions.count))
                     }
                 }
-                let drillCount = (places.map(\.lane).max() ?? -1) + 1
                 let ruleCount = rules.values.map(\.count).max() ?? 0
+                let drillCount = (places.map(\.lane).max() ?? (ruleCount == 0 ? 0 : -1)) + 1
                 let count = max(1, drillCount + ruleCount)
                 var lower = 0
                 while lower < count {
-                    if available == 0 || (count <= 8 && count > available) {
+                    func makeBand(_ upper: Int) -> PhasePrintBand {
+                        .init(stage: stage, lanes: lower..<upper, places: places, drillCount: drillCount, rules: rules)
+                    }
+                    // Keep the block together unless it exceeds a whole sheet.
+                    var band = makeBand(count)
+                    if band.minimumHeight > available && !bands.isEmpty {
                         sheets.append((sessions,bands,part))
                         part += 1
                         bands = []
-                        available = 8
+                        available = PhasePrintBand.gridHeight
                     }
-                    let length = min(count - lower, available)
-                    bands.append(.init(stage: stage, lanes: lower..<(lower + length), places: places,
-                                       drillCount: drillCount, rules: rules))
-                    lower += length
-                    available -= length
+                    if band.minimumHeight > available {
+                        band = makeBand(lower + 1)
+                        while band.lanes.upperBound < count {
+                            let next = makeBand(band.lanes.upperBound + 1)
+                            guard next.minimumHeight <= available else { break }
+                            band = next
+                        }
+                    }
+                    bands.append(band)
+                    lower = band.lanes.upperBound
+                    available -= band.minimumHeight
                 }
             }
             if !bands.isEmpty { sheets.append((sessions,bands,part)) }
@@ -332,7 +349,11 @@ private struct GuidePhaseGridPage: View {
     private var unit: CGFloat { GuidePhaseGridRenderer.columnWidth(sessions.count) }
     private var first: Int { sessions.first ?? 1 }
     private var last: Int { sessions.last ?? first }
-    private var strideHeight: CGFloat { (406 - CGFloat(bands.count) * 16) / CGFloat(max(1,bands.reduce(0) { $0 + $1.lanes.count })) }
+    private var strideHeight: CGFloat {
+        let space = PhasePrintBand.gridHeight - bands.reduce(CGFloat.zero) { $0 + $1.fixedHeight }
+        let count = bands.reduce(0) { $0 + $1.drillsOnPage }
+        return space / CGFloat(max(1, count))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -374,7 +395,7 @@ private struct GuidePhaseGridPage: View {
     }
 
     private func band(_ b: PhasePrintBand) -> some View {
-        let h = strideHeight * CGFloat(b.lanes.count) + 16
+        let h = strideHeight * CGFloat(b.drillsOnPage) + b.fixedHeight
         return ZStack(alignment: .topLeading) {
             HStack(spacing: 0) {
                 VStack(spacing: 3) {
@@ -393,14 +414,12 @@ private struct GuidePhaseGridPage: View {
             ForEach(sessions, id: \.self) { n in
                 let rows = b.rules[n] ?? []
                 ForEach(rows.indices.filter { b.lanes.contains(b.drillCount + $0) }, id: \.self) { i in
+                    let line = i - max(0, b.lanes.lowerBound - b.drillCount)
                     Text(verbatim: rows[i])
-                        .font(.system(size: 9.5)).minimumScaleFactor(0.8).lineLimit(3)
-                        .padding(.horizontal, 6)
-                        .frame(width: unit - 8, height: min(52, strideHeight - 3), alignment: .leading)
-                        .background(Color.indigo.opacity(0.07))
-                        .overlay(alignment: .leading) { Rectangle().fill(Color.indigo).frame(width: 2) }
-                        .offset(x: gutter + CGFloat(n - first) * unit + 4,
-                                y: 8 + CGFloat(b.drillCount + i - b.lanes.lowerBound) * strideHeight)
+                        .font(.system(size: 9.5)).minimumScaleFactor(0.8).lineLimit(1)
+                        .frame(width: unit - 16, height: PhasePrintBand.lineHeight, alignment: .leading)
+                        .offset(x: gutter + CGFloat(n - first) * unit + 8,
+                                y: 8 + CGFloat(b.drillsOnPage) * strideHeight + CGFloat(line) * PhasePrintBand.lineHeight)
                 }
             }
             ForEach(b.places.filter { b.lanes.contains($0.lane) }, id: \.key) { p in

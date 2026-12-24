@@ -366,6 +366,40 @@ final class GuidePhaseGridTests: XCTestCase {
         XCTAssertFalse(text.contains(pathwayPurposePrefix), text)
     }
 
+    func testCompactRulesStayOnOneGridPage() throws {
+        var facts = try XCTUnwrap(GuidePhaseGridFacts.guide(age: "U6", track: "C", phase: 1, chineseFirst: false))
+        facts.chineseFirst = true
+        facts.sessionFrom = 6
+        facts.sessionTo = 10
+        facts.boxes = []
+        for n in 6...10 {
+            for stage in ["routine", "target", "game"] {
+                let lanes = stage == "game" ? 0 : 4
+                var box = routineBox(session: n, names: (0..<lanes).map { ("Drill \($0)", n, n) })
+                box.stage = stage
+                if stage == "game" {
+                    box.rules = ["不抢手中球", "走步宽松判罚", "进攻3秒内出手"].map { SessionRule(text: $0) }
+                }
+                facts.boxes.append(box)
+            }
+        }
+        let pages = GuidePhaseGridRenderer.pages(facts)
+        XCTAssertEqual(pages.count, 1)
+        let pdf = try XCTUnwrap(PDFDocument(data: GuideSheetRenderer.pdf(pages, size: GuideSheetRenderer.landscapeSize)))
+        // PDFKit can extract Chinese glyphs as compatibility radicals.
+        let text = try XCTUnwrap(pdf.string).precomposedStringWithCompatibilityMapping
+        for rule in ["不抢手中球", "走步宽松判罚", "进攻3秒内出手"] {
+            XCTAssertEqual(text.components(separatedBy: rule).count - 1, 5)
+        }
+        XCTAssertFalse(text.contains("待填写"))
+        for i in facts.boxes.indices where facts.boxes[i].stage == "game" {
+            let n = facts.boxes[i].session
+            facts.boxes[i].drills = [.init(name: "3v3", spanStart: n, spanEnd: n)]
+            facts.boxes[i].empty = false
+        }
+        XCTAssertEqual(GuidePhaseGridRenderer.pages(facts).count, 1)
+    }
+
     func testPrintedGameRulesRespectRangeAndContinueWithoutDrills() throws {
         var facts = try XCTUnwrap(GuidePhaseGridFacts.guide(age: "U6", track: "C", phase: 1, chineseFirst: false))
         facts.sessionFrom = 6
