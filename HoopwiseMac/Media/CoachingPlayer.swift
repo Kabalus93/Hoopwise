@@ -32,6 +32,8 @@ struct PlayerSurfaceMac: NSViewRepresentable {
 struct CoachingPlayer: View {
     let playback: ClipPlayback
     var marks: [Double] = []
+    // In a scoring window the court owns the number and letter keys.
+    var scoringRange: FilmDeskRange? = nil
     @State private var dragStart: Double?
     /// The picture's zoom (trackpad pinch, ⌘= / ⌘−, a double-click) and where
     /// it has been moved to (LEDGER CMP-087).
@@ -92,7 +94,7 @@ struct CoachingPlayer: View {
                                 .padding(6).background(.black.opacity(0.45), in: Circle()).foregroundStyle(.white)
                         }
                         .buttonStyle(.plain)
-                        .help(playback.isMuted ? tr("Sound on (M)", "打开声音（M）") : tr("Sound off (M)", "关闭声音（M）"))
+                        .help(scoringRange != nil ? tr("Toggle sound", "切换声音") : playback.isMuted ? tr("Sound on (M)", "打开声音（M）") : tr("Sound off (M)", "关闭声音（M）"))
                         .padding(8)
                     }
                     .accessibilityIdentifier("clip.player.picture")
@@ -100,7 +102,7 @@ struct CoachingPlayer: View {
             .aspectRatio(16 / 9, contentMode: .fit)
             .clipShape(RoundedRectangle(cornerRadius: 8))
 
-            ScrubBar(playback: playback, marks: marks)
+            ScrubBar(playback: playback, marks: marks, selection: scoringRange)
                 .frame(height: 22)
 
             HStack(spacing: 10) {
@@ -115,15 +117,27 @@ struct CoachingPlayer: View {
                 Button { playback.step(1) } label: { Image(systemName: "forward.frame.fill") }
                     .help(tr("Frame on (.)", "前进一帧（.）"))
                 Spacer()
-                Picker(tr("Speed", "速度"), selection: Binding(get: { playback.speed }, set: { playback.setSpeed($0) })) {
-                    ForEach(ClipPlayback.speeds, id: \.self) { Text(ClipPlayback.speedLabel($0)).tag($0) }
-                }
-                .pickerStyle(.segmented).fixedSize()
-                .help(tr("Speed (1–4)", "速度（1–4）"))
-                Button(tr("A", "A")) { playback.markLoopStart() }.help(tr("Loop starts here (A)", "循环起点（A）"))
-                Button(tr("B", "B")) { playback.markLoopEnd() }.help(tr("Loop ends here (B)", "循环终点（B）"))
-                if playback.loop != nil {
-                    Button { playback.clearLoop() } label: { Image(systemName: "xmark") }.help(tr("Clear the loop (Esc)", "清除循环（Esc）"))
+                if scoringRange != nil {
+                    Menu(ClipPlayback.speedLabel(playback.speed)) {
+                        ForEach(ClipPlayback.speeds, id: \.self) { speed in
+                            Button(ClipPlayback.speedLabel(speed)) { playback.setSpeed(speed) }
+                        }
+                        Divider()
+                        Button(tr("Loop start", "循环起点")) { playback.markLoopStart() }
+                        Button(tr("Loop end", "循环终点")) { playback.markLoopEnd() }
+                        Button(tr("Clear loop", "清除循环")) { playback.clearLoop() }
+                    }.fixedSize().help(tr("Speed and loop", "速度和循环"))
+                } else {
+                    Picker(tr("Speed", "速度"), selection: Binding(get: { playback.speed }, set: { playback.setSpeed($0) })) {
+                        ForEach(ClipPlayback.speeds, id: \.self) { Text(ClipPlayback.speedLabel($0)).tag($0) }
+                    }
+                    .pickerStyle(.segmented).fixedSize()
+                    .help(tr("Speed (1–4)", "速度（1–4）"))
+                    Button(tr("A", "A")) { playback.markLoopStart() }.help(tr("Loop starts here (A)", "循环起点（A）"))
+                    Button(tr("B", "B")) { playback.markLoopEnd() }.help(tr("Loop ends here (B)", "循环终点（B）"))
+                    if playback.loop != nil {
+                        Button { playback.clearLoop() } label: { Image(systemName: "xmark") }.help(tr("Clear the loop (Esc)", "清除循环（Esc）"))
+                    }
                 }
                 Divider().frame(height: 16)
                 Button { setZoom(ClipPlayback.zoomed(zoom, by: 1 / 1.5), in: surface) } label: { Image(systemName: "minus.magnifyingglass") }
@@ -135,9 +149,10 @@ struct CoachingPlayer: View {
             }
             .controlSize(.small)
         }
-        .focusable()
+        .focusable(scoringRange == nil)
         .focusEffectDisabled()
         .onKeyPress { press in
+            guard scoringRange == nil else { return .ignored }
             switch press.characters.lowercased() {
             case " ": playback.toggle()
             case ",": playback.step(-1)
@@ -180,6 +195,7 @@ struct CoachingPlayer: View {
 private struct ScrubBar: View {
     let playback: ClipPlayback
     let marks: [Double]
+    let selection: FilmDeskRange?
 
     var body: some View {
         GeometryReader { geo in
@@ -194,7 +210,12 @@ private struct ScrubBar: View {
                         .offset(x: x(loop.lowerBound))
                 }
                 Capsule().fill(Color.accentColor).frame(width: x(playback.time), height: 6)
-                ForEach(marks.filter { part.contains($0) }, id: \.self) { m in
+                if let start = selection?.inPoint {
+                    let end = selection?.outPoint ?? playback.time
+                    Rectangle().fill(Color.yellow.opacity(0.65))
+                        .frame(width: max(3, x(end) - x(start)), height: 12).offset(x: x(start))
+                }
+                ForEach(Array(Set(marks.filter { part.contains($0) })).sorted(), id: \.self) { m in
                     Rectangle().fill(.primary.opacity(0.6)).frame(width: 2, height: 12).offset(x: x(m) - 1)
                 }
                 Circle().fill(.white).shadow(radius: 1).frame(width: 14, height: 14).offset(x: x(playback.time) - 7)

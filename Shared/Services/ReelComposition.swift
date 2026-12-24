@@ -219,14 +219,34 @@ final class ReelPlayback {
         let mine = generation
         let keep = time
         let wasPlaying = isPlaying
-        assets = await ReelComposition.assets(for: reel, cache: assets)
+        // Preview only. Keep the saved reel and high-quality export on original time.
+        var viewing = reel
+        var sources = assets.filter { !$0.key.hasPrefix("preview:") }
+        for i in viewing.clips.indices {
+            let clip = viewing.clips[i]
+            guard let film = clip.filmId, let cut = clip.cutId else { continue }
+            let file = FilmPreviews.url(film: film, cut: cut, start: clip.start, end: clip.end)
+            guard FileManager.default.fileExists(atPath: file.path) else { continue }
+            let key = "preview:" + file.lastPathComponent
+            sources[key] = AVURLAsset(url: file)
+            viewing.clips[i].media.localId = key
+            viewing.clips[i].start = 0
+            viewing.clips[i].end = clip.end - clip.start
+            viewing.clips[i].freezes = clip.freezes.map { freeze in
+                var copy = freeze
+                copy.at -= clip.start
+                return copy
+            }
+        }
+        let loaded = await ReelComposition.assets(for: viewing, cache: sources)
         guard mine == generation else { return }
-        missing = reel.clips.filter { assets[$0.media.localId] == nil }.count
+        assets = loaded
+        missing = viewing.clips.filter { assets[$0.media.localId] == nil }.count
         debugLog("🎞️ reel load: \(reel.clips.count) clips, \(missing) not on this device, access \(PhotoVault.hasAccess)")
-        let shape = await ReelComposition.shape(of: reel, assets: assets)
+        let shape = await ReelComposition.shape(of: viewing, assets: assets)
         guard mine == generation else { return }
         if shape != frameSize { frameSize = shape }
-        guard let made = try? await ReelComposition.build(reel, assets: assets, render: shape, voice: voice),
+        guard let made = try? await ReelComposition.build(viewing, assets: assets, render: shape, voice: voice),
               mine == generation else { loading = false; return }
         built = reel
         let item = AVPlayerItem(asset: made.composition)

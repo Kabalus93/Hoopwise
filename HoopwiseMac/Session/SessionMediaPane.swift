@@ -21,6 +21,7 @@ struct SessionMediaPane: View {
     @State private var selection: Set<MediaPick> = []
     @State private var confirming = false
     @State private var opened: Opened?
+    @State private var playbackSelection: EvidenceSelection?
     /// Score a game from film (18 Dec 2026): pick the film and the game;
     /// a new game is set up first.
     private struct ScoreRequest: Identifiable {
@@ -93,6 +94,7 @@ struct SessionMediaPane: View {
                  : tr("The film stays in Photos. The stats stay unless you choose to delete them — that changes the score and the players' numbers. Edit ▸ Undo puts it all back.",
                       "录像仍在“照片”中。数据默认保留；删除数据会改变比分和球员数据。编辑 ▸ 撤销可全部放回。"))
         }
+        .sheet(item: $playbackSelection) { EvidencePlayer(selection: $0) }
         .sheet(item: $opened) { o in VaultItemPage(studentId: o.student, entry: o.entry).environmentObject(data) }
         .sheet(item: $scoreRequest) { request in
             ScoreFilmSetup(session: session, initial: nil, initialGame: request.game) { filmId, gameId in
@@ -141,6 +143,7 @@ struct SessionMediaPane: View {
                     }.buttonStyle(.borderedProminent)
                 }
             }
+            PrepareClips(items: FilmEvidence.sessionClips(films))
             ForEach(films) { film in
                 Button { openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id)) } label: {
                     HStack(spacing: 14) {
@@ -297,7 +300,11 @@ struct SessionMediaPane: View {
         }.frame(width: 164, alignment: .leading)
         .overlay(selectionMark(pick))
         .contentShape(Rectangle())
-        .onTapGesture(count: 2) { open() }
+        .onTapGesture(count: 2) {
+            if let film, film.id == play.chosen.filmId {
+                playbackSelection = EvidenceSelection(items: [FilmEvidence(film: film, cut: play.chosen.cut)])
+            }
+        }
         .onTapGesture { click(pick) }
         .contextMenu { tileMenu(pick, open: open) }
         .accessibilityIdentifier("media.athlete.highlight")

@@ -28,11 +28,14 @@ struct FilmScoringScreen: View {
     @Environment(\.dismiss) private var dismiss
     @State private var playback = ClipPlayback()
     @State private var editor: FilmWindowTarget?
+    @State private var draft = ScoreClipDraft()
     @Environment(\.horizontalSizeClass) private var horizontal
     @Environment(\.verticalSizeClass) private var vertical
     private var compact: Bool { horizontal == .compact || vertical == .compact }
     private var filmTools: some View {
-        ScoringFilmTools(film: film, playback: playback) { editor = $0 }
+        VStack(spacing: 4) {
+            ScoringFilmTools(film: film, playback: playback, draft: $draft) { editor = $0 }
+        }.padding(.horizontal, 10)
     }
     @State private var footage = AngleFootage()
     @State private var court = CourtBoard()
@@ -72,14 +75,26 @@ struct FilmScoringScreen: View {
                         VStack(spacing: 0) {
                             controls
                             ScrollView {
+                                if draft.range.isClosed {
+                                    ScoreClipEditor(filmId: film.id, playback: playback, game: game, draft: $draft)
+                                        .padding(.horizontal, 6)
+                                }
                                 board.frame(height: teams.contains { $0.playerIds.count > ($0.starters ?? 5) } ? 490 : 400)
                             }.scrollBounceBehavior(.basedOnSize)
                         }.disabled(playback.duration <= 0)
                     }
                 } else {
                     video.frame(height: max(220, geo.size.height * 0.40))
+                    if playback.duration > 0 { filmTools }
                     controls.disabled(playback.duration <= 0)
-                    board.disabled(playback.duration <= 0)
+                    ScrollView {
+                        if draft.range.isClosed {
+                            ScoreClipEditor(filmId: film.id, playback: playback, game: game, draft: $draft)
+                                .padding(.horizontal, 16)
+                        }
+                        board.frame(height: max(460, geo.size.height * 0.60 - 180))
+                            .disabled(playback.duration <= 0)
+                    }.scrollBounceBehavior(.basedOnSize)
                 }
             }
         }
@@ -147,7 +162,6 @@ struct FilmScoringScreen: View {
             Spacer()
             scoreboard
             Spacer()
-            if !compact && playback.duration > 0 { filmTools }
             Button { showingHistory = true } label: { Image(systemName: "list.bullet.rectangle") }
                 .accessibilityLabel(isChinese ? "记录" : "History")
                 .accessibilityIdentifier("filmScore.history")

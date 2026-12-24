@@ -453,6 +453,8 @@ nonisolated struct FilmReview: Codable, Hashable, Sendable {
     var kind: Kind
     var note: String
     var discussedAt: Date?
+    // Older single-clip observations use the cut ID until another example is added.
+    var topicID: UUID? = nil
 
     func cut(start: Double, end: Double, playerName: String, chinese: Bool, updating existing: FilmCut? = nil) -> FilmCut {
         var cut = FilmCut(start: start, end: end)
@@ -462,5 +464,67 @@ nonisolated struct FilmReview: Codable, Hashable, Sendable {
         cut.end = end
         cut.review = self
         return cut
+    }
+}
+
+nonisolated struct FilmEvidence: Identifiable {
+    let film: StudyFilm
+    let cut: FilmCut
+    var id: UUID { cut.id }
+    var date: Date { film.game?.start ?? film.createdAt }
+
+    static func sessionClips(_ films: [StudyFilm]) -> [Self] {
+        films.flatMap { film in
+            film.cuts.filter { $0.review != nil || $0.isAuto || !($0.players ?? []).isEmpty }
+                .map { Self(film: film, cut: $0) }
+        }
+    }
+}
+
+nonisolated struct ReviewTopic: Identifiable {
+    let id: UUID
+    let review: FilmReview
+    var clips: [FilmEvidence]
+
+    static func list(_ films: [StudyFilm], player: UUID? = nil, session: UUID? = nil) -> [Self] {
+        var groups: [UUID: Self] = [:]
+        for film in films where session == nil || film.game?.sessionId == session {
+            for cut in film.cuts {
+                guard let review = cut.review, player == nil || review.player == player else { continue }
+                let id = review.topicID ?? cut.id
+                let item = FilmEvidence(film: film, cut: cut)
+                if var group = groups[id] {
+                    guard group.review.player == review.player else { continue }
+                    group.clips.append(item)
+                    // Any new, undiscussed example brings the point back to the coach.
+                    if group.review.discussedAt != nil && review.discussedAt == nil {
+                        group = Self(id: id, review: review, clips: group.clips)
+                    }
+                    groups[id] = group
+                } else {
+                    groups[id] = Self(id: id, review: review, clips: [item])
+                }
+            }
+        }
+        return groups.values.map { group in
+            var result = group
+            result.clips.sort {
+                if $0.date != $1.date { return $0.date > $1.date }
+                if $0.cut.start != $1.cut.start { return $0.cut.start < $1.cut.start }
+                return $0.id.uuidString < $1.id.uuidString
+            }
+            return result
+        }.sorted {
+            let a = $0.clips.first?.date ?? .distantPast, b = $1.clips.first?.date ?? .distantPast
+            if a != b { return a > b }
+            return ($0.clips.first?.cut.start ?? 0) < ($1.clips.first?.cut.start ?? 0)
+        }
+    }
+
+    var attachment: FilmReview {
+        var value = review
+        value.topicID = id
+        value.discussedAt = nil
+        return value
     }
 }

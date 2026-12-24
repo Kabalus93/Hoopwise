@@ -327,42 +327,24 @@ struct PlayReferencePhoto: View {
     }
 }
 
-/// Both views read the saved cut directly so a re-trim, discussion or deletion
-/// is reflected on the session and the athlete without a second copy.
+/// A single observation can span sessions. The session view only lists its own examples.
 struct CoachingReviews: View {
     @EnvironmentObject private var data: DataManager
     var player: UUID? = nil
     var session: UUID? = nil
     @State private var expanded = false
     @State private var showDiscussed = false
+    @State private var openTopics: Set<UUID> = []
+    @State private var playing: EvidenceSelection?
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
     #else
-    @State private var opened: Evidence?
+    @State private var opened: FilmEvidence?
     #endif
-
-    private struct Evidence: Identifiable {
-        let film: StudyFilm
-        let cut: FilmCut
-        let review: FilmReview
-        var id: UUID { cut.id }
-        var date: Date { film.game?.start ?? film.createdAt }
-    }
-
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
-    private var entries: [Evidence] {
-        var list: [Evidence] = []
-        for film in data.studyFilms where session == nil || film.game?.sessionId == session {
-            for cut in film.cuts {
-                guard let review = cut.review, player == nil || review.player == player else { continue }
-                list.append(Evidence(film: film, cut: cut, review: review))
-            }
-        }
-        return list.sorted { $0.date == $1.date ? $0.cut.start < $1.cut.start : $0.date > $1.date }
-    }
 
     var body: some View {
-        let items = entries
+        let items = ReviewTopic.list(data.studyFilms, player: player, session: session)
         let pending = items.filter { $0.review.discussedAt == nil }
         let done = items.filter { $0.review.discussedAt != nil }
         if !items.isEmpty {
@@ -385,6 +367,7 @@ struct CoachingReviews: View {
             }
             .padding(16).background(.secondary.opacity(0.07), in: RoundedRectangle(cornerRadius: 14))
             .accessibilityIdentifier("film.coachingReviews")
+            .sheet(item: $playing) { EvidencePlayer(selection: $0) }
             #if os(iOS)
             .fullScreenCover(item: $opened) { item in
                 FilmDeskHost(target: FilmWindowTarget(film: item.film.id, cut: item.cut.id))
@@ -393,38 +376,175 @@ struct CoachingReviews: View {
         }
     }
 
-    private func row(_ item: Evidence) -> some View {
-        let review = item.review
+    private func row(_ topic: ReviewTopic) -> some View {
+        let review = topic.review
         let person = player == nil ? data.shortName(review.player) + " · " : ""
-        let timing = FilmStudy.label(item.cut.start) + " – " + FilmStudy.label(item.cut.end)
-        return VStack(alignment: .leading, spacing: 7) {
+        let count = topic.clips.count
+        return VStack(alignment: .leading, spacing: 8) {
             Divider()
             Text(person + review.kind.title(zh)).font(.subheadline.weight(.semibold))
             Text(review.note).fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
-            if let date = review.discussedAt {
-                Text((zh ? "已沟通 · " : "Discussed · ") + date.formatted(date: .abbreviated, time: .omitted))
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-            Text(item.film.title + " · " + item.date.formatted(date: .abbreviated, time: .omitted))
-                .font(.caption).foregroundStyle(.secondary)
             HStack {
-                Button {
-                    #if os(macOS)
-                    openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: item.film.id, cut: item.cut.id))
-                    #else
-                    opened = item
-                    #endif
-                } label: { Label(timing, systemImage: "play.fill").monospacedDigit() }
+                Button { playing = EvidenceSelection(items: topic.clips) } label: {
+                    Label(zh ? "播放 \(count) 段" : (count == 1 ? "Play clip" : "Play \(count) clips"), systemImage: "play.fill")
+                }
                 Spacer()
                 Button(review.discussedAt == nil ? (zh ? "标记已沟通" : "Mark discussed") : (zh ? "重新跟进" : "Reopen")) {
-                    data.setFilm(item.film.id) { film in
-                        guard let i = film.cuts.firstIndex(where: { $0.id == item.id }),
-                              film.cuts[i].review == review else { return }
-                        film.cuts[i].review?.discussedAt = review.discussedAt == nil ? Date() : nil
-                    }
-                }
+                    var updated = topic.attachment
+                    updated.discussedAt = review.discussedAt == nil ? Date() : nil
+                    data.updateTopic(topic.id, review: updated)
+                }.help(zh ? "适用于所有课次中的同一复盘" : "Applies to this point across all sessions")
             }.buttonStyle(.bordered).font(.subheadline)
+            DisclosureGroup(zh ? "证据片段" : "Evidence", isExpanded: Binding(get: { openTopics.contains(topic.id) }, set: {
+                if $0 { openTopics.insert(topic.id) } else { openTopics.remove(topic.id) }
+            })) {
+                VStack(alignment: .leading, spacing: 8) {
+                    PrepareClips(items: topic.clips)
+                    ForEach(topic.clips) { clip in
+                        HStack {
+                            Button {
+                                playing = EvidenceSelection(items: topic.clips, index: topic.clips.firstIndex { $0.id == clip.id } ?? 0)
+                            } label: {
+                                Label(FilmStudy.label(clip.cut.start) + " – " + FilmStudy.label(clip.cut.end), systemImage: "play.circle")
+                            }
+                            Text(clip.film.title + " · " + clip.date.formatted(date: .abbreviated, time: .omitted))
+                                .font(.caption).lineLimit(2).foregroundStyle(.secondary)
+                            Spacer()
+                            Button {
+                                #if os(macOS)
+                                openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: clip.film.id, cut: clip.cut.id))
+                                #else
+                                opened = clip
+                                #endif
+                            } label: { Label(zh ? "编辑原片" : "Edit original", systemImage: "scissors").labelStyle(.iconOnly) }
+                        }
+                    }
+                }.padding(.top, 6)
+            }
         }.padding(.vertical, 4)
+    }
+}
+
+struct EvidenceSelection: Identifiable {
+    let id = UUID()
+    let items: [FilmEvidence]
+    var index = 0
+}
+
+struct EvidencePlayer: View {
+    let selection: EvidenceSelection
+    @Environment(\.dismiss) private var dismiss
+    @State private var selectedIndex: Int?
+    private var index: Int { selectedIndex ?? selection.index }
+    @State private var retry = 0
+    @State private var player: AVPlayer?
+    @State private var failed = false
+    @State private var progress = 0.0
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    private var item: FilmEvidence { selection.items[index] }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                Text(item.cut.name).font(.headline).lineLimit(2)
+                Spacer()
+                Button(zh ? "完成" : "Done") { dismiss() }.keyboardShortcut(.cancelAction)
+            }
+            if let review = item.cut.review { Text(review.note).fixedSize(horizontal: false, vertical: true) }
+            ZStack {
+                Color.black
+                if let player { VideoPlayer(player: player) }
+                else if failed {
+                    VStack {
+                        Text(zh ? "无法准备片段，请检查原录像和本机空间。" : "Clip unavailable. Check the original recording and device storage.")
+                        Button(zh ? "重试" : "Retry") { retry += 1 }
+                    }.foregroundStyle(.white)
+                } else {
+                    VStack {
+                        if progress > 0 && progress < 1 { ProgressView(value: progress).frame(maxWidth: 240) }
+                        else { ProgressView() }
+                        Text(progress > 0 && progress < 1 ? (zh ? "正在下载原录像" : "Downloading recording") : (zh ? "正在准备片段…" : "Preparing clip…"))
+                    }.foregroundStyle(.white)
+                }
+            }.clipShape(RoundedRectangle(cornerRadius: 12))
+            HStack {
+                Button { selectedIndex = index - 1 } label: { Image(systemName: "chevron.left") }.disabled(index == 0)
+                Text("\(index + 1) / \(selection.items.count)").monospacedDigit()
+                Button { selectedIndex = index + 1 } label: { Image(systemName: "chevron.right") }.disabled(index + 1 >= selection.items.count)
+                Spacer()
+                Text(item.date.formatted(date: .abbreviated, time: .omitted) + " · " + FilmStudy.label(item.cut.start))
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }.padding()
+        #if os(macOS)
+        .frame(minWidth: 580, idealWidth: 810, minHeight: 420, idealHeight: 580)
+        #endif
+        .task(id: "\(index)-\(retry)") {
+            player?.pause()
+            player = nil
+            failed = false
+            progress = 0
+            let current = item
+            guard let url = await FilmPreviews.prepare(current, progress: { value in
+                Task { @MainActor in if current.id == item.id { progress = value } }
+            }) else { if !Task.isCancelled { failed = true }; return }
+            guard !Task.isCancelled else { return }
+            let av = AVPlayer(url: url)
+            player = av
+            av.play()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemFailedToPlayToEndTime)) { event in
+            guard let playing = player?.currentItem, event.object as? AVPlayerItem === playing else { return }
+            player = nil
+            try? FileManager.default.removeItem(at: FilmPreviews.url(item))
+            failed = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)) { event in
+            guard let playing = player?.currentItem, event.object as? AVPlayerItem === playing else { return }
+            if index + 1 < selection.items.count { selectedIndex = index + 1 }
+        }
+        .onDisappear { player?.pause(); player = nil }
+    }
+}
+
+struct PrepareClips: View {
+    let items: [FilmEvidence]
+    @State private var working = false
+    @State private var ready = 0
+    @State private var tried = false
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    private var key: String { items.map { FilmPreviews.url($0).lastPathComponent }.joined() }
+    var body: some View {
+        if !items.isEmpty {
+            HStack {
+                if ready < items.count {
+                    Button(working ? (zh ? "取消" : "Cancel") : (zh ? "准备离线片段" : "Prepare clips offline")) { working.toggle() }
+                        .buttonStyle(.bordered)
+                }
+                if working { ProgressView().controlSize(.small) }
+                Text(zh ? "本机可用 \(ready)/\(items.count)" : "\(ready)/\(items.count) on this device")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            .onReceive(NotificationCenter.default.publisher(for: FilmPreviews.didChange)) { _ in
+                ready = items.filter { FilmPreviews.ready($0) }.count
+            }
+            .task(id: key + String(working)) {
+                ready = items.filter { FilmPreviews.ready($0) }.count
+                guard working else { return }
+                for item in items where !FilmPreviews.ready(item) {
+                    if Task.isCancelled { return }
+                    _ = await FilmPreviews.prepare(item)
+                    guard !Task.isCancelled else { return }
+                    ready = items.filter { FilmPreviews.ready($0) }.count
+                }
+                tried = true
+                working = false
+            }
+            if tried && !working && ready < items.count {
+                Text(zh ? "部分片段不可用，请检查原录像和存储空间。" : "Some clips are unavailable. Check the source recordings and storage.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
     }
 }
 
@@ -775,9 +895,121 @@ struct MediaIndicator: View {
     }
 }
 
+/// One mark range shared by the transport, scoring shortcuts and the note editor.
+struct ScoreClipDraft {
+    var range = FilmDeskRange()
+    var player: UUID?
+    var kind: FilmReview.Kind?
+    var attached: FilmReview?
+    var note = ""
+    var feedback = ""
+    var previewEnd: Double?
+
+    @MainActor mutating func mark(_ start: Bool, playback: ClipPlayback, selected: UUID?) {
+        previewEnd = nil
+        feedback = ""
+        if start {
+            range.markIn(at: playback.time)
+        } else {
+            playback.pause()
+            range.markOut(at: playback.time)
+            if player == nil { player = selected }
+        }
+    }
+}
+
+struct ScoreClipEditor: View {
+    @EnvironmentObject private var data: DataManager
+    let filmId: UUID
+    let playback: ClipPlayback
+    let game: SessionGame
+    @Binding var draft: ScoreClipDraft
+    @FocusState private var writing: Bool
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+    private var text: String { draft.note.trimmingCharacters(in: .whitespacesAndNewlines) }
+    private var players: [UUID] {
+        FilmCredits.people(present: [], expected: [], onTeams: game.teams.flatMap(\.playerIds) + (game.commonBench ?? []))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Picker(zh ? "片段类型" : "Clip type", selection: $draft.kind) {
+                Text(zh ? "精彩片段" : "Highlight").tag(nil as FilmReview.Kind?)
+                ForEach([FilmReview.Kind.improve, .observation], id: \.self) { kind in
+                    Text(kind.title(zh)).tag(Optional(kind))
+                }
+            }.pickerStyle(.segmented).labelsHidden()
+            HStack {
+                Picker(zh ? "球员" : "Player", selection: $draft.player) {
+                    Text(zh ? "选择球员" : "Choose player").tag(nil as UUID?)
+                    ForEach(players, id: \.self) { id in Text(data.shortName(id)).tag(Optional(id)) }
+                }.labelsHidden().pickerStyle(.menu)
+                Spacer()
+                Button {
+                    guard let times = draft.range.valid(duration: playback.duration) else { return }
+                    playback.clearLoop()
+                    playback.seek(to: times.start)
+                    draft.previewEnd = times.end
+                    playback.play()
+                } label: { Label(zh ? "预览" : "Preview", systemImage: "play.fill") }
+                .disabled(draft.range.valid(duration: playback.duration) == nil)
+                Button(zh ? "保存" : "Save", action: save)
+                    .buttonStyle(.borderedProminent)
+                    .disabled(draft.player == nil || (draft.kind != nil && draft.attached == nil && text.isEmpty) || draft.range.valid(duration: playback.duration) == nil)
+                    .keyboardShortcut(.return, modifiers: .command)
+                    .accessibilityIdentifier("filmScore.saveClip")
+            }
+            if let player = draft.player, let kind = draft.kind {
+                ReviewTopicPicker(player: player, kind: kind, attached: $draft.attached)
+            }
+            if draft.attached == nil {
+                TextField(draft.kind == nil ? (zh ? "片段名称（选填）" : "Highlight title (optional)")
+                          : (zh ? "想和球员讨论什么？" : "What should you discuss with this player?"),
+                          text: $draft.note, axis: .vertical)
+                    .textFieldStyle(.roundedBorder).lineLimit(1...3).focused($writing)
+                    .onChange(of: writing) { _, active in if active { playback.pause() } }
+            }
+            if draft.kind != nil {
+                Text(zh ? "保存到球员档案和本节课的复盘中，不加入集锦。" : "Saved to the player’s profile and session reviews. Excluded from highlights.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .onChange(of: draft.player) { _, _ in draft.attached = nil }
+        .onChange(of: draft.kind) { _, _ in draft.attached = nil }
+        .padding(10).background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: 12))
+    }
+
+    private func save() {
+        guard let id = draft.player, let range = draft.range.valid(duration: playback.duration) else { return }
+        let name = data.shortName(id)
+        let cut: FilmCut
+        if let kind = draft.kind {
+            guard draft.attached != nil || !text.isEmpty else { return }
+            let point = draft.attached ?? FilmReview(player: id, kind: kind, note: text)
+            guard point.player == id, point.kind == kind else { return }
+            cut = point.cut(start: range.start, end: range.end, playerName: name, chinese: zh)
+        } else {
+            let credits = [FilmCredit(player: id, act: .move)]
+            let title = text.isEmpty ? FilmCredits.name(credits, chinese: zh, name: data.shortName) : text
+            cut = FilmCredits.applied(credits, to: FilmDeskCutting.newCut(name: title, range: range, tags: [], result: nil))
+        }
+        if cut.review == nil { data.saveCut(cut, in: filmId) }
+        let saved = cut.review == nil ? data.studyFilm(filmId)?.cut(cut.id) != nil : data.saveEvidence(cut, in: filmId)
+        guard saved else {
+            draft.feedback = zh ? "保存失败" : "Could not save clip"
+            return
+        }
+        playback.pause()
+        draft = ScoreClipDraft(feedback: (zh ? "已保存 · " : "Saved · ") + name)
+    }
+}
+
 struct ScoringFilmTools: View {
+    @EnvironmentObject private var data: DataManager
     let film: StudyFilm
     let playback: ClipPlayback
+    @Binding var draft: ScoreClipDraft
+    var selected: UUID? = nil
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
     #else
@@ -785,7 +1017,22 @@ struct ScoringFilmTools: View {
     #endif
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     var body: some View {
-        HStack {
+        HStack(spacing: 8) {
+            Button(zh ? "入点 I" : "In  I") { draft.mark(true, playback: playback, selected: selected) }
+                #if os(iOS)
+                .keyboardShortcut("i", modifiers: [])
+                #endif
+                .accessibilityIdentifier("filmScore.in")
+            Button(zh ? "出点 O" : "Out  O") { draft.mark(false, playback: playback, selected: selected) }
+                #if os(iOS)
+                .keyboardShortcut("o", modifiers: [])
+                #endif
+                .accessibilityIdentifier("filmScore.out")
+            if !draft.range.isEmpty {
+                Button { draft = ScoreClipDraft() } label: { Image(systemName: "xmark.circle") }
+                    .accessibilityLabel(zh ? "清除选区" : "Clear range")
+            }
+            Spacer(minLength: 0)
             if let sequence = film.game?.sequence, sequence.parts.count > 1 {
                 let starts = [0.0] + sequence.joins
                 let current = starts.filter { $0 <= playback.time }.count
@@ -798,16 +1045,47 @@ struct ScoringFilmTools: View {
                     }
                 }.fixedSize()
             }
-            Button {
-                playback.pause()
-                let position = FilmWindowTarget(film: film.id, startAt: playback.time)
-                #if os(macOS)
-                openWindow(id: FilmWindow.id, value: position)
-                #else
-                openEditor(position)
-                #endif
-            } label: { Label(zh ? "剪辑与复盘" : "Cut & review", systemImage: "scissors") }
+            Menu {
+                Button {
+                    playback.pause()
+                    let position = FilmWindowTarget(film: film.id, startAt: playback.time)
+                    #if os(macOS)
+                    openWindow(id: FilmWindow.id, value: position)
+                    #else
+                    openEditor(position)
+                    #endif
+                } label: { Label(zh ? "打开录像编辑器" : "Open full editor", systemImage: "arrow.up.right.square") }
+                let cuts = (data.studyFilm(film.id) ?? film).cutsInOrder
+                if !cuts.isEmpty {
+                    Section(zh ? "回看片段" : "Replay clip") {
+                        ForEach(cuts) { cut in
+                            Button(FilmStudy.label(cut.start) + " · " + cut.name) {
+                                playback.clearLoop()
+                                playback.seek(to: cut.start)
+                                draft.previewEnd = cut.end
+                                draft.feedback = cut.review.map { cut.name + " · " + $0.note } ?? cut.name
+                                playback.play()
+                            }
+                        }
+                    }
+                }
+            } label: { Label(zh ? "片段" : "Clips", systemImage: "film.stack").labelStyle(.iconOnly) }
+            .fixedSize()
+            .help(zh ? "回看片段或打开编辑器" : "Replay clips or open the full editor")
         }.buttonStyle(.bordered)
+        .onChange(of: playback.time) { _, time in
+            if let end = draft.previewEnd, time >= end {
+                draft.previewEnd = nil
+                playback.pause()
+                playback.seek(to: end)
+            }
+        }
+        .onChange(of: playback.isPlaying) { _, playing in if !playing { draft.previewEnd = nil } }
+        if let start = draft.range.inPoint {
+            Text(FilmStudy.label(start) + " – " + (draft.range.outPoint.map { FilmStudy.label($0) } ?? "…"))
+                .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+        }
+        if !draft.feedback.isEmpty { Text(draft.feedback).font(.callout).lineLimit(2).help(draft.feedback) }
     }
 }
 

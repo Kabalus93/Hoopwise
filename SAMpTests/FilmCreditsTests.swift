@@ -99,3 +99,37 @@ extension FilmCreditsTests {
         XCTAssertEqual(changed.review?.discussedAt, start)
     }
 }
+
+extension FilmCreditsTests {
+    func testOnePointAcrossSessionsKeepsItsEvidenceSeparateFromHighlights() throws {
+        let media = VaultPhoto(localId: "review", cloudId: nil, addedAt: start)
+        let note = FilmReview(player: b, kind: .observation, note: "Check the weak side", discussedAt: start)
+        let original = note.cut(start: 0, end: 4, playerName: "Wu", chinese: false)
+        let first = StudyFilm(media: media, title: "Game 1", duration: 60, cuts: [original], game: GameFilmInfo(sessionId: session, start: start))
+        let point = try XCTUnwrap(ReviewTopic.list([first]).first)
+        let next = point.attachment.cut(start: 15, end: 20, playerName: "Wu", chinese: false)
+        let similar = note.cut(start: 30, end: 36, playerName: "Wu", chinese: false)
+        let second = StudyFilm(media: media, title: "Game 2", duration: 60, cuts: [next, similar], game: GameFilmInfo(sessionId: UUID(), start: start.addingTimeInterval(3600)))
+        let films = [first, try XCTUnwrap(FilmStudy.decode(caption: FilmStudy.caption(second)))]
+        let points = ReviewTopic.list(films, player: b)
+        XCTAssertEqual(points.count, 2, "Identical wording alone must not combine observations")
+        let updated = try XCTUnwrap(points.first { $0.id == original.id })
+        XCTAssertEqual(updated.clips.map(\.id), [next.id, original.id])
+        XCTAssertNil(updated.review.discussedAt)
+        XCTAssertEqual(ReviewTopic.list(films, session: session).first?.clips.count, 1)
+        XCTAssertTrue(ReviewTopic.list(films, player: a).isEmpty)
+        XCTAssertEqual(ReviewTopic.list([second]).first { $0.id == original.id }?.review.note, note.note)
+        XCTAssertTrue(GameAngles.plays(films).isEmpty)
+    }
+
+    func testPreviewOnlyFetchesTheRecordingsTouchedByTheCut() {
+        let parts = [95.0, 608, 276, 345].map {
+            FilmSourcePart(source: UUID(), media: VaultPhoto(localId: UUID().uuidString, cloudId: nil, addedAt: start), duration: $0)
+        }
+        let third = FilmPreviews.sources(parts, start: 703, end: 710)
+        XCTAssertEqual(third.offset, 703)
+        XCTAssertEqual(third.parts, [parts[2]])
+        XCTAssertEqual(FilmPreviews.sources(parts, start: 93, end: 97).parts, Array(parts.prefix(2)))
+        XCTAssertEqual(FilmPreviews.sources(parts, start: 0, end: 95).parts, [parts[0]])
+    }
+}

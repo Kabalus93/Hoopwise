@@ -257,7 +257,9 @@ nonisolated enum FilmScoring {
         }
 
         for entry in items {
-            if let limit, entry.time > limit { break }
+            // Adding a fractional video time to a Date and subtracting the
+            // origin can round up by a fraction of a microsecond.
+            if let limit, entry.time - limit > 0.000001 { break }
             credit(to: entry.time)
             closeTimeQuarters(upTo: entry.time)
             switch entry.item {

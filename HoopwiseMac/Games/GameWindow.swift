@@ -13,7 +13,7 @@ import Combine
 // KEYS (Linear): each floor player has a number (left 1–5, right 6–0); type
 // it, then ⏎ basket · M miss · R rebound · S steal · B block · T turnover ·
 // F foul · A + a number = basket with that assist. ⌥1–3 = basket value,
-// Space = clock, ⌘Z = undo, Esc cancels.
+// Space = playback in film mode (C for clock), otherwise clock, ⌘Z = undo, Esc cancels.
 
 struct GameWindow: View {
     // Each open board owns a batched writer. Never rebind footage underneath it.
@@ -37,6 +37,8 @@ struct GameWindow: View {
     @State private var selected: UUID?
     @State private var awaitingAssist = false
     @State private var frames: [UUID: CGRect] = [:]
+    @State private var drag: (player: UUID, team: UUID, point: CGPoint)?
+    @State private var draft = ScoreClipDraft()
     @State private var choosingNext = false
     @State private var confirmReset = false
     @State private var confirmDelete = false
@@ -79,6 +81,7 @@ struct GameWindow: View {
             Self.boards[gameId]?.remove(boardID)
             if Self.boards[gameId]?.isEmpty == true { Self.boards[gameId] = nil }
         }
+        .onChange(of: showsRecap) { _, recap in if recap == true { playback.pause() } }
         .onChange(of: playback.time) { _, t in live?.setFilmTime(t) }
         .task(id: "\(filmId?.uuidString ?? "")-\(retry)") {
             guard let filmId, let film = data.studyFilm(filmId), let asset = await footage.load(film) else { return }
@@ -114,45 +117,34 @@ struct GameWindow: View {
     }
 
     private func board(_ live: MacLiveGame) -> some View {
-        let teams = live.scoringTeams
-        let subs = plannedSubs
         let recap = live.game.status == .completed && (showsRecap ?? true)
         return VStack(spacing: 0) {
-            if live.isFilm, !recap { filmPane(live) }
-            if !recap {
-                Scoreboard(live: live)
-                ContinuousBar(live: live)
-                Divider()
-            }
-            if live.game.status == .completed && (showsRecap ?? true) {
-                GameRecapPane(game: live.game)
-            } else if live.game.gameType.isIndividual {
-                BattleRoyalList(live: live)
-            } else {
-                HStack(alignment: .top, spacing: 0) {
-                    if let left = teams.first {
-                        TeamPanel(live: live, team: left, keyBase: 1, selected: $selected, frames: $frames,
-                                  plannedSubs: subs, period: period,
-                                  act: { act($0, on: $1, team: left.id) })
-                    }
-                    StatIsland(scheme: GameScoringScheme(rawValue: schemeRaw) ?? .tapMiss)
-                    if teams.count > 1 {
-                        let right = teams[1]
-                        TeamPanel(live: live, team: right, keyBase: 6, selected: $selected, frames: $frames,
-                                  plannedSubs: subs, period: period,
-                                  act: { act($0, on: $1, team: right.id) })
+            if recap {
+                GameRecapPane(game: live.filmStored ?? live.game)
+            } else if live.isFilm {
+                GeometryReader { geo in
+                    HStack(spacing: 0) {
+                        filmPane(live)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                        Divider()
+                        ScrollView {
+                            scoringBoard(live)
+                        }
+                        .frame(width: min(610, max(430, geo.size.width * 0.37)))
                     }
                 }
-                .coordinateSpace(name: "court")
-                .padding(14)
+            } else {
+                scoringBoard(live)
+                Spacer(minLength: 0)
             }
-            Spacer(minLength: 0)
             Divider()
             footer(live)
         }
         .focusable()
         .focusEffectDisabled()
         .focused($focused)
+        .onAppear { focused = true }
+        .onChange(of: draft.range.isClosed) { _, _ in focused = true }
         .onKeyPress(phases: .down) { press in key(press, live) }
         .toolbar { toolbar(live) }
         .navigationTitle(live.game.gameType.isIndividual ? tr("Battle Royal \(live.game.gameNumber)", "混战 \(live.game.gameNumber)")
@@ -182,19 +174,88 @@ struct GameWindow: View {
         }
     }
 
+    private func scoringBoard(_ live: MacLiveGame) -> some View {
+        let teams = live.scoringTeams
+        let subs = plannedSubs
+        return VStack(spacing: 0) {
+            Scoreboard(live: live)
+            ContinuousBar(live: live)
+            Divider()
+            if live.game.gameType.isIndividual {
+                BattleRoyalList(live: live)
+            } else {
+                HStack(alignment: .top, spacing: 0) {
+                    if let left = teams.first {
+                        TeamPanel(live: live, team: left, keyBase: 1, selected: $selected, frames: $frames,
+                                  plannedSubs: subs, period: period,
+                                  act: { act($0, on: $1, team: left.id) })
+                    }
+                    StatIsland(scheme: GameScoringScheme(rawValue: schemeRaw) ?? .tapMiss)
+                    if teams.count > 1 {
+                        let right = teams[1]
+                        TeamPanel(live: live, team: right, keyBase: 6, selected: $selected, frames: $frames,
+                                  plannedSubs: subs, period: period,
+                                  act: { act($0, on: $1, team: right.id) })
+                    }
+                }
+                .overlay { dragOverlay(live).allowsHitTesting(false) }
+                .coordinateSpace(name: "court")
+                .padding(live.isFilm ? 8 : 14)
+            }
+        }
+    }
+
+    private func target(at point: CGPoint, excluding source: UUID, live: MacLiveGame) -> (player: UUID, team: UUID)? {
+        for team in live.scoringTeams.prefix(2) {
+            for id in team.playerIds.prefix(live.game.onCourtCount(of: team))
+                where id != source && frames[id]?.contains(point) == true {
+                return (id, team.id)
+            }
+        }
+        return nil
+    }
+
+    @ViewBuilder private func dragOverlay(_ live: MacLiveGame) -> some View {
+        if let drag, let rect = frames[drag.player] {
+            let from = CGPoint(x: rect.midX, y: rect.midY)
+            let hit = target(at: drag.point, excluding: drag.player, live: live)
+            let same = hit?.team == drag.team
+            let tint: Color = hit == nil ? .accentColor : (same ? .green : .orange)
+            let line = Path { path in
+                path.move(to: from)
+                path.addLine(to: drag.point)
+            }
+            ZStack(alignment: .topLeading) {
+                line.stroke(.black.opacity(0.35), lineWidth: 6)
+                line.stroke(tint, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                Circle().fill(tint).frame(width: 11, height: 11).position(drag.point)
+                if let hit, let box = frames[hit.player] {
+                    RoundedRectangle(cornerRadius: 12).stroke(tint, lineWidth: 3)
+                        .frame(width: box.width, height: box.height).position(x: box.midX, y: box.midY)
+                    Text(same ? tr("Assist", "助攻") : tr("Steal", "抢断"))
+                        .font(.caption.bold()).foregroundStyle(.white)
+                        .padding(.horizontal, 8).padding(.vertical, 4).background(tint, in: Capsule())
+                        .position(x: box.midX, y: box.minY + 9)
+                }
+            }
+        }
+    }
+
     // MARK: The film
 
-    /// The film above the board: the coaching player, its scrub bar marked
-    /// where each stat was logged.
+    /// One playhead for the scoring board, clip range and coaching notes.
     @ViewBuilder
     private func filmPane(_ live: MacLiveGame) -> some View {
         let marks = (live.filmStored?.events ?? []).compactMap { e in live.filmStored?.film.map { FilmScoring.time(of: e, in: $0) } }
         Group {
             if let filmId, footage.assets[filmId] != nil {
                 if let film = data.studyFilm(filmId) {
-                    VStack {
-                        CoachingPlayer(playback: playback, marks: marks + (film.game?.sequence?.joins ?? []))
-                        ScoringFilmTools(film: film, playback: playback)
+                    VStack(spacing: 10) {
+                        CoachingPlayer(playback: playback, marks: marks + (film.game?.sequence?.joins ?? []), scoringRange: draft.range)
+                        ScoringFilmTools(film: film, playback: playback, draft: $draft, selected: selected)
+                        if draft.range.isClosed {
+                            ScoreClipEditor(filmId: filmId, playback: playback, game: live.game, draft: $draft)
+                        }
                     }
                 }
             } else {
@@ -211,7 +272,7 @@ struct GameWindow: View {
             }
             }
         }
-        .frame(minHeight: 260, idealHeight: 360, maxHeight: 420)
+        .padding(.bottom, 10)
         .padding(.horizontal, 14).padding(.top, 10)
         .accessibilityIdentifier("filmScore.player")
     }
@@ -220,6 +281,7 @@ struct GameWindow: View {
 
     /// A press on a card, a chip dropped on it, or a bench player dropped on it.
     enum CardEvent {
+        case dragging(CGPoint)
         case press(moved: Bool, held: Bool, end: CGPoint)
         case chip(GameStatAction.Kind)
         case sub(UUID)
@@ -228,11 +290,16 @@ struct GameWindow: View {
     private func act(_ event: CardEvent, on player: UUID, team: UUID) {
         guard let live else { return }
         switch event {
+        case .dragging(let point):
+            drag = (player, team, point)
+            return
         case .press(let moved, let held, let end):
-            let target = frames.first { $0.key != player && $0.value.contains(end) }.flatMap { hit -> (player: UUID, team: UUID)? in
-                guard let t = live.game.teams.first(where: { $0.playerIds.contains(hit.key) }) else { return nil }
-                return (hit.key, t.id)
-            }
+            let wasDragging = drag != nil
+            drag = nil
+            if live.isFilm { live.setFilmTime(playback.time) }
+            let target = self.target(at: end, excluding: player, live: live)
+            // Dropping in empty space must not turn a slow assist drag into a basket.
+            if (moved || wasDragging) && target == nil { return }
             let outcome = CourtGesture.outcome(scheme: GameScoringScheme(rawValue: schemeRaw) ?? .tapMiss,
                                                moved: moved, held: held, team: team, target: target,
                                                reboundOpen: live.reboundOpen)
@@ -255,8 +322,10 @@ struct GameWindow: View {
             }
             selected = player
         case .chip(let kind):
+            if live.isFilm { live.setFilmTime(playback.time) }
             live.log(GameStatAction(playerId: player, teamId: team, kind: kind))
         case .sub(let incoming):
+            if live.isFilm { live.setFilmTime(playback.time) }
             live.substitute(in: incoming, out: player, team: team)
         }
         focused = true
@@ -277,13 +346,29 @@ struct GameWindow: View {
 
     private func key(_ press: KeyPress, _ live: MacLiveGame) -> KeyPress.Result {
         guard press.modifiers.subtracting([.shift, .numericPad]).isEmpty else { return .ignored }
+        guard !(NSApp.keyWindow?.firstResponder is NSTextView) else { return .ignored }
+        if live.isFilm {
+            guard !(live.game.status == .completed && (showsRecap ?? true)) else { return .ignored }
+            live.setFilmTime(playback.time)
+            switch press.characters.lowercased() {
+            case " ": playback.toggle(); return .handled
+            case "c": live.toggleClock(); return .handled
+            case "i", "o":
+                draft.mark(press.characters.lowercased() == "i", playback: playback, selected: selected)
+                return .handled
+            case ",": playback.step(-1); return .handled
+            case ".": playback.step(1); return .handled
+            default: break
+            }
+        }
         if press.key == .escape { selected = nil; awaitingAssist = false; live.closeRebound(); return .handled }
         let map = keyed(live)
         let c = press.characters.lowercased().first ?? " "
         if let hit = map[c] {
             if awaitingAssist, let shooter = selected, let shooterTeam = teamOf(shooter, live) {
                 var a = GameStatAction(playerId: shooter, teamId: shooterTeam, kind: .points(live.basketValue))
-                if hit.team == shooterTeam, hit.player != shooter { a.assistId = hit.player }
+                guard hit.team == shooterTeam, hit.player != shooter else { return .handled }
+                a.assistId = hit.player
                 live.log(a)
                 awaitingAssist = false
             } else if live.reboundOpen, selected == nil || selected == hit.player {
@@ -343,8 +428,8 @@ struct GameWindow: View {
                 } else if let m = live.message {
                     Text(m)
                 } else if live.isFilm {
-                    Text(tr("Pause on a moment, then log what happened there · Space starts or stops the game clock at that moment",
-                            "暂停在某一刻，记下那时发生的事 · 空格在这一刻开始或停止比赛计时"))
+                    Text(tr("Space  Play / pause     I  In     O  Out     C  Game clock     , / .  Frame",
+                            "空格 播放或暂停 · I 入点 · O 出点 · C 比赛计时 · , / . 逐帧"))
                         .foregroundStyle(.secondary)
                 } else if let last = live.game.events?.last {
                     Text(live.describe(last)).foregroundStyle(.secondary)
@@ -438,24 +523,24 @@ private struct Scoreboard: View {
 
     var body: some View {
         let teams = live.scoringTeams
-        HStack(alignment: .center, spacing: 18) {
+        HStack(alignment: .center, spacing: live.isFilm ? 6 : 18) {
             if let a = teams.first { side(a, trailing: false) }
             VStack(spacing: 6) {
                 Button { live.toggleClock() } label: {
                     VStack(spacing: 2) {
-                        Text(live.clockText).font(.system(size: 44, weight: .semibold, design: .rounded)).monospacedDigit()
+                        Text(live.clockText).font(.system(size: live.isFilm ? 28 : 44, weight: .semibold, design: .rounded)).monospacedDigit()
                             .foregroundStyle(live.running ? Color.primary : Color.secondary)
                         Text(live.game.status == .completed ? tr("FINAL", "终场")
-                             : live.isFilm ? (live.running ? tr("GAME CLOCK RUNNING HERE · SPACE STOPS IT", "此刻计时中 · 空格停止")
-                                                           : tr("GAME CLOCK STOPPED HERE · SPACE STARTS IT", "此刻计时停止 · 空格开始"))
+                             : live.isFilm ? (live.running ? tr("Stop clock · C", "停止计时 · C")
+                                                           : tr("Start clock · C", "开始计时 · C"))
                              : live.running ? tr("LIVE · SPACE TO PAUSE", "进行中 · 空格暂停")
                              : tr("PAUSED · SPACE TO PLAY", "暂停 · 空格开始"))
                             .font(.caption2.weight(.semibold)).foregroundStyle(live.running ? Color.green : Color.orange)
                     }
-                    .frame(width: 240)
+                    .frame(width: live.isFilm ? 126 : 240)
                 }
                 .buttonStyle(.plain)
-                .keyboardShortcut(.space, modifiers: [])
+                .keyboardShortcut(live.isFilm ? nil : KeyboardShortcut(.space, modifiers: []))
                 .disabled(live.game.status == .completed)
                 .accessibilityIdentifier("live.clock")
                 if let p = live.game.periods {
@@ -468,14 +553,15 @@ private struct Scoreboard: View {
             }
             if teams.count > 1 { side(teams[1], trailing: true) }
         }
-        .padding(.horizontal, 20).padding(.vertical, 12)
+        .padding(.horizontal, live.isFilm ? 8 : 20).padding(.vertical, 12)
     }
 
     private func side(_ team: GameTeam, trailing: Bool) -> some View {
         let colour = team.displayColor(for: scheme)
         let fouls = live.game.teamFouls(team.id)
-        return HStack(spacing: 14) {
-            if trailing { score(team, colour) }
+        let layout = live.isFilm ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 14))
+        return layout {
+            if trailing && !live.isFilm { score(team, colour) }
             VStack(alignment: trailing ? .leading : .trailing, spacing: 4) {
                 teamName(team)
                 if live.game.countsFouls {
@@ -486,9 +572,9 @@ private struct Scoreboard: View {
                     Text("\(team.wins)–\(team.losses)").font(.caption).foregroundStyle(.secondary).monospacedDigit()
                 }
             }
-            if !trailing { score(team, colour) }
+            if !trailing || live.isFilm { score(team, colour) }
         }
-        .frame(maxWidth: .infinity, alignment: trailing ? .leading : .trailing)
+        .frame(maxWidth: .infinity, alignment: live.isFilm ? .center : (trailing ? .leading : .trailing))
     }
 
     /// The team's mark and name; before anything happened, with teams
@@ -496,8 +582,8 @@ private struct Scoreboard: View {
     @ViewBuilder
     private func teamName(_ team: GameTeam) -> some View {
         let label = HStack(spacing: 8) {
-            TeamMark(team: team, size: 30)
-            Text(GameTeam.localizedColorName(team.name)).font(.title2.weight(.semibold))
+            TeamMark(team: team, size: live.isFilm ? 20 : 30)
+            Text(GameTeam.localizedColorName(team.name)).font(live.isFilm ? .headline : .title2.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.75)
             if live.lineupEditable { Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.bold)).foregroundStyle(.secondary) }
         }
         if live.lineupEditable {
@@ -522,7 +608,7 @@ private struct Scoreboard: View {
             // A team with no players in the app (a Game Day opponent): a pad.
             VStack(spacing: 4) {
                 Button { typed = "\(value)"; typing = team.id } label: {
-                    Text("\(value)").font(.system(size: 56, weight: .bold, design: .rounded)).monospacedDigit()
+                    Text("\(value)").font(.system(size: live.isFilm ? 36 : 56, weight: .bold, design: .rounded)).monospacedDigit()
                 }
                 .buttonStyle(.plain)
                 .help(tr("Type their score", "输入对方得分"))
@@ -543,7 +629,7 @@ private struct Scoreboard: View {
                 .disabled(live.game.status == .completed)
             }
         } else {
-            Text("\(value)").font(.system(size: 56, weight: .bold, design: .rounded)).monospacedDigit()
+            Text("\(value)").font(.system(size: live.isFilm ? 36 : 56, weight: .bold, design: .rounded)).monospacedDigit()
                 .foregroundStyle(team.colorHex.isEmpty ? Color.primary : colour)
                 .accessibilityIdentifier("live.court.score")
         }
@@ -560,7 +646,7 @@ private struct Scoreboard: View {
                 Button {
                     live.basketValue = v
                 } label: {
-                    Text("+\(v)").font(.headline).frame(width: 46, height: 26)
+                    Text("+\(v)").font(.headline).frame(width: live.isFilm ? 36 : 46, height: 26)
                         .background(live.basketValue == v ? Color.accentColor : Color.secondary.opacity(0.15), in: RoundedRectangle(cornerRadius: 7))
                         .foregroundStyle(live.basketValue == v ? Color.white : Color.primary)
                         .overlay(alignment: .bottom) {
@@ -714,39 +800,54 @@ private struct PlayerCard: View {
     var body: some View {
         let stats = live.game.stats(for: player)
         let colour = team.displayColor(for: scheme)
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: pressStart == nil)) { context in
-            let fill = pressStart.map { min(1, context.date.timeIntervalSince($0) / GameScoringSettings.hold) } ?? 0
-            HStack(spacing: 12) {
-                Text("\(number)").font(.system(.title3, design: .rounded).weight(.bold)).monospacedDigit()
-                    .frame(width: 26, height: 26).background(Color.secondary.opacity(0.18), in: RoundedRectangle(cornerRadius: 6))
-                GamePersonAvatar(id: player, size: 46)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(live.name(player)).font(.headline).lineLimit(1)
-                    Text(figures(stats)).font(.caption).foregroundStyle(.secondary).monospacedDigit().lineLimit(1)
-                }
-                Spacer()
-                Text("\(stats?.points ?? 0)").font(.system(size: 30, weight: .bold, design: .rounded)).monospacedDigit()
-                if fill >= 1 {
-                    Label("+\(live.basketValue)", systemImage: "checkmark").font(.headline).foregroundStyle(.green)
-                }
+        // A paused video must never pause the stat labels. Animate only the hold fill.
+        HStack(spacing: live.isFilm ? 5 : 12) {
+            Text("\(number)").font(.system(.title3, design: .rounded).weight(.bold)).monospacedDigit()
+                .frame(width: 26, height: 26).background(Color.secondary.opacity(0.18), in: RoundedRectangle(cornerRadius: 6))
+            GamePersonAvatar(id: player, size: live.isFilm ? 28 : 46)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(live.name(player)).font(.headline).lineLimit(1)
+                Text(figures(stats)).font(.caption).foregroundStyle(.secondary).monospacedDigit().lineLimit(1)
             }
-            .padding(10)
-            .background {
-                ZStack(alignment: .leading) {
-                    RoundedRectangle(cornerRadius: 12).fill(colour.opacity(0.16))
-                    GeometryReader { geo in
-                        RoundedRectangle(cornerRadius: 12).fill(Color.green.opacity(0.35)).frame(width: geo.size.width * fill)
+            Spacer()
+            Text("\(stats?.points ?? 0)").font(.system(size: live.isFilm ? 20 : 30, weight: .bold, design: .rounded)).monospacedDigit()
+        }
+        .padding(live.isFilm ? 6 : 10)
+        .background {
+            ZStack(alignment: .leading) {
+                RoundedRectangle(cornerRadius: 12).fill(colour.opacity(0.16))
+                if let pressStart {
+                    TimelineView(.animation(minimumInterval: 1.0 / 30)) { context in
+                        let fill = min(1, max(0, context.date.timeIntervalSince(pressStart) / GameScoringSettings.hold))
+                        GeometryReader { geo in
+                            RoundedRectangle(cornerRadius: 12).fill(Color.green.opacity(0.35))
+                                .frame(width: geo.size.width * fill)
+                            if fill >= 1 {
+                                Text("+\(live.basketValue)").font(.headline.bold())
+                                    .padding(6).background(.green, in: Capsule())
+                                    .foregroundStyle(.white)
+                                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
+                                    .padding(.trailing, 4)
+                            }
+                        }
                     }
                 }
             }
-            .overlay(RoundedRectangle(cornerRadius: 12).stroke(selected ? Color.accentColor : targeted ? Color.orange : colour.opacity(0.5),
-                                                               lineWidth: selected || targeted ? 2.5 : 1))
         }
+        .overlay(RoundedRectangle(cornerRadius: 12).stroke(selected ? Color.accentColor : targeted ? Color.orange : colour.opacity(0.5),
+                                                           lineWidth: selected || targeted ? 2.5 : 1))
         .contentShape(Rectangle())
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("court")) } action: { frames[player] = $0 }
         .gesture(
             DragGesture(minimumDistance: 0, coordinateSpace: .named("court"))
-                .onChanged { _ in if pressStart == nil { pressStart = Date() } }
+                .onChanged { g in
+                    if hypot(g.translation.width, g.translation.height) > CourtGesture.dragThreshold {
+                        pressStart = nil
+                        act(.dragging(g.location))
+                    } else if pressStart == nil {
+                        pressStart = Date()
+                    }
+                }
                 .onEnded { g in
                     let held = pressStart.map { Date().timeIntervalSince($0) >= GameScoringSettings.hold } ?? false
                     let moved = hypot(g.translation.width, g.translation.height) > CourtGesture.dragThreshold

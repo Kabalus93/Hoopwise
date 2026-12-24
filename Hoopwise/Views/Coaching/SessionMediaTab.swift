@@ -93,6 +93,7 @@ struct SessionMediaTab: View {
                     }.buttonStyle(.borderedProminent)
                 }
                 gameFilmSection
+                if canEdit { PrepareClips(items: FilmEvidence.sessionClips(films)) }
                 if canEdit { CoachingReviews(session: session.id) }
                 sessionSection
                 Spacer(minLength: 100)

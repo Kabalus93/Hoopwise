@@ -190,3 +190,17 @@ extension FilmScoringTests {
         XCTAssertNil(old.extended(from: nil, to: .init(id: UUID(), parts: parts + parts)))
     }
 }
+
+extension FilmScoringTests {
+    func testPausedFractionalFrameIncludesTheActionAndUndoImmediately() {
+        let t = 40.1
+        let stored = FilmScoring.logging(basket(a, blue), at: t, basketValue: 2, to: game())
+        let paused = FilmScoring.state(stored, at: t)
+        XCTAssertEqual(paused.score(for: blue), 2)
+        XCTAssertEqual(paused.stats(for: a)?.points, 2)
+        XCTAssertEqual(FilmScoring.state(stored, at: t - 1.0 / 600).score(for: blue), 0)
+        guard let action = paused.events?.first else { return XCTFail("Missing paused event") }
+        let undone = FilmScoring.undoing(.stat(action.basketId), in: stored)
+        XCTAssertEqual(FilmScoring.state(undone, at: t).score(for: blue), 0)
+    }
+}

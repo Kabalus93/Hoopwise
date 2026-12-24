@@ -639,8 +639,7 @@ struct FilmWindow: View {
         let cut = review.cut(start: valid.start, end: valid.end, playerName: data.shortName(review.player),
                              chinese: zh, updating: openCut)
         record()
-        data.saveCut(cut, in: filmId)
-        guard data.studyFilm(filmId)?.cut(cut.id)?.review == review else {
+        guard data.saveEvidence(cut, in: filmId) else {
             say(tr("Could not save review", "复盘保存失败"))
             return
         }

@@ -50,7 +50,7 @@ final class MacLiveGame {
 
     /// The video moved: the board shows that moment.
     func setFilmTime(_ t: Double) {
-        guard isFilm, abs(t - filmTime) > 0.01 else { return }
+        guard isFilm, t.isFinite, t != filmTime else { return }
         filmTime = t
         filmBuzzer()
         refreshFilm()
@@ -81,7 +81,7 @@ final class MacLiveGame {
         stored.film = FilmScoring.stoppingClock(r, at: moment)
         filmStored = FilmScoring.rebuilt(stored)
         save()
-        say(q < p.count ? (zh ? "第\(q)节结束 · 下一节开始时按空格" : "End of Q\(q) · Space when Q\(q + 1) begins")
+        say(q < p.count ? (zh ? "第\(q)节结束 · 下一节开始时按 C" : "End of Q\(q) · C when Q\(q + 1) begins")
                         : (zh ? "比赛时间到" : "Time is up"))
     }
 

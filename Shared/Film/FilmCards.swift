@@ -436,6 +436,40 @@ struct FilmReviewDraft: Identifiable {
     let note: String
 }
 
+/// Existing points are chosen explicitly. Two similar notes may describe different habits.
+struct ReviewTopicPicker: View {
+    @EnvironmentObject private var data: DataManager
+    let player: UUID
+    let kind: FilmReview.Kind
+    @Binding var attached: FilmReview?
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    var body: some View {
+        let options = ReviewTopic.list(data.studyFilms, player: player).filter { $0.review.kind == kind }
+        if !options.isEmpty {
+            Menu {
+                Button(zh ? "新建复盘" : "New coaching point") { attached = nil }
+                Divider()
+                ForEach(options) { group in
+                    let date = group.clips.first?.date.formatted(date: .abbreviated, time: .omitted) ?? ""
+                    Button {
+                        attached = group.attachment
+                    } label: {
+                        Text(group.review.note)
+                        Text(date + " · " + (zh ? "\(group.clips.count) 段" : "\(group.clips.count) clips"))
+                    }
+                }
+            } label: {
+                Label(attached == nil ? (zh ? "添加到已有复盘" : "Add to existing point")
+                      : (zh ? "更换复盘" : "Change coaching point"), systemImage: "link")
+            }.fixedSize()
+            if let attached {
+                Text(attached.note).font(.callout).lineLimit(3).help(attached.note)
+            }
+        }
+    }
+}
+
 struct FilmReviewEditor: View {
     let draft: FilmReviewDraft
     let players: [Student]
@@ -443,6 +477,7 @@ struct FilmReviewEditor: View {
     let save: (FilmReview) -> Void
     @Environment(\.dismiss) private var dismiss
     @State private var selected: UUID?
+    @State private var attached: FilmReview?
     @State private var kind = FilmReview.Kind.improve
     @State private var note = ""
     @FocusState private var writing: Bool
@@ -475,9 +510,14 @@ struct FilmReviewEditor: View {
                     Text(option.title(cardChinese)).tag(option)
                 }
             }.pickerStyle(.segmented).labelsHidden()
-            TextField(cardTr("What happened? What should they do next time?", "发生了什么？下次应该怎么做？"),
+            if draft.existing == nil, let selected {
+                ReviewTopicPicker(player: selected, kind: kind, attached: $attached)
+            }
+            if attached == nil {
+                TextField(cardTr("What happened? What should they do next time?", "发生了什么？下次应该怎么做？"),
                       text: $note, axis: .vertical)
-                .lineLimit(3...5).textFieldStyle(.roundedBorder).focused($writing)
+                    .lineLimit(3...5).textFieldStyle(.roundedBorder).focused($writing)
+            }
             Text(cardTr("Saved to the player’s profile and session. Excluded from highlight reels.",
                         "保存到球员档案和本节课的复盘中，不加入精彩集锦。"))
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -485,19 +525,23 @@ struct FilmReviewEditor: View {
                 Button(cardTr("Cancel", "取消")) { dismiss() }.keyboardShortcut(.cancelAction)
                 Spacer()
                 Button(cardTr("Save review", "保存复盘")) {
+                    if let attached { save(attached); dismiss(); return }
                     guard let selected, !clean.isEmpty else { return }
                     let old = draft.existing
                     let keepStatus = old?.player == selected && old?.kind == kind && old?.note == clean
                     save(FilmReview(player: selected, kind: kind, note: clean,
-                                    discussedAt: keepStatus ? old?.discussedAt : nil))
+                                    discussedAt: keepStatus ? old?.discussedAt : nil,
+                                    topicID: old?.player == selected && old?.kind == kind ? old?.topicID : UUID()))
                     dismiss()
                 }
                 .buttonStyle(.borderedProminent).keyboardShortcut(.defaultAction)
-                .disabled(clean.isEmpty || !players.contains { $0.id == selected })
+                .disabled((attached == nil && clean.isEmpty) || !players.contains { $0.id == selected })
             }
         }
         .padding(22)
         .frame(maxWidth: 480)
+        .onChange(of: selected) { _, _ in attached = nil }
+        .onChange(of: kind) { _, _ in attached = nil }
         .onAppear {
             selected = draft.player
             note = draft.note

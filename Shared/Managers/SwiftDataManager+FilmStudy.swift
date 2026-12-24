@@ -61,7 +61,10 @@ extension SwiftDataManager {
         do { try modelContext.save() } catch { debugLog("❌ setFilm: \(error)") }
         loadFilms()
         // New or moved highlights want their pictures (19 Dec 2026).
-        if film.cuts != stored.cuts { scheduleHighlightFrames() }
+        if film.cuts != stored.cuts {
+            scheduleHighlightFrames()
+            FilmPreviews.changed(from: stored, to: film)
+        }
     }
 
     /// Removes the film from Film Study. The video stays in Photos and every
@@ -69,9 +72,11 @@ extension SwiftDataManager {
     func deleteFilm(_ id: UUID) {
         let rows = filmRows(of: id)
         guard !rows.isEmpty else { return }
+        let previous = studyFilm(id)
         for row in rows { modelContext.delete(row) }
         do { try modelContext.save() } catch { debugLog("❌ deleteFilm: \(error)") }
         loadFilms()
+        if let previous { FilmPreviews.changed(from: previous, to: nil) }
         deleteHighlightFrames(film: id)
     }
 
@@ -190,5 +195,41 @@ enum FilmCopy {
         guard let local = ids.first else { return nil }
         PhotoVault.file(localIds: [local], inAlbumFor: album)
         return PhotoVault.entries(localIds: [local]).first
+    }
+}
+
+extension SwiftDataManager {
+    /// Keep a self-contained snapshot on each film so removing the first example
+    /// never orphans the others, even when they came from different sessions.
+    func updateTopic(_ id: UUID, review: FilmReview) {
+        let ids = studyFilms.filter { film in
+            film.cuts.contains { $0.review?.player == review.player && ($0.review?.topicID ?? $0.id) == id }
+        }.map(\.id)
+        for filmID in ids {
+            setFilm(filmID) { film in
+                for i in film.cuts.indices {
+                    let cut = film.cuts[i]
+                    guard cut.review?.player == review.player, (cut.review?.topicID ?? cut.id) == id else { continue }
+                    film.cuts[i].review = review
+                }
+            }
+        }
+    }
+
+    @discardableResult
+    func saveEvidence(_ cut: FilmCut, in filmID: UUID) -> Bool {
+        guard var review = cut.review, let film = studyFilm(filmID) else { return false }
+        let topic = review.topicID ?? cut.id
+        if film.cuts.contains(where: {
+            $0.id != cut.id && $0.review?.player == review.player && ($0.review?.topicID ?? $0.id) == topic
+                && abs($0.start - cut.start) < 0.001 && abs($0.end - cut.end) < 0.001
+        }) { return true }
+        review.topicID = topic
+        var item = cut
+        item.review = review
+        saveCut(item, in: filmID)
+        guard studyFilm(filmID)?.cut(item.id)?.review == review else { return false }
+        updateTopic(topic, review: review)
+        return true
     }
 }
