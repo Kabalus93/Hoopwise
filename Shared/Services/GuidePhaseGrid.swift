@@ -58,6 +58,7 @@ enum GuidePhaseGrid {
         var spanEnd: Int
         var edited: Bool
         var handChanged: Bool
+        var rules: [SessionRule] = []
         var stillToFill: Bool { empty || drills.isEmpty }
         var isSpanStart: Bool { session == spanStart }
         var span: Int { max(1, spanEnd - spanStart + 1) }
@@ -70,6 +71,7 @@ enum GuidePhaseGrid {
         var warmupKeys: [String]
         var skillKeys: [String]
         var gameKeys: [String]
+        var ruleChanges: [PhaseRuleChange] = []
     }
 
     /// Guide grid: first ladder step, Guide-level edits on top.
@@ -145,15 +147,58 @@ enum GuidePhaseGrid {
             let hand = stored.map { !GuideCurriculum.isUntouched($0.curriculum) && $0.curriculum.totalDrillCount > 0 } ?? false
             let held = stored.map { GuidePhaseAlignment.isHeld($0, now: now) } ?? false
             for stage in stages {
+                var box: Box
                 if hand, !held, let stored {
-                    out.append(boxFromSession(stored, session: session, stage: stage, drills: drills, handChanged: true))
-                    continue
+                    box = boxFromSession(stored, session: session, stage: stage, drills: drills, handChanged: true)
+                } else {
+                    box = resolvedBox(session: session, stage: stage, plan: plan, age: age, track: track,
+                                      phase: phase, programId: programId, edits: edits, library: library, drills: drills)
                 }
-                out.append(resolvedBox(session: session, stage: stage, plan: plan, age: age, track: track,
-                                       phase: phase, programId: programId, edits: edits, library: library, drills: drills))
+                if stage == "game" {
+                    var rules = stored?.curriculum.rules ?? []
+                    if stored?.curriculum.guide == nil {
+                        for text in plan.rules where !rules.contains(where: { $0.text == text }) {
+                            rules.append(SessionRule(text: text))
+                        }
+                    }
+                    let changes = ruleChanges(age: age, track: track, phase: phase, session: session,
+                                              programId: programId, edits: edits)
+                    box.rules = applying(changes, to: rules)
+                }
+                out.append(box)
             }
         }
         return fuseConsecutive(out, total: total)
+    }
+
+    static func ruleChanges(age: String, track: String, phase: Int, session: Int, programId: UUID?,
+                            edits: [String: GuidePhaseGridReplacement]) -> [PhaseRuleChange] {
+        let guide = GuidePhaseGridEdits.guidePlace(age: age, track: track, phase: phase, session: session, stage: "rules")
+        var changes = edits[guide]?.ruleChanges ?? []
+        if let programId {
+            let local = GuidePhaseGridEdits.classPlace(programId: programId, age: age, track: track,
+                                                       phase: phase, session: session, stage: "rules")
+            for change in edits[local]?.ruleChanges ?? [] {
+                changes.removeAll { $0.key == change.key }
+                changes.append(change)
+            }
+        }
+        return changes
+    }
+
+    static func applying(_ changes: [PhaseRuleChange], to base: [SessionRule]) -> [SessionRule] {
+        var rules = base
+        for change in changes {
+            let matches: (SessionRule) -> Bool = {
+                PhaseRuleChange(text: $0.text, libraryKey: $0.libraryKey, removed: false).key == change.key
+            }
+            if change.removed {
+                rules.removeAll(where: matches)
+            } else if !rules.contains(where: matches) {
+                rules.append(SessionRule(text: change.text, libraryKey: change.libraryKey))
+            }
+        }
+        return rules
     }
 
     /// The same drill in consecutive sessions of one stage becomes one span.
@@ -206,7 +251,9 @@ enum GuidePhaseGrid {
         }
         let warm = ids("routine"), skill = ids("target"), game = ids("game")
         return SessionDrills(warmup: warm.ids, skills: skill.ids, game: game.ids,
-                             warmupKeys: warm.keys, skillKeys: skill.keys, gameKeys: game.keys)
+                             warmupKeys: warm.keys, skillKeys: skill.keys, gameKeys: game.keys,
+                             ruleChanges: ruleChanges(age: pathway.age, track: pathway.track, phase: phase,
+                                                      session: session, programId: programId, edits: edits))
     }
 
     /// Parent-facing lines for a Guide phase: purpose, 2–3 skills, the checks.

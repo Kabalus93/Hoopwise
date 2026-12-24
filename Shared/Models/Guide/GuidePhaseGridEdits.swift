@@ -43,6 +43,18 @@ nonisolated struct GuidePhaseGridDrill: Codable, Hashable, Sendable {
     }
 }
 
+// Stored at a separate "rules" place so moving or clearing game drills
+// never changes the constraints. Class decisions follow Guide decisions.
+nonisolated struct PhaseRuleChange: Codable, Hashable, Sendable {
+    let text: String
+    let libraryKey: String?
+    let removed: Bool
+
+    var key: String {
+        libraryKey.map { "lib:" + $0 } ?? "text:" + text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    }
+}
+
 nonisolated struct GuidePhaseGridReplacement: Codable, Hashable, Sendable {
     enum Kind: String, Codable, Sendable {
         case drills
@@ -52,6 +64,7 @@ nonisolated struct GuidePhaseGridReplacement: Codable, Hashable, Sendable {
 
     var kind: Kind
     var drills: [GuidePhaseGridDrill] = []
+    var ruleChanges: [PhaseRuleChange]?
     /// Last session this box covers (same as `session` when it is one column).
     var through: Int = 0
     var editedAt: Date = Date()
@@ -67,6 +80,7 @@ nonisolated struct GuidePhaseGridReplacement: Codable, Hashable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         kind = (try? c.decode(Kind.self, forKey: .kind)) ?? .guide
         drills = (try? c.decode([GuidePhaseGridDrill].self, forKey: .drills)) ?? []
+        ruleChanges = try? c.decodeIfPresent([PhaseRuleChange].self, forKey: .ruleChanges)
         through = (try? c.decode(Int.self, forKey: .through)) ?? 0
         editedAt = (try? c.decode(Date.self, forKey: .editedAt)) ?? .distantPast
     }

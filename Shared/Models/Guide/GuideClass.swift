@@ -118,6 +118,7 @@ enum GuideCurriculum {
         for text in plan.rules where !c.rules.contains(where: { $0.text == text }) {
             c.rules.append(SessionRule(text: text))
         }
+        c.rules = GuidePhaseGrid.applying(drills?.ruleChanges ?? [], to: c.rules)
         c.guide = GuideSessionRef(pathway: pathway.age + "-" + pathway.track, phase: plan.phase, session: plan.session,
                                   warmupKeys: warmupKeys, skillKeys: skillKeys, gameKeys: gameKeys,
                                   checkAreas: areas.isEmpty ? nil : areas,

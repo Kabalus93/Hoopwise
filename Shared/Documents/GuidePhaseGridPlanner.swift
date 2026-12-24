@@ -109,7 +109,7 @@ struct GuidePhaseGridPlanner: View {
     @State private var page = 0
     @State private var query = ""
     @State private var skill: DrillAttribute?
-    @State private var selectedDrill: PhaseDrillSelection?
+    @State private var selectedDrills: Set<PhaseDrillSelection> = []
     @State private var chineseFirst = UserDefaults.standard.object(forKey: "guide.phaseGrid.chineseFirst") as? Bool ?? true
     @State private var pages: [AnyView] = []
     @State private var facts: GuidePhaseGridFacts?
@@ -249,7 +249,7 @@ struct GuidePhaseGridPlanner: View {
             page = 0
             undoGrid = []
             gridNotice = ""
-            selectedDrill = nil
+            selectedDrills = []
             refreshBoxes()
             refreshLists()
         }
@@ -276,9 +276,6 @@ struct GuidePhaseGridPlanner: View {
                 quick = nil
             }
         }
-        #if os(macOS)
-        .onDeleteCommand { deleteSelectedDrill() }
-        #endif
         .fileExporter(isPresented: $saving,
                       document: GuidePhaseGridPDFFile(data: GuideSheetRenderer.pdf(pages, size: GuideSheetRenderer.landscapeSize)),
                       contentType: .pdf, defaultFilename: (facts?.fileStem ?? "PhasePlan") + ".pdf") { _ in }
@@ -335,7 +332,7 @@ struct GuidePhaseGridPlanner: View {
                         Button {
                             if let previous = undoGrid.popLast() {
                                 draftEdits = previous
-                                selectedDrill = nil
+                                selectedDrills = []
                                 gridNotice = ""
                                 dirty = true
                                 refreshBoxes()
@@ -366,8 +363,9 @@ struct GuidePhaseGridPlanner: View {
                     }
                     if !gridNotice.isEmpty { Text(gridNotice).font(.caption).foregroundStyle(.orange) }
                     PhaseCanvas(boxes: boxes, sessions: pageSessions, total: sessionTotal, zh: zh,
+                        age: shown.age, changeRule: changeRule,
                                 tint: { PhaseGridSkill.main(for: $0, coachDrills: data.drills).planTint },
-                                selection: $selectedDrill, commit: applyMotion, add: insertSidebar,
+                                selection: $selectedDrills, commit: applyMotion, add: insertSidebar,
                                 hover: $dropHover, inspect: { editor = $0 })
                         .id("\(shown.id)-\(page)-\(visibleColumns)")
                         .accessibilityIdentifier("phaseGrid.screen")
@@ -897,13 +895,19 @@ struct GuidePhaseGridPlanner: View {
             pager
             #if os(macOS)
             HStack {
-                Text(gridNotice.isEmpty ? tr("Drag the centre to move · Pull either edge to resize · Right-click for more", "拖动中间移动，拖动两端调整课次，右键查看更多") : gridNotice)
+                Text(gridNotice.isEmpty ? tr("Double-click for details · ⌘-click or drag on empty space to select · Drag edges to resize", "双击查看详情 · 按住 ⌘ 点选或在空白处框选 · 拖动边缘调整课次") : gridNotice)
                     .font(.caption).foregroundStyle(.secondary)
                 Spacer()
+                if !selectedDrills.isEmpty {
+                    Button(action: deleteSelectedDrills) {
+                        Label(tr("Remove (\(selectedDrills.count))", "移除（\(selectedDrills.count)）"), systemImage: "trash")
+                    }
+                    .help(tr("Remove selected drills from all sessions in their spans", "移除所选训练涵盖的全部课次安排"))
+                }
                 Button {
                     if let previous = undoGrid.popLast() {
                         draftEdits = previous
-                        selectedDrill = nil
+                        selectedDrills = []
                         gridNotice = ""
                         dirty = true
                         refreshBoxes()
@@ -912,10 +916,11 @@ struct GuidePhaseGridPlanner: View {
                 .disabled(undoGrid.isEmpty)
             }
             PhaseCanvas(boxes: boxes, sessions: pageSessions, total: sessionTotal, zh: zh,
+                        age: shown.age, changeRule: changeRule,
                         tint: { PhaseGridSkill.main(for: $0, coachDrills: data.drills).planTint },
-                        selection: $selectedDrill, commit: applyMotion, add: insertSidebar, hover: $dropHover)
+                        selection: $selectedDrills, commit: applyMotion, add: insertSidebar, hover: $dropHover, showDetails: showDetails, removeSelection: deleteSelectedDrills)
                 .id(shown.id + String(page))
-                .onChange(of: page) { _, _ in selectedDrill = nil }
+                .onChange(of: page) { _, _ in selectedDrills = [] }
             #else
             GeometryReader { geo in
                 let cols = CGFloat(max(pageSessions.count, 1))
@@ -1239,7 +1244,7 @@ struct GuidePhaseGridPlanner: View {
         let local = drawnDrills(session: session, stage: stage)
         let pageFirst = pageSessions.first ?? session
         return VStack(alignment: .leading, spacing: 8) {
-            if let box, box.stillToFill, local.isEmpty, places.allSatisfy({ !($0.spanStart <= session && session <= $0.spanEnd) }) {
+            if stage != "game", let box, box.stillToFill, local.isEmpty, places.allSatisfy({ !($0.spanStart <= session && session <= $0.spanEnd) }) {
                 Text(zh ? "待填写" : "Still to fill").font(.caption).foregroundStyle(.orange)
             }
             ForEach(0..<laneCount, id: \.self) { lane in
@@ -1269,6 +1274,10 @@ struct GuidePhaseGridPlanner: View {
                     Color.clear.frame(height: height)
                 }
             }
+            if stage == "game" {
+                PhaseGameRules(age: shown.age, session: session, total: sessionTotal,
+                               rules: box?.rules ?? [], change: changeRule)
+            }
             if box?.handChanged == true {
                 Text(zh ? "课上已改" : "Changed").font(.caption2).foregroundStyle(.orange)
             }
@@ -1289,7 +1298,7 @@ struct GuidePhaseGridPlanner: View {
         // never reaches the chip. The cell sees that touch, so the stretch
         // starts here when the finger lands in a handle zone.
         .simultaneousGesture(cellHandleGesture(session: session, stage: stage))
-        .onTapGesture { selectedDrill = nil }
+        .onTapGesture { selectedDrills = [] }
         .dropDestination(for: String.self) { items, _ in
             guard let raw = items.first, let box else { return false }
             guard let drill = PhaseGridDrag.parse(raw) else { return false }
@@ -1304,7 +1313,7 @@ struct GuidePhaseGridPlanner: View {
         let axis = PhaseGridSkill.main(for: drill, coachDrills: data.drills)
         let tint = axis.planTint
         let stretch = stretchLayout(drill: drill, stage: stage, columnWidth: columnWidth)
-        let chosen = selectedDrill?.drillId == drill.id && selectedDrill?.stage == stage
+        let chosen = selectedDrills.contains(.init(drillId: drill.id, stage: stage, session: drill.spanStart))
         let dragging = reorderPreview?.drillId == drill.id && reorderPreview?.stage == stage && reorderPreview?.session == session
         let stretching = stretchPreview?.drillId == drill.id && stretchPreview?.stage == stage && stretchPreview?.session == drill.spanStart
         let restWidth = drill.spans ? chipRestWidth(drill: drill, columnWidth: columnWidth) : nil
@@ -1388,7 +1397,7 @@ struct GuidePhaseGridPlanner: View {
         .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
         .onTapGesture {
             guard handles else { return }
-            selectedDrill = PhaseDrillSelection(drillId: drill.id, stage: stage, session: drill.spanStart)
+            selectedDrills = [.init(drillId: drill.id, stage: stage, session: drill.spanStart)]
         }
         .contextMenu {
             if handles {
@@ -1712,6 +1721,22 @@ struct GuidePhaseGridPlanner: View {
         applyMotion(.init(source: "", drill: d, stage: stage, start: n, end: n))
     }
 
+    private func changeRule(_ sessions: ClosedRange<Int>, _ change: PhaseRuleChange) {
+        var edits: [String: GuidePhaseGridReplacement] = [:]
+        for n in sessions {
+            guard GuidePhaseGrid.box(boxes, session: n, stage: "game") != nil else { continue }
+            let key = placeKey(session: n, stage: "rules")
+            var changes = draftEdits[key]?.ruleChanges ?? []
+            guard !changes.contains(change) else { continue }
+            changes.removeAll { $0.key == change.key }
+            changes.append(change)
+            var edit = GuidePhaseGridReplacement(kind: .guide, through: n)
+            edit.ruleChanges = changes
+            edits[key] = edit
+        }
+        if !edits.isEmpty { applyGridEdits(edits) }
+    }
+
     private func applyMotion(_ move: PhaseMove) {
         guard let edits = move.changes(in: boxes, total: sessionTotal) else {
             gridNotice = tr("This session has its own changes. Edit it directly.", "该课次已单独修改，请在课程中编辑。")
@@ -1721,29 +1746,49 @@ struct GuidePhaseGridPlanner: View {
             if move.source.isEmpty { gridNotice = tr("Already scheduled here","该课次已有此训练") }
             return
         }
-        undoGrid = Array(undoGrid.suffix(29)) + [draftEdits]
-        for (box, edit) in edits {
-            draftEdits[placeKey(session: box.session, stage: box.stage)] = edit
-        }
-        dirty = true
-        selectedDrill = nil
-        gridNotice = ""
-        refreshBoxes()
+        applyGridEdits(edits)
         if !move.remove && !pageSessions.contains(where: { move.start <= $0 && $0 <= move.end }) {
             page = (move.start - 1) / visibleColumns
         }
     }
 
-    private func deleteSelectedDrill() {
-        guard let selectedDrill,
-              let box = GuidePhaseGrid.box(boxes, session: selectedDrill.session, stage: selectedDrill.stage),
-              let drill = box.drills.first(where: { $0.id == selectedDrill.drillId }) else { return }
-        #if os(macOS)
-        applyMotion(.init(source: selectedDrill.stage, drill: drill, stage: selectedDrill.stage, start: drill.spanStart, end: drill.spanEnd, remove: true))
-        #else
-        delete(drill, stage: selectedDrill.stage)
-        #endif
+    private func applyGridEdits(_ edits: [(GuidePhaseGrid.Box, GuidePhaseGridReplacement)]) {
+        var replacements: [String: GuidePhaseGridReplacement] = [:]
+        for (box, edit) in edits {
+            replacements[placeKey(session: box.session, stage: box.stage)] = edit
+        }
+        applyGridEdits(replacements)
     }
+
+    private func applyGridEdits(_ replacements: [String: GuidePhaseGridReplacement]) {
+        undoGrid = Array(undoGrid.suffix(29)) + [draftEdits]
+        draftEdits.merge(replacements) { _, latest in latest }
+        dirty = true
+        selectedDrills = []
+        gridNotice = ""
+        refreshBoxes()
+    }
+
+    #if os(macOS)
+    private func showDetails(_ drill: GuidePhaseGrid.Drill) {
+        let record = data.drills.first { $0.id == drill.drillId }
+        if let activity = ActivityLibrary.shared.items.first(where: { $0.key == drill.libraryKey || $0.id == drill.drillId }) {
+            quick = .library(activity.applying(pendingLibrary[activity.key] ?? record?.libraryEdit))
+        } else if let record {
+            quick = .own(pendingOwn[record.id] ?? record)
+        } else {
+            gridNotice = tr("This drill is no longer in the library.", "训练库中已找不到此训练。")
+        }
+    }
+
+    private func deleteSelectedDrills() {
+        guard let edits = PhaseDrillSelection.removals(selectedDrills, in: boxes, total: sessionTotal) else {
+            gridNotice = tr("Selection includes a session override. Edit it directly.", "所选训练包含单独修改的课次，请在课程中编辑。")
+            return
+        }
+        if !edits.isEmpty { applyGridEdits(edits) }
+    }
+    #endif
 
     private func delete(_ drill: GuidePhaseGrid.Drill, stage: String) {
         for session in drill.spanStart...drill.spanEnd {
@@ -1759,7 +1804,7 @@ struct GuidePhaseGridPlanner: View {
                 write(session: session, stage: stage, .init(kind: .drills, drills: kept, through: session))
             }
         }
-        selectedDrill = nil
+        selectedDrills = []
     }
 
     private func commitReorder(_ preview: PhaseReorderPreview, in box: GuidePhaseGrid.Box) {
@@ -2129,10 +2174,25 @@ private struct PhaseReorderPreview: Equatable {
     var offset: CGFloat
 }
 
-private struct PhaseDrillSelection: Equatable {
+struct PhaseDrillSelection: Hashable {
     var drillId: String
     var stage: String
     var session: Int
+
+    // Filter each box once so overlapping selections cannot restore one another.
+    static func removals(_ selection: Set<Self>, in boxes: [GuidePhaseGrid.Box], total: Int)
+        -> [(GuidePhaseGrid.Box, GuidePhaseGridReplacement)]? {
+        var edits: [(GuidePhaseGrid.Box, GuidePhaseGridReplacement)] = []
+        for box in boxes {
+            let kept = box.drills.filter {
+                !selection.contains(Self(drillId: $0.id, stage: box.stage, session: $0.spanStart))
+            }
+            guard kept.count != box.drills.count else { continue }
+            guard !box.handChanged else { return nil }
+            edits.append((box, PhaseMove.replacement(kept, session: box.session, total: total)))
+        }
+        return edits
+    }
 }
 
 private enum PhaseQuickDrill: Identifiable {
@@ -2604,14 +2664,77 @@ private struct PhaseMove {
     var remove = false
 }
 
+private struct PhaseGameRules: View {
+    let age: String
+    let session: Int
+    let total: Int
+    let rules: [SessionRule]
+    let change: (ClosedRange<Int>, PhaseRuleChange) -> Void
+    @State private var adding = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Button { adding = true } label: {
+                Label(tr("Add rule", "添加规则"), systemImage: "plus.circle")
+                    .font(.subheadline.weight(.medium))
+                    .frame(minHeight: 32)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityIdentifier("phaseGrid.rule.add.\(session)")
+            ForEach(rules) { rule in
+                Menu {
+                    Text(rule.title)
+                    if let detail = rule.detail, !detail.isEmpty { Text(detail) }
+                    if session < total {
+                        Menu(tr("Apply through", "应用至")) {
+                            ForEach((session + 1)...total, id: \.self) { end in
+                                Button(tr("Session \(end)", "第 \(end) 节")) {
+                                    change((session + 1)...end, .init(text: rule.text, libraryKey: rule.libraryKey, removed: false))
+                                }
+                            }
+                        }
+                    }
+                    Button(tr("Remove from this session", "从本节课移除"), role: .destructive) {
+                        change(session...session, .init(text: rule.text, libraryKey: rule.libraryKey, removed: true))
+                    }
+                } label: {
+                    Label(rule.title, systemImage: "flag")
+                        .font(.callout).lineLimit(2).multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, minHeight: 38, alignment: .leading)
+                        .padding(.horizontal, 6)
+                        .background(Color.indigo.opacity(0.09), in: RoundedRectangle(cornerRadius: 7))
+                }
+                #if os(macOS)
+                .menuStyle(.borderlessButton)
+                #endif
+                .help([rule.title, rule.detail].compactMap { $0 }.joined(separator: "\n"))
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .sheet(isPresented: $adding) {
+            #if os(macOS)
+            AddRuleSheet(age: ActivityAge(rawValue: age), existing: rules, onAdd: add)
+            #else
+            SessionRuleSheet(age: ActivityAge(rawValue: age), existing: rules, onAdd: add)
+            #endif
+        }
+    }
+
+    private func add(_ rule: SessionRule) {
+        change(session...session, .init(text: rule.text, libraryKey: rule.libraryKey, removed: false))
+    }
+}
+
 private struct PhaseCanvas: View {
     typealias Grid = GuidePhaseGrid
     let boxes: [Grid.Box]
     let sessions: [Int]
     let total: Int
     let zh: Bool
+    let age: String
+    let changeRule: (ClosedRange<Int>, PhaseRuleChange) -> Void
     let tint: (Grid.Drill) -> Color
-    @Binding var selection: PhaseDrillSelection?
+    @Binding var selection: Set<PhaseDrillSelection>
     let commit: (PhaseMove) -> Void
     let add: (String, Int, String) -> Void
     @GestureState private var active: Motion?
@@ -2624,6 +2747,10 @@ private struct PhaseCanvas: View {
     private let edge: CGFloat = 26
     private let fill = Color(uiColor:.secondarySystemGroupedBackground)
     #else
+    let showDetails: (Grid.Drill) -> Void
+    let removeSelection: () -> Void
+    @FocusState private var gridFocused: Bool
+    @GestureState private var marquee: CGRect?
     private let minimum: CGFloat = 146
     private let edge: CGFloat = 20
     private let fill = Color(nsColor:.controlBackgroundColor)
@@ -2648,7 +2775,12 @@ private struct PhaseCanvas: View {
     }
     private func bands(_ available: CGFloat) -> [Band] {
         let groups = Grid.stages.map { Grid.lanePlaces(boxes: boxes, stage: $0, sessions: sessions) }
-        let heights = groups.map { CGFloat(($0.map(\.lane).max() ?? 0) + 1) * pitch + 20 }
+        let heights = groups.indices.map { i -> CGFloat in
+            let lanes = CGFloat((groups[i].map(\.lane).max() ?? 0) + 1) * pitch
+            guard Grid.stages[i] == "game" else { return lanes + 20 }
+            let count = sessions.map { Grid.box(boxes, session: $0, stage: "game")?.rules.count ?? 0 }.max() ?? 0
+            return lanes + 88 + CGFloat(count) * 50
+        }
         let extra = max(0, available - top - heights.reduce(0,+)) / CGFloat(groups.count)
         var y = top
         return groups.indices.map { i in
@@ -2678,12 +2810,63 @@ private struct PhaseCanvas: View {
                     }
                 }
                 .frame(width: width, height: rows.last.map { $0.y + $0.height } ?? 0, alignment: .topLeading)
+                #if os(macOS)
+                .overlay(alignment: .topLeading) {
+                    if let marquee {
+                        Rectangle().fill(Color.accentColor.opacity(0.12))
+                            .overlay { Rectangle().strokeBorder(Color.accentColor) }
+                            .frame(width: marquee.width, height: marquee.height)
+                            .offset(x: marquee.minX, y: marquee.minY)
+                            .allowsHitTesting(false)
+                    }
+                }
+                #endif
                 .coordinateSpace(name: "planCanvas")
                 .background(.secondary.opacity(0.055))
             }
             .clipShape(RoundedRectangle(cornerRadius: 12))
+            #if os(macOS)
+            .focusable()
+            .focusEffectDisabled()
+            .focused($gridFocused)
+            .onKeyPress(keys: [.delete, .deleteForward, .escape], phases: .down) { press in
+                guard !selection.isEmpty else { return .ignored }
+                if press.key == .escape { selection = [] } else { removeSelection() }
+                return .handled
+            }
+            .onDeleteCommand { if !selection.isEmpty { removeSelection() } }
+            #endif
         }
     }
+
+    private func cardFrame(_ place: Grid.LanePlace, unit: CGFloat) -> CGRect {
+        let start = max(first, place.spanStart)
+        return CGRect(x: gutter + CGFloat(start - first) * unit + 5,
+                      y: 8 + CGFloat(place.lane) * pitch,
+                      width: CGFloat(min(last, place.spanEnd) - start + 1) * unit - 10,
+                      height: pitch - 7)
+    }
+
+    #if os(macOS)
+    private func selectionDrag(rows: [Band], unit: CGFloat) -> some Gesture {
+        func bounds(_ value: DragGesture.Value) -> CGRect {
+            CGRect(origin: value.startLocation, size: value.translation).standardized
+        }
+        return DragGesture(minimumDistance: 3, coordinateSpace: .named("planCanvas"))
+            .updating($marquee) { value, state, _ in state = bounds(value) }
+            .onEnded { value in
+                gridFocused = true
+                let rect = bounds(value)
+                var hits: Set<PhaseDrillSelection> = []
+                for row in rows {
+                    for place in row.places where rect.intersects(cardFrame(place, unit: unit).offsetBy(dx: 0, dy: row.y)) {
+                        hits.insert(.init(drillId: place.drillId, stage: row.stage, session: place.spanStart))
+                    }
+                }
+                selection = NSEvent.modifierFlags.contains(.command) ? selection.union(hits) : hits
+            }
+    }
+    #endif
 
     private func band(_ row: Band, rows: [Band], unit: CGFloat) -> some View {
         ZStack(alignment: .topLeading) {
@@ -2703,13 +2886,30 @@ private struct PhaseCanvas: View {
                         .overlay(alignment: .bottom) {
                             if box?.handChanged == true {
                                 Text(zh ? "课上已改" : "Session override").font(.caption).foregroundStyle(.orange)
-                            } else if box?.stillToFill == true {
+                            } else if box?.stillToFill == true && row.stage != "game" {
                                 Text(zh ? "＋ 拖入训练" : "+ Drop drill").font(.caption).foregroundStyle(.secondary).padding(.bottom, 10)
                             }
                         }
                         .accessibilityIdentifier("phaseGrid.box.\(n).\(row.stage)")
                 }
-            }.onTapGesture { selection = nil }
+            }
+            .contentShape(Rectangle())
+            #if os(macOS)
+            .gesture(selectionDrag(rows: rows, unit: unit))
+            #endif
+            .onTapGesture { selection = [] }
+            if row.stage == "game" {
+                let lanes = CGFloat((row.places.map(\.lane).max() ?? 0) + 1)
+                HStack(alignment: .top, spacing: 0) {
+                    ForEach(sessions, id: \.self) { n in
+                        PhaseGameRules(age: age, session: n, total: total,
+                                       rules: Grid.box(boxes, session: n, stage: row.stage)?.rules ?? [],
+                                       change: changeRule)
+                            .padding(.horizontal, 6).frame(width: unit)
+                    }
+                }
+                .offset(x: gutter, y: lanes * pitch + 10)
+            }
             ForEach(row.places, id: \.key) { p in
                 if let d = Grid.box(boxes, session: max(first,p.spanStart), stage: row.stage)?.drills.first(where: { Grid.laneKey($0) == p.key }) {
                     card(d, p: p, row: row, rows: rows, unit: unit)
@@ -2725,10 +2925,18 @@ private struct PhaseCanvas: View {
         let key = row.stage + p.key
         let motion = active?.key == key ? active : nil
         let color = tint(d)
-        let selected = selection == PhaseDrillSelection(drillId: d.id, stage: row.stage, session: d.spanStart)
-        let x = gutter + CGFloat(max(first,d.spanStart) - first) * unit + 5
-        let y = 8 + CGFloat(p.lane) * pitch
-        let w = CGFloat(min(last,d.spanEnd) - max(first,d.spanStart) + 1) * unit - 10
+        let item = PhaseDrillSelection(drillId: d.id, stage: row.stage, session: d.spanStart)
+        let frame = cardFrame(p, unit: unit)
+        #if os(macOS)
+        let selected = marquee.map {
+            $0.intersects(frame.offsetBy(dx: 0, dy: row.y)) || (NSEvent.modifierFlags.contains(.command) && selection.contains(item))
+        } ?? selection.contains(item)
+        #else
+        let selected = selection.contains(item)
+        #endif
+        let x = frame.minX
+        let y = frame.minY
+        let w = frame.width
         let start = motion?.move.start ?? d.spanStart
         let end = motion?.move.end ?? d.spanEnd
         return HStack(spacing: 0) {
@@ -2753,7 +2961,7 @@ private struct PhaseCanvas: View {
             grip(color, clipped: d.spanEnd > last, leading: false)
             #endif
         }
-        .frame(width: max(72,w + (motion?.grow ?? 0)), height: pitch - 7)
+        .frame(width: max(72,w + (motion?.grow ?? 0)), height: frame.height)
         .background(fill)
         #if os(iOS)
         .overlay {
@@ -2766,7 +2974,7 @@ private struct PhaseCanvas: View {
         #endif
         .overlay { RoundedRectangle(cornerRadius: 9).fill(color.opacity(0.09)).allowsHitTesting(false) }
         .clipShape(RoundedRectangle(cornerRadius: 9))
-        .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(color.opacity(selected || motion != nil ? 1 : 0.45), lineWidth: selected || motion != nil ? 2 : 1) }
+        .overlay { RoundedRectangle(cornerRadius: 9).strokeBorder(selected ? Color.accentColor : color.opacity(motion != nil ? 1 : 0.45), lineWidth: selected || motion != nil ? 2 : 1) }
         .shadow(color: .black.opacity(motion == nil ? 0 : 0.16), radius: 5, y: 3)
         .contentShape(Rectangle())
         .highPriorityGesture(gesture(d, key: key, row: row, rows: rows, unit: unit, width: w, x: x))
@@ -2775,8 +2983,23 @@ private struct PhaseCanvas: View {
         .accessibilityAddTraits(.isButton)
         .accessibilityLabel(d.title(chinese:zh) + "  " + String(start) + "–" + String(end))
         #else
-        .onTapGesture { selection = .init(drillId: d.id, stage: row.stage, session: d.spanStart) }
-        .contextMenu { commands(d, stage: row.stage) }
+        .onTapGesture {
+            gridFocused = true
+            if NSEvent.modifierFlags.contains(.command) {
+                selection.formSymmetricDifference([item])
+            } else {
+                selection = [item]
+            }
+        }
+        .simultaneousGesture(TapGesture(count: 2).onEnded { showDetails(d) })
+        .contextMenu {
+            Button(zh ? "训练详情" : "Drill details") { showDetails(d) }
+            if selected && selection.count > 1 {
+                Button(zh ? "移除所选训练" : "Remove selected drills", role: .destructive, action: removeSelection)
+            } else {
+                commands(d, stage: row.stage)
+            }
+        }
         #endif
         .help(d.title(chinese: zh) + (zh ? " · 拖动中间移动，两端调整课次" : " · Drag to move, pull either edge to resize"))
         .offset(x: x + (motion?.dx ?? 0), y: y + (motion?.dy ?? 0))
@@ -2902,14 +3125,18 @@ private extension PhaseMove {
                 items.insert(copy, at: min(max(0,position),items.count))
             }
             if items == box.drills { continue }
-            let stored = items.map { item -> GuidePhaseGridDrill in
-                var value = item.stored
-                value.through = min(total,item.spanEnd)
-                return value
-            }
-            result.append((box,.init(kind: stored.isEmpty ? .empty : .drills, drills: stored, through: n)))
+            result.append((box, Self.replacement(items, session: n, total: total)))
         }
         return result
+    }
+
+    static func replacement(_ items: [GuidePhaseGrid.Drill], session: Int, total: Int) -> GuidePhaseGridReplacement {
+        let stored = items.map { item -> GuidePhaseGridDrill in
+            var value = item.stored
+            value.through = min(total, item.spanEnd)
+            return value
+        }
+        return .init(kind: stored.isEmpty ? .empty : .drills, drills: stored, through: session)
     }
 }
 

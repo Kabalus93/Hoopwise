@@ -78,7 +78,22 @@ extension SwiftDataManager {
     /// Save the Mac window's draft. Nothing is written to sessions until this.
     func commitGuidePhaseGrid(edits: [String: GuidePhaseGridReplacement], shape: GuidePhaseGridShape,
                               age: String, track: String) {
+        let store = GuidePhaseGridEditStore.shared
+        let changed = edits.keys.filter { edits[$0] != store.edits[$0] }
+        let rulesOnly = shape == store.shape && !changed.isEmpty && changed.allSatisfy { $0.hasSuffix("|rules") }
         persistPhaseGrid(edits: edits, shape: shape)
+        // Apply just the affected rules, even for sessions with hand-edited drills.
+        for key in changed where key.hasSuffix("|rules") {
+            let parts = key.split(separator: "|")
+            let place = Array(parts.suffix(5))
+            guard place.count == 5, let phase = Int(place[2].dropFirst()),
+                  let session = Int(place[3].dropFirst()) else { continue }
+            let program = parts.count == 6 ? UUID(uuidString: String(parts[0])) : nil
+            guard parts.count == 5 || program != nil else { continue }
+            applyPhaseGrid(age: String(place[0]), track: String(place[1]), phase: phase, sessions: [session],
+                           stage: "rules", programId: program, classOverride: program != nil)
+        }
+        if rulesOnly { return }
         let phases = GuidePhaseGrid.phaseCount(age: age, track: track, shape: shape)
         let sessions = Array(1...GuidePhaseGrid.sessionCount(age: age, track: track, shape: shape))
         for phase in 1...phases {
@@ -88,6 +103,7 @@ extension SwiftDataManager {
             }
         }
         let classIds = Set(edits.keys.compactMap { key -> UUID? in
+            guard !key.hasSuffix("|rules") else { return nil }
             let head = key.split(separator: "|").first.map(String.init) ?? ""
             return UUID(uuidString: head)
         })
@@ -196,6 +212,14 @@ extension SwiftDataManager {
             for row in rows {
                 guard var stored = sessionEvents.first(where: { $0.id == row.session.id }) else { continue }
                 let c = stored.curriculum
+                if stage == "rules" {
+                    let changes = GuidePhaseGrid.ruleChanges(age: age, track: track, phase: phase,
+                                                            session: row.number, programId: program.id,
+                                                            edits: GuidePhaseGridEditStore.shared.edits)
+                    stored.curriculum.rules = GuidePhaseGrid.applying(changes, to: c.rules)
+                    if stored.curriculum != c { updateSessionEvent(stored) }
+                    continue
+                }
                 let untouched = c.totalDrillCount == 0 || GuideCurriculum.isUntouched(c)
                 if !untouched && !classOverride { continue }
                 guard let plan = GuideFill.plan(pathway: pathway, phase: fillPhase,

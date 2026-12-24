@@ -256,6 +256,52 @@ final class GuidePhaseGridTests: XCTestCase {
         XCTAssertEqual(free.end, 3)
     }
 
+    func testRulesSaveWithoutReplacingHandEditedGameOrOtherSessionRules() throws {
+        let session = addSession(days: 1)
+        dm.followGuide(programId: program.id, age: "U6", track: "C", phase: 1, replacePlanned: false)
+        var edited = fresh(session)
+        edited.curriculum.gameDrillIds = [UUID()]
+        let manual = SessionRule(text: "Stay wide")
+        edited.curriculum.rules.append(manual)
+        dm.updateSessionEvent(edited)
+        let current = try XCTUnwrap(dm.programs.first { $0.id == program.id })
+        let before = GuidePhaseGrid.classBoxes(program: current, phase: 1, sessions: [fresh(session)], drills: [:])
+        XCTAssertTrue(GuidePhaseGrid.box(before, session: 1, stage: "game")?.rules.contains(manual) == true)
+
+        let key = GuidePhaseGridEdits.classPlace(programId: program.id, age: "U6", track: "C",
+                                                 phase: 1, session: 1, stage: "rules")
+        var edit = GuidePhaseGridReplacement(kind: .guide, through: 1)
+        edit.ruleChanges = [.init(text: "No dribble", libraryKey: nil, removed: false)]
+        dm.commitGuidePhaseGrid(edits: [key: edit], shape: .init(), age: "U6", track: "C")
+        let saved = fresh(session).curriculum
+        XCTAssertEqual(saved.gameDrillIds, edited.curriculum.gameDrillIds)
+        XCTAssertTrue(saved.rules.contains(manual))
+        XCTAssertEqual(saved.rules.filter { $0.text == "No dribble" }.count, 1)
+        XCTAssertEqual(GuidePhaseGridEditStore.shared.edits[key]?.ruleChanges, edit.ruleChanges)
+    }
+
+    func testBatchRemovalKeepsOtherStagesAndLaterOccurrencesAndRejectsOverrides() throws {
+        var boxes = [
+            routineBox(session: 1, names: [("Repeat", 1, 2)]),
+            routineBox(session: 2, names: [("Repeat", 1, 2), ("Cut", 2, 2), ("Keep", 2, 3)]),
+            routineBox(session: 4, names: [("Repeat", 4, 4)]),
+            routineBox(session: 1, names: [("Repeat", 1, 2)])
+        ]
+        boxes[3].stage = "target"
+        let selection: Set<PhaseDrillSelection> = [
+            .init(drillId: boxes[0].drills[0].id, stage: "routine", session: 1),
+            .init(drillId: boxes[1].drills[1].id, stage: "routine", session: 2)
+        ]
+        let edits = try XCTUnwrap(PhaseDrillSelection.removals(selection, in: boxes, total: 4))
+        XCTAssertEqual(edits.map { $0.0.session }, [1, 2])
+        XCTAssertEqual(edits.first?.1.kind, .empty)
+        XCTAssertEqual(edits.last?.1.drills.map(\.name), ["Keep"])
+        XCTAssertEqual(edits.last?.1.drills.first?.through, 3)
+
+        boxes[1].handChanged = true
+        XCTAssertNil(PhaseDrillSelection.removals(selection, in: boxes, total: 4))
+    }
+
     func testTheSameDrillInTwoSpansGetsTwoPlaces() {
         let boxes = [
             routineBox(session: 1, names: [("Repeat", 1, 2)]),
