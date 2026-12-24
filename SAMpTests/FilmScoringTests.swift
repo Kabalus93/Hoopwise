@@ -80,6 +80,42 @@ final class FilmScoringTests: XCTestCase {
         XCTAssertEqual(g.plusMinus?[c], 0)
     }
 
+    func testCorrectEarlierBasketKeepsLaterEventsAndUndoRestoresAssist() throws {
+        var shot = basket(a, blue)
+        shot.assistId = b
+        var g = FilmScoring.logging(shot, at: 7.25, basketValue: 2, to: game())
+        g = FilmScoring.logging(basket(c, white, 3), at: 12, basketValue: 3, to: g)
+        let old = try XCTUnwrap(g.events?.first)
+        let corrected = try XCTUnwrap(FilmScoring.correcting(old, player: b, team: blue, kind: .points(3),
+                                                             partner: a, partnerTeam: blue, shotValue: nil, in: g))
+        XCTAssertEqual(corrected.events?.first?.basketId, old.basketId)
+        XCTAssertEqual(corrected.events?.first?.at, old.at)
+        XCTAssertEqual(corrected.events?.last, g.events?.last)
+        XCTAssertEqual(corrected.score(for: blue), 3)
+        XCTAssertEqual(corrected.stats(for: a)?.assists, 1)
+        XCTAssertEqual(corrected.stats(for: b)?.points, 3)
+        XCTAssertEqual(FilmScoring.state(corrected, at: 8).score(for: white), 0)
+        XCTAssertEqual(corrected.score(for: white), 3)
+        let restored = FilmScoring.undoing(.correction(old), in: corrected)
+        XCTAssertEqual(restored.events, g.events)
+        XCTAssertEqual(restored.score(for: blue), 2)
+        XCTAssertEqual(restored.stats(for: b)?.assists, 1)
+    }
+
+    func testCorrectingAStealClearsLinkedTurnover() throws {
+        var steal = GameStatAction(playerId: c, teamId: white, kind: .steal)
+        steal.counterpartId = a
+        steal.counterpartTeamId = blue
+        let g = FilmScoring.logging(steal, at: 12, basketValue: 2, to: game())
+        let old = try XCTUnwrap(g.events?.first)
+        let corrected = try XCTUnwrap(FilmScoring.correcting(old, player: c, team: white, kind: .block,
+                                                             partner: nil, partnerTeam: nil, shotValue: nil, in: g))
+        XCTAssertEqual(corrected.stats(for: a)?.turnovers ?? 0, 0)
+        XCTAssertEqual(corrected.stats(for: c)?.steals, 0)
+        XCTAssertEqual(corrected.stats(for: c)?.blocks, 1)
+        XCTAssertEqual(FilmScoring.undoing(.correction(old), in: corrected).stats(for: a)?.turnovers, 1)
+    }
+
     func testAStealDraggedToTheOpponentAndUndo() {
         var g = game()
         var steal = GameStatAction(playerId: c, teamId: white, kind: .steal)

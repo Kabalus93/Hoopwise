@@ -475,6 +475,8 @@ struct FilmScoringScreen: View {
     private func describe(_ logged: FilmScoring.Logged) -> String? {
         guard let r = game.film else { return nil }
         switch logged {
+        case .correction(let before):
+            return GameHighlights.describe(before, chinese: isChinese, name: dataManager.shortName)
         case .stat(let id):
             guard let e = game.events?.first(where: { $0.basketId == id }) else { return nil }
             return FilmStudy.label(FilmScoring.time(of: e, in: r)) + " · "

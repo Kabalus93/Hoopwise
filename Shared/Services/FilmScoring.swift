@@ -345,10 +345,40 @@ nonisolated enum FilmScoring {
         return rebuilt(g)
     }
 
+    // Keep the event identity and exact timestamp so corrections update the
+    // same highlight and replay later possessions against the new score.
+    static func correcting(_ original: GameStatAction, player: UUID, team: UUID,
+                           kind: GameStatAction.Kind, partner: UUID?, partnerTeam: UUID?,
+                           shotValue: Int?, in stored: SessionGame) -> SessionGame? {
+        guard stored.film != nil, stored.status != .completed,
+              let index = stored.events?.firstIndex(of: original) else { return nil }
+        var action = GameStatAction(playerId: player, teamId: team, kind: kind)
+        action.at = original.at
+        action.basketId = original.basketId
+        action.stealId = original.stealId
+        action.movedEarlier = original.movedEarlier
+        if kind == .miss { action.shotValue = shotValue }
+        if let partner {
+            guard partner != player, let partnerTeam else { return nil }
+            switch kind {
+            case .points where team == partnerTeam: action.assistId = partner
+            case .steal where team != partnerTeam:
+                action.counterpartId = partner
+                action.counterpartTeamId = partnerTeam
+            default: return nil
+            }
+        }
+        var game = stored
+        game.events?[index] = action
+        game.updatedAt = Date()
+        return rebuilt(game)
+    }
+
     // MARK: Undo
 
     /// What was logged, newest last — what Undo takes back.
     enum Logged: Hashable {
+        case correction(GameStatAction)
         case stat(UUID)      // the action's basketId
         case sub(UUID)
         case pad(UUID)
@@ -359,6 +389,10 @@ nonisolated enum FilmScoring {
         guard var record = stored.film else { return stored }
         var g = stored
         switch logged {
+        case .correction(let before):
+            if let index = g.events?.firstIndex(where: { $0.basketId == before.basketId }) {
+                g.events?[index] = before
+            }
         case .stat(let id): g.events?.removeAll { $0.basketId == id }
         case .sub(let id): record.subs.removeAll { $0.id == id }
         case .pad(let id): record.pad.removeAll { $0.id == id }

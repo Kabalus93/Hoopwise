@@ -264,6 +264,17 @@ final class MacLiveGame {
 
     // MARK: Recording
 
+    func correct(_ action: GameStatAction, player: UUID, team: UUID, kind: GameStatAction.Kind,
+                 partner: UUID?, partnerTeam: UUID?, shotValue: Int?) {
+        guard let stored = filmStored,
+              let updated = FilmScoring.correcting(action, player: player, team: team, kind: kind,
+                                                   partner: partner, partnerTeam: partnerTeam,
+                                                   shotValue: shotValue, in: stored) else { return }
+        reboundUntil = nil
+        filmStore(updated, logging: [.correction(action)])
+        say(zh ? "已更正" : "Action corrected")
+    }
+
     func log(_ action: GameStatAction) {
         guard game.status != .completed else { return }
         if let stored = filmStored {

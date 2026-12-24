@@ -124,8 +124,9 @@ struct GameWindow: View {
             } else if live.isFilm {
                 GeometryReader { geo in
                     HStack(spacing: 0) {
-                        filmPane(live)
-                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                        ScrollView {
+                            filmPane(live).frame(maxWidth: .infinity, alignment: .top)
+                        }.scrollBounceBehavior(.basedOnSize)
                         Divider()
                         ScrollView {
                             scoringBoard(live)
@@ -145,7 +146,7 @@ struct GameWindow: View {
         .focused($focused)
         .onAppear { focused = true }
         .onChange(of: draft.range.isClosed) { _, _ in focused = true }
-        .onKeyPress(phases: .down) { press in key(press, live) }
+        .onKeyPress(phases: [.down, .repeat]) { press in key(press, live) }
         .toolbar { toolbar(live) }
         .navigationTitle(live.game.gameType.isIndividual ? tr("Battle Royal \(live.game.gameNumber)", "混战 \(live.game.gameNumber)")
                                                           : tr("Game \(live.game.gameNumber)", "第 \(live.game.gameNumber) 场"))
@@ -255,6 +256,8 @@ struct GameWindow: View {
                         ScoringFilmTools(film: film, playback: playback, draft: $draft, selected: selected)
                         if draft.range.isClosed {
                             ScoreClipEditor(filmId: filmId, playback: playback, game: live.game, draft: $draft)
+                        } else if draft.range.isEmpty {
+                            RecentFilmActions(live: live, film: film, playback: playback, draft: $draft)
                         }
                     }
                 }
@@ -345,10 +348,22 @@ struct GameWindow: View {
     }
 
     private func key(_ press: KeyPress, _ live: MacLiveGame) -> KeyPress.Result {
+        let arrow = press.key == .leftArrow || press.key == .rightArrow
+        // Only scrubbing repeats. Holding a player or stat key must never log extra events.
+        guard press.phase == .down || (arrow && live.isFilm) else { return .ignored }
         guard press.modifiers.subtracting([.shift, .numericPad]).isEmpty else { return .ignored }
         guard !(NSApp.keyWindow?.firstResponder is NSTextView) else { return .ignored }
         if live.isFilm {
             guard !(live.game.status == .completed && (showsRecap ?? true)) else { return .ignored }
+            if arrow {
+                guard playback.duration > 0 else { return .ignored }
+                let seconds = press.modifiers.contains(.shift) ? 5.0 : 1.0
+                draft.previewEnd = nil
+                playback.clearLoop()
+                playback.seek(to: playback.time + (press.key == .leftArrow ? -seconds : seconds))
+                live.setFilmTime(playback.time)
+                return .handled
+            }
             live.setFilmTime(playback.time)
             switch press.characters.lowercased() {
             case " ": playback.toggle(); return .handled
@@ -428,8 +443,8 @@ struct GameWindow: View {
                 } else if let m = live.message {
                     Text(m)
                 } else if live.isFilm {
-                    Text(tr("Space  Play / pause     I  In     O  Out     C  Game clock     , / .  Frame",
-                            "空格 播放或暂停 · I 入点 · O 出点 · C 比赛计时 · , / . 逐帧"))
+                    Text(tr("Space  Play / pause    ← →  1s    Shift + ← →  5s    , / .  Frame    I / O  In / Out    C  Clock",
+                            "空格 播放或暂停 · ← → 1秒 · Shift + ← → 5秒 · , / . 逐帧 · I / O 入点和出点 · C 比赛计时"))
                         .foregroundStyle(.secondary)
                 } else if let last = live.game.events?.last {
                     Text(live.describe(last)).foregroundStyle(.secondary)
@@ -1113,6 +1128,202 @@ private struct NextTeamsSheet: View {
         .padding(20)
         .frame(width: 380)
         .onAppear { picked = Set(live.game.suggestedNextTeams()) }
+    }
+}
+
+/// The five most recent plays at the playhead. Automatic cuts already have
+/// a stat row, so only manually tagged clips are included alongside stats.
+private struct RecentFilmActions: View {
+    let live: MacLiveGame
+    let film: StudyFilm
+    let playback: ClipPlayback
+    @Binding var draft: ScoreClipDraft
+    @State private var editing: Entry?
+    @State private var replayAnchor: Double?
+    @State private var expanded = true
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    private struct Entry: Identifiable {
+        let id: UUID
+        let time: Double
+        let title: String
+        let stat: GameStatAction?
+        let cut: FilmCut?
+        var player: UUID? { stat?.playerId ?? cut?.review?.player ?? cut?.players?.first }
+    }
+
+    private var recent: [Entry] {
+        guard let stored = live.filmStored, let record = stored.film else { return [] }
+        let limit = (replayAnchor ?? playback.time) + 0.000001
+        var rows: [Entry] = []
+        for action in (stored.events ?? []).reversed() {
+            let time = FilmScoring.time(of: action, in: record)
+            guard time >= 0, time <= limit else { continue }
+            let title = GameHighlights.describe(action, chinese: zh, name: live.name)
+            rows.append(Entry(id: action.basketId, time: time, title: title, stat: action, cut: nil))
+            if rows.count == 5 { break }
+        }
+        for cut in film.cuts where !cut.isAuto && cut.start <= limit {
+            let title: String
+            if let review = cut.review {
+                title = live.name(review.player) + " · " + review.kind.title(zh) + " · " + review.note
+            } else {
+                title = cut.name
+            }
+            rows.append(Entry(id: cut.id, time: cut.start, title: title, stat: nil, cut: cut))
+        }
+        return Array(rows.sorted { $0.time > $1.time }.prefix(5))
+    }
+
+    var body: some View {
+        let rows = recent
+        if !rows.isEmpty {
+            VStack(spacing: 4) {
+                Divider()
+                Button { expanded.toggle() } label: {
+                    HStack {
+                        Text(tr("Recent actions", "最近记录")).font(.headline)
+                        Spacer()
+                        Image(systemName: expanded ? "chevron.up" : "chevron.down")
+                    }.contentShape(Rectangle())
+                }.buttonStyle(.plain).padding(.vertical, 4)
+                if expanded {
+                    ForEach(rows) { row in
+                        HStack(spacing: 10) {
+                            Button { replay(row) } label: {
+                                HStack(spacing: 10) {
+                                    Image(systemName: "play.circle").foregroundStyle(Color.accentColor)
+                                    Text(FilmStudy.label(row.time)).monospacedDigit().foregroundStyle(.secondary)
+                                        .frame(width: 64, alignment: .leading)
+                                    Text(row.title).lineLimit(1)
+                                    Spacer(minLength: 0)
+                                }.contentShape(Rectangle())
+                            }.buttonStyle(.plain).help(row.title)
+                            if let stat = row.stat, live.game.status != .completed {
+                                Button {
+                                    playback.pause()
+                                    editing = row
+                                } label: { Image(systemName: "pencil") }
+                                .help(tr("Correct stat or player", "更正数据或球员"))
+                                .disabled(stat.kind == .turnover && stat.counterpartId != nil)
+                            }
+                            if row.player != nil && row.cut?.review == nil {
+                                Button { observe(row) } label: { Image(systemName: "square.and.pencil") }
+                                    .help(tr("Add observation", "添加观察记录"))
+                            }
+                        }
+                        .buttonStyle(.borderless)
+                        .frame(height: 27)
+                    }
+                }
+            }
+            .sheet(item: $editing) { row in
+                if let stat = row.stat, let stored = live.filmStored {
+                    CorrectFilmAction(live: live, original: stat, at: row.time, stored: stored)
+                }
+            }
+            .onChange(of: draft.previewEnd) { _, end in if end == nil { replayAnchor = nil } }
+        }
+    }
+
+    private func replay(_ row: Entry) {
+        replayAnchor = replayAnchor ?? playback.time
+        playback.clearLoop()
+        playback.seek(to: max(0, row.time - 3))
+        draft.previewEnd = min(playback.duration, row.cut?.end ?? row.time + 2)
+        playback.play()
+    }
+
+    private func observe(_ row: Entry) {
+        let start = row.cut?.start ?? max(0, row.time - 3)
+        let end = min(playback.duration, row.cut?.end ?? row.time + 2)
+        playback.jump(to: row.time)
+        draft = ScoreClipDraft(range: FilmDeskRange(inPoint: start, outPoint: end),
+                               player: row.player, kind: .observation)
+    }
+}
+
+private struct CorrectFilmAction: View {
+    @Environment(\.dismiss) private var dismiss
+    let live: MacLiveGame
+    let original: GameStatAction
+    let teams: [GameTeam]
+    @State private var player: UUID
+    @State private var kind: GameStatAction.Kind
+    @State private var partner: UUID?
+    @State private var value: Int
+
+    init(live: MacLiveGame, original: GameStatAction, at time: Double, stored: SessionGame) {
+        self.live = live
+        self.original = original
+        let then = FilmScoring.state(stored, at: time)
+        teams = then.teams.map { team in
+            var floor = team
+            floor.playerIds = Array(team.playerIds.prefix(then.onCourtCount(of: team)))
+            return floor
+        }
+        _player = State(initialValue: original.playerId)
+        _kind = State(initialValue: original.kind)
+        _partner = State(initialValue: original.assistId ?? original.counterpartId)
+        _value = State(initialValue: original.shotValue ?? stored.basketValue)
+    }
+
+    private func team(_ id: UUID) -> UUID? { teams.first { $0.playerIds.contains(id) }?.id }
+    private var basket: Bool { if case .points = kind { return true }; return false }
+    private var partners: [UUID] {
+        teams.filter { ($0.id == team(player)) == basket }.flatMap(\.playerIds).filter { $0 != player }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(tr("Correct action", "更正记录")).font(.headline)
+            Form {
+                Picker(tr("Player", "球员"), selection: $player) {
+                    ForEach(teams, id: \.id) { group in
+                        Section(group.name) {
+                            ForEach(group.playerIds, id: \.self) { id in Text(live.name(id)).tag(id) }
+                        }
+                    }
+                }
+                Picker(tr("Stat", "数据"), selection: $kind) {
+                    ForEach(1...3, id: \.self) { n in Text("+\(n)").tag(GameStatAction.Kind.points(n)) }
+                    Text(tr("Miss", "未中")).tag(GameStatAction.Kind.miss)
+                    Text(tr("Rebound", "篮板")).tag(GameStatAction.Kind.rebound)
+                    Text(tr("Steal", "抢断")).tag(GameStatAction.Kind.steal)
+                    Text(tr("Block", "盖帽")).tag(GameStatAction.Kind.block)
+                    Text(tr("Turnover", "失误")).tag(GameStatAction.Kind.turnover)
+                    Text(tr("Foul", "犯规")).tag(GameStatAction.Kind.foul)
+                }
+                if kind == .miss {
+                    Picker(tr("Shot value", "投篮分值"), selection: $value) {
+                        ForEach(1...3, id: \.self) { n in Text("\(n)").tag(n) }
+                    }
+                }
+                if basket || kind == .steal {
+                    Picker(basket ? tr("Assist", "助攻") : tr("Taken from", "被抢断球员"), selection: $partner) {
+                        Text(tr("None", "无")).tag(nil as UUID?)
+                        ForEach(partners, id: \.self) { id in Text(live.name(id)).tag(Optional(id)) }
+                    }
+                }
+            }
+            .onChange(of: kind) { old, new in
+                if case .points = old, case .points = new { return }
+                partner = nil
+            }
+            .onChange(of: player) { _, _ in
+                if let partner, !partners.contains(partner) { self.partner = nil }
+            }
+            HStack {
+                Spacer()
+                Button(tr("Cancel", "取消")) { dismiss() }.keyboardShortcut(.cancelAction)
+                Button(tr("Save", "保存")) {
+                    guard let teamID = team(player) else { return }
+                    live.correct(original, player: player, team: teamID, kind: kind,
+                                 partner: partner, partnerTeam: partner.flatMap(team), shotValue: value)
+                    dismiss()
+                }.keyboardShortcut(.defaultAction).disabled(team(player) == nil)
+            }
+        }.padding(20).frame(width: 380)
     }
 }
 
