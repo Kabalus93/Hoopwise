@@ -725,7 +725,9 @@ struct GameClipSheet: View {
     let films: [StudyFilm]
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
-    @State private var footage = AngleFootage()
+    @State private var movie: AVAsset?
+    @State private var failed = false
+    @State private var attempt = 0
     @State private var playback = ClipPlayback()
     @State private var angle: UUID?
 
@@ -744,15 +746,13 @@ struct GameClipSheet: View {
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("gameClip.angle")
                 }
-                if let film, let asset = footage.assets[film.id] {
+                if let asset = movie {
                     CoachingVideoPlayer(asset: asset, identifier: "gameClip.player", playback: playback,
-                                        trim: ClipTrim(start: shown.cut.start, end: shown.cut.end))
+                                        condensed: true)
+                } else if failed {
+                    Button(isChinese ? "重新加载片段" : "Retry loading clip") { attempt += 1 }
                 } else {
-                    ProgressView().frame(maxWidth: .infinity, minHeight: 240)
-                    if let film, footage.missing.contains(film.id) {
-                        Text(isChinese ? "录像还没通过 iCloud 照片传到这台设备" : "The film has not reached this device through iCloud Photos yet")
-                            .font(.footnote).foregroundStyle(.secondary)
-                    }
+                    ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
                 Spacer(minLength: 0)
             }
@@ -763,9 +763,12 @@ struct GameClipSheet: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button(isChinese ? "完成" : "Done") { dismiss() } }
             }
-            .task(id: shown.filmId) {
-                guard let film, let asset = await footage.load(film) else { return }
-                await playback.load(asset, trim: ClipTrim(start: shown.cut.start, end: shown.cut.end))
+            .task(id: "\(shown.filmId)-\(attempt)") {
+                movie = nil
+                failed = false
+                guard let film, let file = await FilmPreviews.prepare(FilmEvidence(film: film, cut: shown.cut))
+                else { if !Task.isCancelled { failed = true }; return }
+                if !Task.isCancelled { movie = AVURLAsset(url: file) }
             }
             .onDisappear { playback.stop() }
         }

@@ -274,7 +274,8 @@ struct FilmWindow: View {
                     .accessibilityLabel(tr("Clear selection", "取消选择"))
             }
             FilmDeskActionButton(action: action, run: runAction)
-        }.padding(.horizontal, 10)
+                .lineLimit(1).minimumScaleFactor(0.72)
+        }.padding(.horizontal, 8)
     }
 
     private var phoneDesk: some View {
@@ -289,9 +290,10 @@ struct FilmWindow: View {
                 moreMenu
             }.padding(.horizontal, 12)
             let panel = finding || detailsOpen || (range.isClosed && !playback.isPlaying)
-            let layout = vertical == .compact ? AnyLayout(HStackLayout()) : AnyLayout(VStackLayout())
+            let layout = vertical == .compact ? AnyLayout(HStackLayout(spacing: 6)) : AnyLayout(VStackLayout(spacing: 6))
             layout {
                 picture.frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(height: panel && vertical != .compact ? max(90, min(240, deskHeight * 0.30)) : nil)
                 if panel {
                     ScrollView {
                         if finding { findPanel }
@@ -1484,6 +1486,7 @@ struct FilmWindow: View {
     }
 
     private func open(_ asset: AVAsset) async {
+        if let film { FilmPreviews.sourceOpened(film.media, asset: asset) }
         video = asset
         await playback.load(asset)
         playback.pause()

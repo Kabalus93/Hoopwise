@@ -61,6 +61,7 @@ struct CoachingVideoPlayer: View {
     var marks: [Double] = []
     var managesPlayback = true
     var condensed = false
+    var sourceOffset: Double = 0
     @State private var dragStart: Double?
     /// The picture's zoom (pinch) and where it has been moved to.
     @State private var zoom: CGFloat = 1
@@ -161,7 +162,7 @@ struct CoachingVideoPlayer: View {
             // then the speeds and the loop marks under it.
             if condensed {
                 HStack(spacing: 6) {
-                    Text(ClipPlayback.label(playback.time)).font(.caption.monospacedDigit())
+                    Text(ClipPlayback.label(playback.time)).font(.caption.monospacedDigit()).lineLimit(1).minimumScaleFactor(0.75)
                     Spacer(minLength: 0)
                     transport
                     Spacer(minLength: 0)
@@ -199,7 +200,7 @@ struct CoachingVideoPlayer: View {
                 }
             }
         }
-        .task(id: ObjectIdentifier(asset)) { if managesPlayback { await playback.load(asset, trim: trim) } }
+        .task(id: ObjectIdentifier(asset)) { if managesPlayback { await playback.load(asset, trim: trim, sourceOffset: sourceOffset) } }
         .onChange(of: trim) { _, new in playback.setTrim(new) }
         .onDisappear { if managesPlayback { playback.stop() } }
     }
@@ -214,7 +215,7 @@ struct CoachingVideoPlayer: View {
     }
 
     private var transport: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: condensed ? 4 : 12) {
             control("backward.frame.fill", isChinese ? "后退一帧" : "Back one frame") { playback.step(-1) }
                 .keyboardShortcut(",", modifiers: [])
                 .accessibilityIdentifier("\(identifier).back")

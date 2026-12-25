@@ -5,6 +5,38 @@ import XCTest
 /// Game film kept as a file (FilmFiles.swift), not in Photos.
 @MainActor
 final class FilmFilesTests: XCTestCase {
+    func testOnlyValidTrimsAreStoredAndReferencesShareTheSameMovie() throws {
+        let media = VaultPhoto(localId: "test", cloudId: nil, addedAt: Date())
+        var clip = SessionClip(media: media)
+        XCTAssertNil(FilmPreviews.url(clip))
+        clip.trim = ClipTrim(start: 2, end: 1)
+        XCTAssertNil(FilmPreviews.url(clip))
+        clip.trim = ClipTrim(start: 1, end: 100)
+        let file = try XCTUnwrap(FilmPreviews.url(clip))
+        XCTAssertTrue(file.path.hasPrefix(FilmFiles.localRoot().path + "/Clips/"))
+        let film = StudyFilm(media: media, title: "Test", cuts: [FilmCut(start: 1, end: 100)])
+        let item = try XCTUnwrap(FilmEvidence.sessionClips([film]).first)
+        XCTAssertEqual(FilmPreviews.url(item), file)
+        clip.trim?.start = 1.5
+        XCTAssertNotEqual(FilmPreviews.url(clip), file)
+    }
+
+    func testMovieCopyIsCompleteAndNeverOverwritesAnExistingClip() throws {
+        let root = URL.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let source = root.appendingPathComponent("source.mov")
+        let local = root.appendingPathComponent("Clips/cut.mov")
+        XCTAssertFalse(FilmPreviews.copyMovie(from: source, to: local))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: local.path))
+        let original = Data([1, 2, 3])
+        try original.write(to: source)
+        XCTAssertTrue(FilmPreviews.copyMovie(from: source, to: local))
+        try Data([4]).write(to: source)
+        XCTAssertTrue(FilmPreviews.copyMovie(from: source, to: local))
+        XCTAssertEqual(try Data(contentsOf: local), original)
+    }
+
     /// An old vault entry (no `file`) still reads, and a Photos entry never
     /// writes the key.
     func testVaultPhotoFileKeyIsOptional() throws {

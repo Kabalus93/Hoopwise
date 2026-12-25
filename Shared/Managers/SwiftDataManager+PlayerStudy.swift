@@ -41,6 +41,7 @@ extension SwiftDataManager {
         let store = PlayerStudyStore.shared
         guard players != store.players || portraits != store.portraits else { return }
         store.set(players, portraits: portraits)
+        FilmPreviews.schedule(self)
         objectWillChange.send()
     }
 

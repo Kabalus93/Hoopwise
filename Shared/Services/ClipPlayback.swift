@@ -50,7 +50,9 @@ final class ClipPlayback {
     /// part. Nil = the whole clip, which repeats at its own end.
     private var repeated: ClosedRange<Double>? { loop ?? (isTrimmed ? window : nil) }
 
-    func load(_ asset: AVAsset, trim: ClipTrim? = nil) async {
+    // Stored moments use source seconds even when playing a standalone cut.
+    private(set) var sourceOffset: Double = 0
+    func load(_ asset: AVAsset, trim: ClipTrim? = nil, sourceOffset: Double = 0) async {
         stop()
         let mine = generation
         // Every clip opens silent, also the next one in the same viewer.
@@ -59,7 +61,8 @@ final class ClipPlayback {
         let rate = (try? await asset.loadTracks(withMediaType: .video).first?.load(.nominalFrameRate)) ?? 30
         // Stopped or overtaken while the footage was being read.
         guard mine == generation else { return }
-        duration = length.isFinite ? max(0, length) : 0
+        self.sourceOffset = sourceOffset
+        duration = length.isFinite ? max(0, length) + sourceOffset : 0
         frame = ClipPlayback.frameLength(rate: Double(rate))
         self.trim = trim
         time = window.lowerBound
@@ -74,7 +77,7 @@ final class ClipPlayback {
         timeObserver = player.addPeriodicTimeObserver(forInterval: CMTime(value: 1, timescale: 30), queue: .main) { [weak self] now in
             MainActor.assumeIsolated {
                 guard let self, !self.seeking, self.wanted == nil else { return }
-                self.time = ClipPlayback.clamped(now.seconds, to: self.duration)
+                self.time = ClipPlayback.clamped(now.seconds + self.sourceOffset, to: self.duration)
                 // The marked moment (else the trimmed part) repeats: past its
                 // end, back to its start.
                 if self.isPlaying, let part = self.repeated,
@@ -88,7 +91,7 @@ final class ClipPlayback {
                 // The clip loops, at the speed it was running.
                 guard let self, self.isPlaying else { return }
                 let from = self.repeated?.lowerBound ?? 0
-                self.player.seek(to: CMTime(seconds: from, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
+                self.player.seek(to: CMTime(seconds: max(0, from - self.sourceOffset), preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
                 self.player.rate = Float(self.speed)
             }
         }
@@ -137,7 +140,7 @@ final class ClipPlayback {
         guard let target = wanted else { return }
         wanted = nil
         seeking = true
-        player.seek(to: CMTime(seconds: target, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] _ in
+        player.seek(to: CMTime(seconds: max(0, target - sourceOffset), preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero) { [weak self] _ in
             Task { @MainActor in
                 guard let self else { return }
                 self.seeking = false
@@ -213,6 +216,7 @@ final class ClipPlayback {
         // Nothing of this clip is left for the next one to be read against:
         // its length, its place, its trim and its marks (a trim or a moment
         // set while the next clip loads would be worked out from them).
+        sourceOffset = 0
         duration = 0
         time = 0
         trim = nil

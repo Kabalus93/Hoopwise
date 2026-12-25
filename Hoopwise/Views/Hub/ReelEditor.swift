@@ -34,6 +34,7 @@ struct ReelWatchScreen: View {
     @State private var cutting: ReelCutTarget?
     @State private var namingMoment = false
     @State private var momentName = ""
+    @Environment(\.verticalSizeClass) private var vertical
     @State private var rate: Float = 1
     @State private var sending = false
 
@@ -56,10 +57,14 @@ struct ReelWatchScreen: View {
                         }
                         .clipped()
                         .contentShape(Rectangle())
-                        .onTapGesture { playback.toggle() }
+                        .onTapGesture {
+                            playback.toggle()
+                            if playback.isPlaying { playback.player.rate = rate }
+                        }
                         .scrubsOnDrag(.reel(playback))
                     }
                     .aspectRatio(playback.aspect, contentMode: .fit)
+                    .frame(maxWidth: .infinity, maxHeight: vertical == .compact ? 180 : 420)
                     ClipScrubBar(time: playback.time, duration: playback.duration, ticks: reel.moments.map(\.time)) { t in
                         playback.pause(); playback.seek(to: t)
                     }

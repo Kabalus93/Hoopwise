@@ -19,6 +19,7 @@ struct ClipsCard: View {
     @State private var picked: [PhotosPickerItem] = []
     @State private var opened: SessionClip?
     @State private var access = PhotoVault.hasAccess
+    @State private var offlineFiles = Set<URL>()
     /// Select several to remove at once (18 Dec 2026).
     @State private var selecting = false
     @State private var selected: Set<UUID> = []
@@ -61,7 +62,7 @@ struct ClipsCard: View {
     }
 
     var body: some View {
-        let found = access ? SessionClipAssets.resolve(clips) : []
+        let found = SessionClipAssets.resolve(clips)
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 6) {
                 Label {
@@ -91,7 +92,7 @@ struct ClipsCard: View {
                 Text(emptyText)
                     .font(.subheadline).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-            } else if !access {
+            } else if !access && found.isEmpty {
                 Button { Task { access = await PhotoVault.requestAccess() } } label: {
                     Label(isChinese ? "允许访问照片以查看" : "Allow access to Photos to see them", systemImage: "lock").font(.subheadline)
                 }
@@ -157,7 +158,15 @@ struct ClipsCard: View {
                 .environmentObject(dataManager)
                 .presentationSizing(.page)
         }
-        .task { if !clips.isEmpty && !access { access = await PhotoVault.requestAccess() } }
+        .onReceive(NotificationCenter.default.publisher(for: FilmPreviews.didChange)) { _ in
+            offlineFiles = Set(clips.compactMap { FilmPreviews.local($0) })
+        }
+        .task(id: clips) {
+            offlineFiles = Set(clips.compactMap { FilmPreviews.local($0) })
+            if !access && clips.contains(where: { $0.media.file == nil && FilmPreviews.local($0) == nil }) {
+                access = await PhotoVault.requestAccess()
+            }
+        }
         #if DEBUG
         // HOOPWISE_CLIPS_OPEN=1: the first clip opens in the viewer by itself.
         .task(id: clips.count) {
@@ -175,7 +184,10 @@ struct ClipsCard: View {
     private func tile(_ index: Int, _ clip: SessionClip, _ asset: PHAsset?, picked: Bool = false) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Group {
-                if let asset { VaultThumbnail(asset: asset, side: 340) } else { FilmFileThumb(media: clip.media, side: 340) }
+                if let file = FilmPreviews.url(clip), offlineFiles.contains(file) {
+                    FilmFileThumb(media: clip.media, side: 340, local: file)
+                } else if let asset { VaultThumbnail(asset: asset, side: 340) }
+                else { FilmFileThumb(media: clip.media, side: 340) }
             }
                 .frame(width: 168, height: 108)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -263,9 +275,10 @@ enum SessionClipAssets {
     /// A clip of a film kept as a file (FilmFiles.swift) comes with no Photos
     /// asset; its picture is drawn from the file.
     static func resolve(_ clips: [SessionClip]) -> [(clip: SessionClip, asset: PHAsset?)] {
-        let assets = PhotoVault.assets(for: clips.map(\.media))
+        let assets = PhotoVault.hasAccess ? PhotoVault.assets(for: clips.map(\.media)) : []
         let byEntry = Dictionary(assets.map { ($0.entry.id, $0.asset) }, uniquingKeysWith: { a, _ in a })
         return clips.compactMap { clip -> (clip: SessionClip, asset: PHAsset?)? in
+            if FilmPreviews.local(clip) != nil { return (clip, byEntry[clip.media.id]) }
             if clip.media.file != nil, FilmFiles.url(for: clip.media) != nil { return (clip, nil) }
             return byEntry[clip.media.id].map { (clip, $0) }
         }
@@ -295,6 +308,12 @@ struct ClipViewer: View {
     /// The whole clip is on screen for now although it is trimmed (a moment
     /// outside the trim was opened, or the coach asked). Never stored.
     @State private var showsWhole = false
+    @State private var requestedMoment: ClipMoment?
+    @State private var localTrim: ClipTrim?
+    @State private var unavailable = false
+    @State private var attempt = 0
+    @Environment(\.horizontalSizeClass) private var horizontal
+    @Environment(\.verticalSizeClass) private var vertical
     @FocusState private var noteFocused: Bool
 
     init(owner: ClipOwner, start: UUID, canEdit: Bool = true) {
@@ -311,17 +330,23 @@ struct ClipViewer: View {
         let found = SessionClipAssets.resolve(clips)
         let index = found.firstIndex { $0.clip.id == current }
         let shown = clips.first { $0.id == current }
-        VStack(spacing: 12) {
+        let landscape = vertical == .compact
+        let layout = landscape ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 12))
+        layout {
             Group {
                 if let video {
                     CoachingVideoPlayer(asset: video, identifier: "\(id).player", playback: playback,
                                         trim: showsWhole ? nil : shown?.trim,
-                                        marks: (shown?.moments ?? []).map(\.time))
+                                        marks: (shown?.moments ?? []).map(\.time),
+                                        condensed: horizontal == .compact || vertical == .compact,
+                                        sourceOffset: localTrim?.start ?? 0)
                 } else {
                     ZStack {
                         Color.black
                         if let image {
                             Image(uiImage: image).resizable().scaledToFit()
+                        } else if unavailable {
+                            Button(isChinese ? "重新加载片段" : "Retry loading clip") { attempt += 1 }.buttonStyle(.borderedProminent)
                         } else {
                             ProgressView().tint(.white)
                         }
@@ -333,59 +358,17 @@ struct ClipViewer: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("\(id).stage")
 
-            // A video's trim and moments (a photo has neither). Read-only,
-            // the bar shows only when there is something to open: moments,
-            // or a trim to look past.
-            if video != nil, canEdit || !(shown?.moments ?? []).isEmpty || shown?.trim != nil {
-                ClipStudyBar(owner: owner, clipId: current, canEdit: canEdit, playback: playback, showsWhole: $showsWhole)
-                    .id(current)
-            }
-
-            if canEdit {
-                TextField(isChinese ? "要看什么（可选）" : "What to look for (optional)", text: $note, axis: .vertical)
-                    .lineLimit(1...3)
-                    .font(.body)
-                    .focused($noteFocused)
-                    .padding(.horizontal, 12).padding(.vertical, 10)
-                    .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color(.tertiarySystemFill)))
-                    .onChange(of: noteFocused) { _, focused in if !focused { saveNote() } }
-                    .onSubmit { saveNote() }
-                    .accessibilityIdentifier("\(id).note")
-            } else if !note.isEmpty {
-                Text(note).font(.body).frame(maxWidth: .infinity, alignment: .leading)
-            }
-
-            if found.count > 1 {
-                HStack(spacing: 10) {
-                    step("chevron.left", to: index.map { $0 - 1 }, in: found)
-                        .accessibilityIdentifier("\(id).previous")
-                    ScrollViewReader { proxy in
-                        ScrollView(.horizontal, showsIndicators: false) {
-                            HStack(spacing: 8) {
-                                ForEach(found, id: \.clip.id) { item in
-                                    Button { show(item.clip.id) } label: {
-                                        Group {
-                                            if let asset = item.asset { VaultThumbnail(asset: asset) }
-                                            else { FilmFileThumb(media: item.clip.media) }
-                                        }
-                                            .frame(width: 84, height: 56)
-                                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                                .strokeBorder(Color.accentColor, lineWidth: item.clip.id == current ? 3 : 0))
-                                    }
-                                    .buttonStyle(.plain)
-                                    .id(item.clip.id)
-                                }
-                            }
-                        }
-                        .onChange(of: current) { _, id in withAnimation { proxy.scrollTo(id, anchor: .center) } }
-                    }
-                    step("chevron.right", to: index.map { $0 + 1 }, in: found)
-                        .accessibilityIdentifier("\(id).next")
+            if landscape {
+                ScrollView {
+                    clipDetails(found, index: index, shown: shown)
                 }
+                .scrollDismissesKeyboard(.interactively)
+                .frame(width: 280)
+            } else {
+                clipDetails(found, index: index, shown: shown)
             }
         }
-        .padding()
+        .padding(landscape ? 6 : 16)
         .navigationTitle(index.map { isChinese ? "片段 \($0 + 1) / \(found.count)" : "Clip \($0 + 1) of \(found.count)" }
                          ?? (isChinese ? "视频片段" : "Clips"))
         .navigationBarTitleDisplayMode(.inline)
@@ -424,7 +407,80 @@ struct ClipViewer: View {
         } message: {
             Text(isChinese ? "它仍保留在“照片”App 中。" : "It stays in your Photos library.")
         }
-        .task(id: current) { await load() }
+        .onChange(of: current, initial: true) { _, id in note = clips.first { $0.id == id }?.note ?? "" }
+        .task(id: "\(current)-\(attempt)") { await load() }
+        .onChange(of: showsWhole) { _, whole in
+            if whole && localTrim != nil { attempt += 1 }
+        }
+        .onChange(of: playback.duration) { _, duration in
+            guard duration > 0, localTrim == nil, let moment = requestedMoment else { return }
+            requestedMoment = nil
+            if let range = ClipMoments.loop(of: moment, frame: playback.frame, duration: duration) {
+                playback.repeatStretch(range)
+            } else { playback.jump(to: moment.time) }
+        }
+        .onChange(of: shown?.trim) { _, trim in
+            if localTrim != nil && trim != localTrim { attempt += 1 }
+        }
+    }
+
+    private func clipDetails(_ found: [(clip: SessionClip, asset: PHAsset?)], index: Int?, shown: SessionClip?) -> some View {
+        VStack(spacing: 12) {
+            // A video's trim and moments (a photo has neither). Read-only,
+            // the bar shows only when there is something to open: moments,
+            // or a trim to look past.
+            if video != nil, canEdit || !(shown?.moments ?? []).isEmpty || shown?.trim != nil {
+                ClipStudyBar(owner: owner, clipId: current, canEdit: canEdit, playback: playback, showsWhole: $showsWhole, requestedMoment: $requestedMoment)
+                    .id(current)
+            }
+
+            if canEdit {
+                TextField(isChinese ? "要看什么（可选）" : "What to look for (optional)", text: $note, axis: .vertical)
+                    .lineLimit(1...3)
+                    .font(.body)
+                    .focused($noteFocused)
+                    .padding(.horizontal, 12).padding(.vertical, 10)
+                    .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color(.tertiarySystemFill)))
+                    .onChange(of: noteFocused) { _, focused in if !focused { saveNote() } }
+                    .onSubmit { saveNote() }
+                    .accessibilityIdentifier("\(id).note")
+            } else if !note.isEmpty {
+                Text(note).font(.body).frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            if found.count > 1 {
+                HStack(spacing: 10) {
+                    step("chevron.left", to: index.map { $0 - 1 }, in: found)
+                        .accessibilityIdentifier("\(id).previous")
+                    ScrollViewReader { proxy in
+                        ScrollView(.horizontal, showsIndicators: false) {
+                            HStack(spacing: 8) {
+                                ForEach(found, id: \.clip.id) { item in
+                                    Button { show(item.clip.id) } label: {
+                                        Group {
+                                            if let file = FilmPreviews.local(item.clip) {
+                                                FilmFileThumb(media: item.clip.media, local: file)
+                                            } else if let asset = item.asset { VaultThumbnail(asset: asset) }
+                                            else { FilmFileThumb(media: item.clip.media) }
+                                        }
+                                            .frame(width: 84, height: 56)
+                                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                                .strokeBorder(Color.accentColor, lineWidth: item.clip.id == current ? 3 : 0))
+                                    }
+                                    .buttonStyle(.plain)
+                                    .id(item.clip.id)
+                                }
+                            }
+                        }
+                        .onChange(of: current) { _, id in withAnimation { proxy.scrollTo(id, anchor: .center) } }
+                    }
+                    step("chevron.right", to: index.map { $0 + 1 }, in: found)
+                        .accessibilityIdentifier("\(id).next")
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 
     /// A session's clip or a studied player's can become a media drill —
@@ -472,28 +528,38 @@ struct ClipViewer: View {
         // the next clip's trim and moments.
         video = nil
         image = nil
+        requestedMoment = nil
+        showsWhole = false
         current = id
     }
 
     private func load() async {
         video = nil; image = nil
-        showsWhole = false
-        note = clips.first { $0.id == current }?.note ?? ""
+        unavailable = false
+        localTrim = nil
+        defer { if !Task.isCancelled && video == nil && image == nil { unavailable = true } }
         guard let clip = clips.first(where: { $0.id == current }) else { return }
         let shown = current
-        if clip.media.file != nil {
+        if !showsWhole, let file = FilmPreviews.local(clip) {
+            localTrim = clip.trim
+            video = AVURLAsset(url: file)
+            return
+        }
+        if clip.media.file != nil || clip.media.parts != nil {
             // A clip of a film kept as a file (FilmFiles.swift).
-            guard let av = await FilmFiles.video(clip.media), shown == current else { return }
+            guard let av = await FilmFiles.video(clip.media), !Task.isCancelled, shown == current else { return }
+            FilmPreviews.sourceOpened(clip.media, asset: av)
             video = av
             return
         }
         guard let asset = PhotoVault.assets(for: [clip.media]).first?.asset else { return }
         if asset.mediaType == .video {
-            guard let av = await VideoPost.asset(for: asset), shown == current else { return }
+            guard let av = await VideoPost.asset(for: asset), !Task.isCancelled, shown == current else { return }
+            FilmPreviews.sourceOpened(clip.media, asset: av)
             video = av
         } else {
             let picture = await PhotoVault.fullImage(asset)
-            if shown == current { image = picture }
+            if !Task.isCancelled, shown == current { image = picture }
         }
     }
 

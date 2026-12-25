@@ -28,7 +28,7 @@ nonisolated enum FilmFiles {
     // MARK: Folders
 
     private static let lock = NSLock()
-    nonisolated(unsafe) private static var cachedCloud: URL??
+    nonisolated(unsafe) private static var cachedCloud: URL?
 
     /// iCloud Drive › Hoopsidian (the container's Documents), or nil when iCloud
     /// Drive is off for the app / not signed in / not entitled. Never call on
@@ -39,7 +39,7 @@ nonisolated enum FilmFiles {
         lock.unlock()
         let url = FileManager.default.url(forUbiquityContainerIdentifier: container)?
             .appendingPathComponent("Documents", isDirectory: true)
-        lock.lock(); cachedCloud = .some(url); lock.unlock()
+        lock.lock(); cachedCloud = url; lock.unlock()
         return url
     }
 
@@ -229,13 +229,13 @@ nonisolated enum FilmFiles {
 
     /// A frame of a film file — only when it's on this device (a thumbnail
     /// never pulls a whole game down from iCloud).
-    static func thumbnail(_ media: VaultPhoto, side: CGFloat) async -> CGImage? {
+    static func thumbnail(_ media: VaultPhoto, side: CGFloat, local: URL? = nil) async -> CGImage? {
         await Task.detached(priority: .utility) { () -> CGImage? in
-            guard let url = url(for: media), isDownloaded(url) else { return nil }
+            guard let url = local ?? url(for: media), isDownloaded(url) else { return nil }
             let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
             generator.appliesPreferredTrackTransform = true
             generator.maximumSize = CGSize(width: side * 2, height: side * 2)
-            return try? await generator.image(at: CMTime(seconds: 1, preferredTimescale: 600)).image
+            return try? await generator.image(at: local == nil ? CMTime(seconds: 1, preferredTimescale: 600) : .zero).image
         }.value
     }
 }
@@ -290,6 +290,7 @@ private final class DownloadWatch {
 struct FilmFileThumb: View {
     let media: VaultPhoto
     var side: CGFloat = 220
+    var local: URL? = nil
     @State private var image: CGImage?
 
     var body: some View {
@@ -302,7 +303,7 @@ struct FilmFileThumb: View {
                 }
             }
             .clipped()
-            .task(id: media.file) { image = await FilmFiles.thumbnail(media, side: side) }
+            .task(id: local?.path ?? media.file) { image = await FilmFiles.thumbnail(media, side: side, local: local) }
     }
 }
 
@@ -362,25 +363,48 @@ extension FilmFiles {
     }
 }
 
-/// Disposable, device-only viewing copies. Never a source for editing or export.
+/// Immutable, full-quality cuts. The local copy survives cache eviction.
+/// The private iCloud container transports the same bytes independently of Photos.
 @MainActor
 enum FilmPreviews {
     static let didChange = Notification.Name("HoopwiseClipPreviewsChanged")
-    private static let directory = URL.cachesDirectory.appendingPathComponent("HoopwiseClipPreviews", isDirectory: true)
-    private static var queue: [FilmEvidence] = []
-    private static var working = false
+    private static let directory = FilmFiles.localRoot().appendingPathComponent("Clips", isDirectory: true)
     private static var preparing = [URL: Task<URL?, Never>]()
+    private static var synced = Set<URL>()
+    private static var pending: Task<Void, Never>?
+    private static var retry: Task<Void, Never>?
+    private static let opened = NSMapTable<NSUUID, AVAsset>.strongToWeakObjects()
 
-    static func url(film: UUID, cut: UUID, start: Double, end: Double) -> URL {
-        directory.appendingPathComponent("\(film)-\(cut)-\(start.bitPattern)-\(end.bitPattern).mov")
+    static func sourceOpened(_ media: VaultPhoto, asset: AVAsset) {
+        opened.setObject(asset, forKey: media.id as NSUUID)
+        startWorker()
+    }
+
+    private static var worker: Task<Void, Never>?
+    private static var wanted = [URL: SessionClip]()
+
+    // A cut filed under multiple athletes, drills or reels shares one file.
+    static func url(media: VaultPhoto, start: Double, end: Double) -> URL {
+        directory.appendingPathComponent("\(media.id)-\(start.bitPattern)-\(end.bitPattern).mov")
     }
 
     static func url(_ item: FilmEvidence) -> URL {
-        url(film: item.film.id, cut: item.id, start: item.cut.start, end: item.cut.end)
+        url(media: item.film.media, start: item.cut.start, end: item.cut.end)
+    }
+
+    static func url(_ clip: SessionClip) -> URL? {
+        guard let trim = clip.trim, trim.start.isFinite, trim.end.isFinite,
+              trim.start >= 0, trim.end > trim.start else { return nil }
+        return url(media: clip.media, start: trim.start, end: trim.end)
     }
 
     static func ready(_ item: FilmEvidence) -> Bool {
         FileManager.default.fileExists(atPath: url(item).path)
+    }
+
+    static func local(_ clip: SessionClip) -> URL? {
+        guard let file = url(clip), FileManager.default.fileExists(atPath: file.path) else { return nil }
+        return file
     }
 
     /// A cut inside part 3 needs only part 3. A cut across a join needs both adjacent takes.
@@ -398,58 +422,150 @@ enum FilmPreviews {
         return (used, offset)
     }
 
-    static func changed(from old: StudyFilm, to film: StudyFilm?) {
-        guard old.game != nil else { return }
-        let current = film?.cuts ?? []
-        let keep = Set(current.map { url(film: old.id, cut: $0.id, start: $0.start, end: $0.end) })
-        for cut in old.cuts {
-            let file = url(film: old.id, cut: cut.id, start: cut.start, end: cut.end)
-            guard !keep.contains(file) else { continue }
-            preparing[file]?.cancel()
-            queue.removeAll { url($0) == file }
-            try? FileManager.default.removeItem(at: file)
-        }
-        guard let film else { return }
-        for cut in current where cut.end - cut.start <= 90 {
-            if let previous = old.cut(cut.id), previous.start == cut.start, previous.end == cut.end { continue }
-            queue.append(FilmEvidence(film: film, cut: cut))
-        }
-        guard !working, !queue.isEmpty else { return }
-        working = true
-        Task(priority: .utility) {
-            while !queue.isEmpty {
-                let item = queue.removeFirst()
-                _ = await prepare(item, localOnly: true)
+    /// Run after both local edits and SwiftData imports. Metadata may arrive
+    /// minutes before Drive delivers the movie, so retry outstanding transfers.
+    static func schedule(_ data: SwiftDataManager) {
+        guard !data.isEphemeralTestInstance else { return }
+        pending?.cancel()
+        pending = Task(priority: .utility) { [weak data] in
+            try? await Task.sleep(for: .milliseconds(700))
+            guard !Task.isCancelled, let data else { return }
+            var clips = data.studyFilms.flatMap { film in film.cuts.map { $0.clip(of: film) } }
+            clips += data.sessionEvents.flatMap { $0.curriculum.clips }
+            clips += data.drills.flatMap { $0.clips }
+            clips += PlayFootageStore.shared.records.flatMap { $0.clips }
+            clips += PlayerStudyStore.shared.players.flatMap { $0.aspects.flatMap { $0.clips } }
+            for reel in data.studyReels {
+                for clip in reel.clips {
+                    clips.append(SessionClip(id: clip.id, media: clip.media, trim: ClipTrim(start: clip.start, end: clip.end)))
+                }
             }
-            working = false
+            var next = [URL: SessionClip]()
+            for clip in clips {
+                if let file = url(clip) { next[file] = clip }
+            }
+            for file in wanted.keys where next[file] == nil {
+                preparing[file]?.cancel()
+                synced.remove(file)
+                try? FileManager.default.removeItem(at: file)
+            }
+            wanted = next
+            startWorker()
+        }
+    }
+
+    private static func startWorker() {
+        guard worker == nil else { return }
+        retry?.cancel()
+        worker = Task(priority: .utility) {
+            var attempted = Set<URL>()
+            while true {
+                let batch = wanted.filter { !synced.contains($0.key) && !attempted.contains($0.key) }
+                if batch.isEmpty { break }
+                for (file, clip) in batch where wanted[file] != nil {
+                    attempted.insert(file)
+                    _ = await prepare(clip, localOnly: true, progress: { _ in })
+                }
+            }
+            worker = nil
+            if !wanted.keys.allSatisfy({ synced.contains($0) }) {
+                retry = Task(priority: .utility) {
+                    try? await Task.sleep(for: .seconds(45))
+                    if !Task.isCancelled { startWorker() }
+                }
+            }
         }
     }
 
     static func prepare(_ item: FilmEvidence, localOnly: Bool = false,
                         progress: @escaping @Sendable (Double) -> Void = { _ in }) async -> URL? {
-        let file = url(item)
-        if ready(item) {
-            try? FileManager.default.setAttributes([.modificationDate: Date()], ofItemAtPath: file.path)
-            return file
-        }
-        if let job = preparing[file] {
-            if let result = await job.value { return result }
-            if localOnly || Task.isCancelled { return nil }
-            // A local-only attempt may have completed without a local asset.
-            await Task.yield()
-            if let retry = preparing[file] { return await retry.value }
-        }
-        let job = Task { await render(item, to: file, localOnly: localOnly, progress: progress) }
-        preparing[file] = job
-        defer { preparing[file] = nil }
-        return await withTaskCancellationHandler(operation: { await job.value }, onCancel: { job.cancel() })
+        await prepare(item.cut.clip(of: item.film), localOnly: localOnly, progress: progress)
     }
 
-    private static func render(_ item: FilmEvidence, to file: URL, localOnly: Bool,
+    private static func prepare(_ clip: SessionClip, localOnly: Bool,
+                                progress: @escaping @Sendable (Double) -> Void) async -> URL? {
+        guard let file = url(clip), let trim = clip.trim else { return nil }
+        if !localOnly, let existing = local(clip) { return existing }
+        if let job = preparing[file] {
+            let result = await job.value
+            if result != nil || localOnly || Task.isCancelled { return result }
+            if let retry = preparing[file] { return await retry.value }
+        }
+        let job = Task<URL?, Never> {
+            defer { preparing[file] = nil }
+            let wasLocal = local(clip) != nil
+            let state = await Task.detached(priority: .utility) { exchange(file) }.value
+            if state == .complete { synced.insert(file) }
+            if let existing = local(clip) {
+                if !wasLocal { NotificationCenter.default.post(name: didChange, object: nil) }
+                return existing
+            }
+            guard !Task.isCancelled, state != .waiting else { return nil }
+            guard let saved = await render(clip.media, trim: trim, to: file, localOnly: localOnly, progress: progress)
+            else { return nil }
+            if await Task.detached(priority: .utility, operation: { exchange(file) }).value == .complete {
+                synced.insert(file)
+            }
+            return saved
+        }
+        preparing[file] = job
+        return await job.value
+    }
+
+    nonisolated private enum Transfer { case complete, waiting, absent }
+
+    /// Only coordinate short, immutable movies. Never initiate a Photos
+    /// download for automatic reconciliation on a receiving device.
+    nonisolated private static func exchange(_ file: URL) -> Transfer {
+        let fm = FileManager.default
+        guard let root = FilmFiles.cloudRoot() else { return .absent }
+        let dir = root.deletingLastPathComponent().appendingPathComponent("Clips", isDirectory: true)
+        let remote = dir.appendingPathComponent(file.lastPathComponent)
+        let here = fm.fileExists(atPath: file.path)
+        let there = fm.fileExists(atPath: remote.path) || fm.isUbiquitousItem(at: remote)
+            || fm.fileExists(atPath: dir.appendingPathComponent("." + file.lastPathComponent + ".icloud").path)
+        if here && there { return .complete }
+        if !here && !there { return .absent }
+        if there && !FilmFiles.isDownloaded(remote) {
+            try? fm.startDownloadingUbiquitousItem(at: remote)
+            return .waiting
+        }
+        var error: NSError?
+        var copied = false
+        let coordinator = NSFileCoordinator()
+        if here {
+            do { try fm.createDirectory(at: dir, withIntermediateDirectories: true) }
+            catch { return .waiting }
+            coordinator.coordinate(writingItemAt: remote, options: [], error: &error) { destination in
+                copied = copyMovie(from: file, to: destination)
+            }
+        } else {
+            coordinator.coordinate(readingItemAt: remote, options: [], error: &error) { source in
+                copied = copyMovie(from: source, to: file)
+            }
+        }
+        return copied && error == nil ? .complete : .waiting
+    }
+
+    /// Publish only a complete file. If another device got here first, keep it.
+    nonisolated static func copyMovie(from source: URL, to destination: URL) -> Bool {
+        let fm = FileManager.default
+        let folder = destination.deletingLastPathComponent()
+        let temp = folder.appendingPathComponent("." + UUID().uuidString + ".partial")
+        defer { try? fm.removeItem(at: temp) }
+        do {
+            try fm.createDirectory(at: folder, withIntermediateDirectories: true)
+            if fm.fileExists(atPath: destination.path) { return true }
+            try fm.copyItem(at: source, to: temp)
+            guard (try temp.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0) > 0 else { return false }
+            try fm.moveItem(at: temp, to: destination)
+            return true
+        } catch { return false }
+    }
+
+    private static func render(_ original: VaultPhoto, trim cut: ClipTrim, to file: URL, localOnly: Bool,
                                progress: @escaping @Sendable (Double) -> Void) async -> URL? {
-        let cut = item.cut
-        guard cut.start.isFinite, cut.end.isFinite, cut.end > cut.start, cut.start >= 0 else { return nil }
-        var media = item.film.media
+        var media = original
         var offset = 0.0
         if let parts = media.parts {
             let selection = sources(parts, start: cut.start, end: cut.end)
@@ -459,7 +575,10 @@ enum FilmPreviews {
             else { media.parts = selection.parts }
         }
         let asset: AVAsset
-        if let local = await HighlightFrameMaker.localVideo(media) {
+        if let active = opened.object(forKey: original.id as NSUUID) {
+            asset = active
+            offset = 0
+        } else if let local = await HighlightFrameMaker.localVideo(media) {
             asset = local
         } else {
             guard !localOnly, !Task.isCancelled,
@@ -468,44 +587,28 @@ enum FilmPreviews {
         }
         let fm = FileManager.default
         let duration = cut.end - cut.start
-        // Fast remux for short clips. Transcode longer clips or incompatible formats.
-        let presets = duration > 12 ? [AVAssetExportPreset1280x720, AVAssetExportPresetPassthrough]
-                                    : [AVAssetExportPresetPassthrough, AVAssetExportPreset1280x720]
-        for preset in presets {
-            guard !Task.isCancelled else { return nil }
-            guard let session = AVAssetExportSession(asset: asset, presetName: preset) else { continue }
-            let temp = directory.appendingPathComponent(UUID().uuidString + ".mov")
-            defer { try? fm.removeItem(at: temp) }
-            do {
-                try fm.createDirectory(at: directory, withIntermediateDirectories: true)
-                session.timeRange = CMTimeRange(start: CMTime(seconds: cut.start - offset, preferredTimescale: 60000),
-                                                duration: CMTime(seconds: duration, preferredTimescale: 60000))
-                try await session.export(to: temp, as: .mov)
-                try Task.checkCancellation()
-                let preview = AVURLAsset(url: temp)
-                guard try await preview.loadTracks(withMediaType: .video).first != nil,
-                      abs((try await preview.load(.duration)).seconds - duration) < 0.15 else { continue }
-                try Task.checkCancellation()
-                try fm.moveItem(at: temp, to: file)
-                trim()
-                NotificationCenter.default.post(name: didChange, object: nil)
-                return ready(item) ? file : nil
-            } catch { continue }
-        }
-        return nil
-    }
-
-    private static func trim() {
-        let keys: Set<URLResourceKey> = [.contentModificationDateKey, .fileSizeKey]
-        guard let files = try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: Array(keys)) else { return }
-        let sizes = files.compactMap { url -> (URL, Date, Int)? in
-            guard url.lastPathComponent.count > 40, let values = try? url.resourceValues(forKeys: keys) else { return nil }
-            return (url, values.contentModificationDate ?? .distantPast, values.fileSize ?? 0)
-        }
-        var bytes = 0
-        for (file, _, size) in sizes.sorted(by: { $0.1 > $1.1 }) {
-            bytes += size
-            if bytes > 512 * 1024 * 1024 { try? FileManager.default.removeItem(at: file) }
+        // Passthrough preserves the recorded samples, including HDR and audio.
+        // Never silently substitute a smaller export for an unsupported source.
+        guard !Task.isCancelled,
+              let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetPassthrough)
+        else { return nil }
+        let temp = directory.appendingPathComponent(UUID().uuidString + ".mov")
+        defer { try? fm.removeItem(at: temp) }
+        do {
+            try fm.createDirectory(at: directory, withIntermediateDirectories: true)
+            session.timeRange = CMTimeRange(start: CMTime(seconds: cut.start - offset, preferredTimescale: 60000),
+                                            duration: CMTime(seconds: duration, preferredTimescale: 60000))
+            try await session.export(to: temp, as: .mov)
+            let movie = AVURLAsset(url: temp)
+            guard try await movie.loadTracks(withMediaType: .video).first != nil,
+                  abs((try await movie.load(.duration)).seconds - duration) < 0.15 else { return nil }
+            try Task.checkCancellation()
+            try fm.moveItem(at: temp, to: file)
+            NotificationCenter.default.post(name: didChange, object: nil)
+            return file
+        } catch {
+            debugLog("Clip storage: \(error)")
+            return nil
         }
     }
 }

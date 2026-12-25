@@ -45,6 +45,29 @@ enum ReelComposition {
         return out
     }
 
+    /// Rebase only the working copy. A stored cut starts at zero while
+    /// the saved reel and its freeze frames use original film timestamps.
+    static func resolved(_ reel: StudyReel, cache: [String: AVAsset] = [:]) async -> (StudyReel, [String: AVAsset]) {
+        var viewing = reel
+        var sources = cache.filter { !$0.key.hasPrefix("preview:") }
+        for i in viewing.clips.indices {
+            let clip = viewing.clips[i]
+            let file = FilmPreviews.url(media: clip.media, start: clip.start, end: clip.end)
+            guard FileManager.default.fileExists(atPath: file.path) else { continue }
+            let key = "preview:" + file.lastPathComponent
+            sources[key] = AVURLAsset(url: file)
+            viewing.clips[i].media.localId = key
+            viewing.clips[i].start = 0
+            viewing.clips[i].end = clip.end - clip.start
+            viewing.clips[i].freezes = clip.freezes.map { freeze in
+                var copy = freeze
+                copy.at -= clip.start
+                return copy
+            }
+        }
+        return (viewing, await assets(for: viewing, cache: sources))
+    }
+
     static func build(_ reel: StudyReel, assets: [String: AVAsset], render: CGSize, fill: Bool = false,
                       voice: URL? = nil, sourceRanges: [ClosedRange<Double>]? = nil) async throws -> Built {
         let timeline = ReelTimeline(reel)
@@ -240,26 +263,7 @@ final class ReelPlayback {
         let mine = generation
         let keep = time
         let wasPlaying = isPlaying
-        // Preview only. Keep the saved reel and high-quality export on original time.
-        var viewing = reel
-        var sources = assets.filter { !$0.key.hasPrefix("preview:") }
-        for i in viewing.clips.indices {
-            let clip = viewing.clips[i]
-            guard let film = clip.filmId, let cut = clip.cutId else { continue }
-            let file = FilmPreviews.url(film: film, cut: cut, start: clip.start, end: clip.end)
-            guard FileManager.default.fileExists(atPath: file.path) else { continue }
-            let key = "preview:" + file.lastPathComponent
-            sources[key] = AVURLAsset(url: file)
-            viewing.clips[i].media.localId = key
-            viewing.clips[i].start = 0
-            viewing.clips[i].end = clip.end - clip.start
-            viewing.clips[i].freezes = clip.freezes.map { freeze in
-                var copy = freeze
-                copy.at -= clip.start
-                return copy
-            }
-        }
-        let loaded = await ReelComposition.assets(for: viewing, cache: sources)
+        let (viewing, loaded) = await ReelComposition.resolved(reel, cache: assets)
         guard mine == generation else { return }
         assets = loaded
         missing = viewing.clips.filter { assets[$0.media.localId] == nil }.count

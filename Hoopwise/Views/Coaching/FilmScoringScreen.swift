@@ -75,13 +75,18 @@ struct FilmScoringScreen: View {
                         }.frame(width: landscape ? geo.size.width * 0.45 : nil)
                         VStack(spacing: 0) {
                             controls
+                            lastLine
                             ScrollView {
+                                ScoringTracks(film: dataManager.studyFilm(film.id) ?? film, game: game, playback: playback,
+                                              draft: $draft, height: geo.size.height, correct: { correctingMark = $0 }) { editor = $0 }
+                                    .padding(.horizontal, 6)
                                 if draft.range.isClosed {
                                     ScoreClipEditor(filmId: film.id, playback: playback, game: game, draft: $draft)
                                         .padding(.horizontal, 6)
                                 }
                                 board.frame(height: teams.contains { $0.playerIds.count > ($0.starters ?? 5) } ? 490 : 400)
                             }.scrollBounceBehavior(.basedOnSize)
+                                .scrollDismissesKeyboard(.interactively)
                         }.disabled(playback.duration <= 0)
                     }
                 } else {
@@ -160,7 +165,7 @@ struct FilmScoringScreen: View {
     // MARK: The bar
 
     private var topBar: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: compact ? 6 : 12) {
             Button(isChinese ? "完成" : "Done") { dismiss() }
                 .font(.body.weight(.semibold))
                 .accessibilityIdentifier("filmScore.done")
@@ -173,7 +178,7 @@ struct FilmScoringScreen: View {
                 }
             }
             Spacer()
-            scoreboard
+            scoreboard.lineLimit(1).minimumScaleFactor(0.7)
             Spacer()
             Button { showingHistory = true } label: { Image(systemName: "list.bullet.rectangle") }
                 .accessibilityLabel(isChinese ? "记录" : "History")
@@ -298,21 +303,31 @@ struct FilmScoringScreen: View {
     // MARK: Clock, value, undo
 
     private var controls: some View {
-        HStack(spacing: compact ? 5 : 14) {
-            clockButton
-            valueStrip
-            Spacer(minLength: 8)
-            if !compact { lastLine }
-            Button { undo() } label: {
-                Label(isChinese ? "撤销" : "Undo", systemImage: "arrow.uturn.backward")
-                    .labelStyle(.iconOnly)
-                    .font(.subheadline.weight(.semibold))
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: compact ? 5 : 14) {
+                clockButton
+                valueStrip
+                Spacer(minLength: 0)
+                if !compact { lastLine }
+                undoButton
             }
-            .buttonStyle(.bordered)
-            .disabled(logged.isEmpty)
-            .accessibilityIdentifier("filmScore.undo")
+            VStack(spacing: 4) {
+                HStack { clockButton; Spacer(); undoButton }
+                valueStrip
+            }
         }
-        .padding(.horizontal, compact ? 8 : 16).padding(.vertical, compact ? 5 : 10)
+        .padding(.horizontal, compact ? 6 : 16).padding(.vertical, compact ? 3 : 10)
+    }
+
+    private var undoButton: some View {
+        Button { undo() } label: {
+            Label(isChinese ? "撤销" : "Undo", systemImage: "arrow.uturn.backward")
+                .labelStyle(.iconOnly)
+                .frame(minWidth: 40, minHeight: 44)
+                .contentShape(Rectangle())
+        }
+        .disabled(logged.isEmpty)
+        .accessibilityIdentifier("filmScore.undo")
     }
 
     /// The game clock at the moment on screen; tap to start or stop it there.
@@ -331,7 +346,7 @@ struct FilmScoringScreen: View {
                         .lineLimit(1)
                 }
             }
-            .padding(.horizontal, 12).padding(.vertical, 6)
+            .padding(.horizontal, compact ? 6 : 12).padding(.vertical, 6)
             .background(RoundedRectangle(cornerRadius: 12).fill(Color.white.opacity(0.08)))
             .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(running ? Color.green.opacity(0.7) : Color.orange.opacity(0.6), lineWidth: 1.5))
         }
@@ -345,7 +360,7 @@ struct FilmScoringScreen: View {
             ForEach([1, 2, 3], id: \.self) { v in
                 Button { court.closeRebound(); basketValue = v } label: {
                     Text("+\(v)").font(.subheadline.weight(.heavy))
-                        .frame(width: 44, height: 34)
+                        .frame(width: 44, height: 44)
                         .background(RoundedRectangle(cornerRadius: 9).fill(basketValue == v ? Color.accentColor : Color.white.opacity(0.08)))
                 }
                 .buttonStyle(.plain)
@@ -369,7 +384,7 @@ struct FilmScoringScreen: View {
     private var board: some View {
         let narrow = true
         return VStack(spacing: 8) {
-            HStack(alignment: .center, spacing: 10) {
+            HStack(alignment: .center, spacing: compact ? 4 : 10) {
                 if let a = teams.first { panel(a, leading: true) }
                 if game.status != .completed {
                     CourtStatIsland(board: court, chips: CourtChip.island(for: scheme), compact: narrow) { chip, player, team in

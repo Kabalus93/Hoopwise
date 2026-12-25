@@ -31,6 +31,7 @@ extension SwiftDataManager {
         let reels = Reels.listed(reelRows().compactMap { Reels.decode(caption: $0.caption) })
         guard reels != ReelStore.shared.reels else { return }
         ReelStore.shared.set(reels)
+        FilmPreviews.schedule(self)
         objectWillChange.send()
     }
 

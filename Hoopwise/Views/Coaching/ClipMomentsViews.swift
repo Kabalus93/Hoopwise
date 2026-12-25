@@ -33,6 +33,7 @@ struct ClipStudyBar: View {
     let playback: ClipPlayback
     /// The whole clip is on screen for now although it is trimmed.
     @Binding var showsWhole: Bool
+    @Binding var requestedMoment: ClipMoment?
     @EnvironmentObject var dataManager: DataManager
     @State private var selected: UUID?
     @State private var draft: ClipMomentDraft?
@@ -155,7 +156,7 @@ struct ClipStudyBar: View {
         playback.clearLoop()
     }
 
-    /// Two times on the clip's record — the footage is never edited or copied.
+    /// The two times are synced. The original stays untouched.
     private func store(_ trim: ClipTrim?) {
         let clip = clipId
         dataManager.setClips(of: owner) { $0 = SessionClips.setting(trim: trim, onClip: clip, in: $0) }
@@ -224,6 +225,7 @@ struct ClipStudyBar: View {
     private func open(_ moment: ClipMoment) {
         selected = moment.id
         if clip?.trim != nil, !ClipMoments.isInside(moment, window: playback.window, frame: playback.frame) {
+            requestedMoment = moment
             showsWhole = true
             playback.setTrim(nil)
         }

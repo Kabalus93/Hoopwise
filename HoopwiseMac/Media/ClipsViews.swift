@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 import PhotosUI
 import Photos
@@ -29,7 +30,7 @@ struct ClipsList: View {
         let clips = clips
         let available = Set(PhotoVault.assets(for: clips.map(\.media)).map(\.entry))
         // A clip of a film kept as a file (FilmFiles.swift) is here when its file is.
-        let missing = clips.filter { !available.contains($0.media) && !($0.media.file != nil && FilmFiles.url(for: $0.media) != nil) }.count
+        let missing = clips.filter { FilmPreviews.local($0) == nil && !available.contains($0.media) && !($0.media.file != nil && FilmFiles.url(for: $0.media) != nil) }.count
         VStack(alignment: .leading, spacing: 6) {
             ForEach(Array(clips.enumerated()), id: \.element.id) { index, clip in
                 ClipRow(clip: clip, number: index + 1)
@@ -170,9 +171,9 @@ private struct ClipRow: View {
             }
             Spacer()
         }
-        .task(id: clip.media) {
-            if clip.media.file != nil {
-                thumb = await FilmFiles.thumbnail(clip.media, side: 200).map { NSImage(cgImage: $0, size: .zero) }
+        .task(id: clip) {
+            if clip.media.file != nil || FilmPreviews.local(clip) != nil {
+                thumb = await FilmFiles.thumbnail(clip.media, side: 200, local: FilmPreviews.local(clip)).map { NSImage(cgImage: $0, size: .zero) }
                 if let trim = clip.trim { length = trim.end - trim.start }
                 return
             }
@@ -270,7 +271,7 @@ struct ClipViewer: View {
                                 Spacer()
                                 Button(showsWhole ? tr("Back to the Trimmed Part", "回到修剪的部分") : tr("Show the Whole Clip", "显示整段")) {
                                     showsWhole.toggle()
-                                    playback.setTrim(showsWhole ? nil : trim)
+                                    if let clip { loadMovie(clip) }
                                 }
                                 .accessibilityIdentifier("\(owner.idPrefix).player.trim.whole")
                             }
@@ -317,16 +318,33 @@ struct ClipViewer: View {
         note = clip.note ?? ""
         playback.stop()
         photo = nil
+        loadMovie(clip)
+    }
+
+    private func loadMovie(_ clip: SessionClip) {
+        let whole = showsWhole
         Task {
-            if clip.media.file != nil {
+            guard current == clip.id, whole == showsWhole else { return }
+            if !whole, let file = FilmPreviews.local(clip) {
                 isVideo = true
-                if let av = await FilmFiles.video(clip.media) { await playback.load(av, trim: clip.trim) }
+                await playback.load(AVURLAsset(url: file), trim: clip.trim, sourceOffset: clip.trim?.start ?? 0)
+                return
+            }
+            if clip.media.file != nil || clip.media.parts != nil {
+                isVideo = true
+                if let av = await FilmFiles.video(clip.media), current == clip.id, whole == showsWhole {
+                    FilmPreviews.sourceOpened(clip.media, asset: av)
+                    await playback.load(av, trim: whole ? nil : clip.trim)
+                }
                 return
             }
             guard let asset = PhotoVault.assets(for: [clip.media]).first?.asset else { isVideo = false; return }
             if asset.mediaType == .video {
                 isVideo = true
-                if let av = await VideoPost.asset(for: asset) { await playback.load(av, trim: clip.trim) }
+                if let av = await VideoPost.asset(for: asset), current == clip.id, whole == showsWhole {
+                    FilmPreviews.sourceOpened(clip.media, asset: av)
+                    await playback.load(av, trim: whole ? nil : clip.trim)
+                }
             } else {
                 isVideo = false
                 photo = await PhotoVault.fullImage(asset)
@@ -373,6 +391,6 @@ struct ClipViewer: View {
     private func setTrim(_ trim: ClipTrim?) {
         guard let clip else { return }
         edit(trim == nil ? tr("Remove Trim", "取消修剪") : tr("Trim", "修剪")) { $0 = SessionClips.setting(trim: trim, onClip: clip.id, in: $0) }
-        playback.setTrim(trim)
+        if trim == nil { loadMovie(SessionClip(id: clip.id, media: clip.media)) } else { playback.setTrim(trim) }
     }
 }

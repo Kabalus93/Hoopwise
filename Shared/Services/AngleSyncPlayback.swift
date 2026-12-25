@@ -129,6 +129,7 @@ final class AngleFootage {
             switch result {
             case .success(let loaded):
                 self.assets[id] = loaded
+                FilmPreviews.sourceOpened(media, asset: loaded)
                 // On this device now: its highlights can get their pictures.
                 SwiftDataManager.shared.highlightFootageArrived(film: id)
                 return loaded

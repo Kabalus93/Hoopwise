@@ -22,6 +22,7 @@ extension SwiftDataManager {
         let records = footageRows().compactMap { PlayFootage.decode(caption: $0.caption) }
         guard records != PlayFootageStore.shared.records else { return }
         PlayFootageStore.shared.set(records)
+        FilmPreviews.schedule(self)
         objectWillChange.send()
     }
 

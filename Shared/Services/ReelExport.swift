@@ -49,9 +49,11 @@ enum ReelExport {
 
     /// Writes the reel to a temporary .mp4.
     static func export(_ reel: StudyReel, aspect: ReelAspect, voice: URL?, sourceRanges: [ClosedRange<Double>]? = nil) async throws -> URL {
-        let assets = await ReelComposition.assets(for: reel)
-        guard !assets.isEmpty else {
-            throw NSError(domain: "Reel", code: 10, userInfo: [NSLocalizedDescriptionKey: "No film of this reel is in Photos on this device"])
+        let (reel, assets) = await ReelComposition.resolved(reel)
+        guard !reel.clips.isEmpty, reel.clips.allSatisfy({ assets[$0.media.localId] != nil }) else {
+            let message = LocalizationManager.shared.currentLanguage == .chinese
+                ? "部分片段尚未下载，请等同步完成后再导出。" : "Some clips are unavailable. Wait for sync before exporting."
+            throw NSError(domain: "Reel", code: 10, userInfo: [NSLocalizedDescriptionKey: message])
         }
         let built = try await ReelComposition.build(reel, assets: assets, render: aspect.size, fill: aspect.fills, voice: voice, sourceRanges: sourceRanges)
         let videoComposition = built.videoComposition.mutableCopy() as! AVMutableVideoComposition

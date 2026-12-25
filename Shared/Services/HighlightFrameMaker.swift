@@ -26,8 +26,8 @@ enum HighlightFrameMaker {
         guard PhotoVault.hasAccess, let asset = PhotoVault.assets(for: [media]).first?.asset else { return nil }
         let options = PHVideoRequestOptions()
         options.isNetworkAccessAllowed = false
-        // A smaller copy the device already has will do for a picture.
-        options.deliveryMode = .automatic
+        // This asset can also supply a persistent full-quality cut.
+        options.deliveryMode = .highQualityFormat
         options.version = .current
         return await withCheckedContinuation { continuation in
             PHImageManager.default().requestAVAsset(forVideo: asset, options: options) { av, _, _ in

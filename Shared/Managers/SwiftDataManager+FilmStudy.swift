@@ -26,6 +26,7 @@ extension SwiftDataManager {
 
     /// Reads every film into FilmStudyStore (publishing only a change).
     func loadFilms() {
+        defer { FilmPreviews.schedule(self) }
         let films = FilmStudy.listed(filmRows().compactMap { FilmStudy.decode(caption: $0.caption) })
         guard films != FilmStudyStore.shared.films else { return }
         FilmStudyStore.shared.set(films)
@@ -63,7 +64,6 @@ extension SwiftDataManager {
         // New or moved highlights want their pictures (19 Dec 2026).
         if film.cuts != stored.cuts {
             scheduleHighlightFrames()
-            FilmPreviews.changed(from: stored, to: film)
         }
     }
 
@@ -72,11 +72,9 @@ extension SwiftDataManager {
     func deleteFilm(_ id: UUID) {
         let rows = filmRows(of: id)
         guard !rows.isEmpty else { return }
-        let previous = studyFilm(id)
         for row in rows { modelContext.delete(row) }
         do { try modelContext.save() } catch { debugLog("❌ deleteFilm: \(error)") }
         loadFilms()
-        if let previous { FilmPreviews.changed(from: previous, to: nil) }
         deleteHighlightFrames(film: id)
     }
 

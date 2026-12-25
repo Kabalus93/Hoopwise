@@ -605,7 +605,12 @@ struct EvidencePlayer: View {
                 Spacer()
                 Button(zh ? "完成" : "Done") { dismiss() }.keyboardShortcut(.cancelAction)
             }
-            if let review = item.cut.review { Text(review.note).fixedSize(horizontal: false, vertical: true) }
+            if let review = item.cut.review {
+                ViewThatFits(in: .vertical) {
+                    Text(review.note).fixedSize(horizontal: false, vertical: true)
+                    ScrollView { Text(review.note).frame(maxWidth: .infinity, alignment: .leading) }
+                }.frame(maxHeight: 76, alignment: .topLeading)
+            }
             ZStack {
                 Color.black
                 if let player { FilmVideoPlayer(player: player) }
@@ -651,7 +656,6 @@ struct EvidencePlayer: View {
         .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemFailedToPlayToEndTime)) { event in
             guard let playing = player?.currentItem, event.object as? AVPlayerItem === playing else { return }
             player = nil
-            try? FileManager.default.removeItem(at: FilmPreviews.url(item))
             failed = true
         }
         .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)) { event in
@@ -667,19 +671,16 @@ struct PrepareClips: View {
     @State private var working = false
     @State private var ready = 0
     @State private var tried = false
+    @State private var playing: EvidenceSelection?
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     private var key: String { items.map { FilmPreviews.url($0).lastPathComponent }.joined() }
     var body: some View {
         if !items.isEmpty {
-            HStack {
-                if ready < items.count {
-                    Button(working ? (zh ? "取消" : "Cancel") : (zh ? "准备离线片段" : "Prepare clips offline")) { working.toggle() }
-                        .buttonStyle(.bordered)
-                }
-                if working { ProgressView().controlSize(.small) }
-                Text(zh ? "本机可用 \(ready)/\(items.count)" : "\(ready)/\(items.count) on this device")
-                    .font(.caption).foregroundStyle(.secondary)
+            ViewThatFits(in: .horizontal) {
+                HStack { clipActions }
+                VStack(alignment: .leading, spacing: 8) { clipActions }
             }
+            .sheet(item: $playing) { EvidencePlayer(selection: $0) }
             .onReceive(NotificationCenter.default.publisher(for: FilmPreviews.didChange)) { _ in
                 ready = items.filter { FilmPreviews.ready($0) }.count
             }
@@ -700,6 +701,24 @@ struct PrepareClips: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
+    }
+
+    @ViewBuilder private var clipActions: some View {
+        Button {
+            let downloaded = items.filter { FilmPreviews.ready($0) }
+            if !downloaded.isEmpty { playing = EvidenceSelection(items: downloaded) }
+        } label: {
+            Label(zh ? "播放本机片段" : "Play offline", systemImage: "play.fill")
+        }
+        .disabled(ready == 0)
+        .accessibilityIdentifier("film.playOffline")
+        if ready < items.count {
+            Button(working ? (zh ? "取消" : "Cancel") : (zh ? "从原片准备" : "Prepare from source")) { working.toggle() }
+                .buttonStyle(.bordered)
+        }
+        if working { ProgressView().controlSize(.small) }
+        Text(zh ? "本机可用 \(ready)/\(items.count)" : "\(ready)/\(items.count) on this device")
+            .font(.caption).foregroundStyle(.secondary)
     }
 }
 
@@ -1128,7 +1147,13 @@ struct ScoreClipEditor: View {
                     playback.seek(to: times.start)
                     draft.previewEnd = times.end
                     playback.play()
-                } label: { Label(zh ? "预览" : "Preview", systemImage: "play.fill") }
+                } label: {
+                    ViewThatFits(in: .horizontal) {
+                        Label(zh ? "预览" : "Preview", systemImage: "play.fill")
+                        Image(systemName: "play.fill")
+                    }
+                }
+                .accessibilityLabel(zh ? "预览" : "Preview")
                 .disabled(draft.range.valid(duration: playback.duration) == nil)
                 Button(zh ? "保存" : "Save", action: save)
                     .buttonStyle(.borderedProminent)

@@ -475,8 +475,7 @@ nonisolated struct FilmEvidence: Identifiable {
 
     static func sessionClips(_ films: [StudyFilm]) -> [Self] {
         films.flatMap { film in
-            film.cuts.filter { $0.review != nil || $0.isAuto || !($0.players ?? []).isEmpty }
-                .map { Self(film: film, cut: $0) }
+            film.cutsInOrder.map { Self(film: film, cut: $0) }
         }
     }
 }

@@ -300,7 +300,8 @@ struct SessionMediaTab: View {
     private func filmRow(_ film: StudyFilm) -> some View {
         let first = plays.first { $0.chosen.filmId == film.id }
         let scored = session.games.first { $0.film?.filmId == film.id }
-        return HStack(spacing: 12) {
+        let layout = regular ? AnyLayout(HStackLayout(spacing: 12)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+        return layout {
             Button {
                 if canEdit { openedFilm = Opened(id: film.id) }
                 else { angleViewer = Opened(id: film.id) }
@@ -347,6 +348,7 @@ struct SessionMediaTab: View {
                          : scored?.status == .completed ? (isChinese ? "修改记分" : "Edit score") : (isChinese ? "继续记分" : "Continue scoring"))
                         .font(.subheadline.weight(.semibold))
                         .padding(.horizontal, 6)
+                        .frame(maxWidth: regular ? nil : .infinity, minHeight: 32)
                 }
                 .buttonStyle(.bordered)
                 .accessibilityIdentifier("media.film.score")
