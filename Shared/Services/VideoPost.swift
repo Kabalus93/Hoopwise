@@ -16,12 +16,24 @@ import AppKit
 // The clip stays in Photos; the export is a temporary .mp4 for the share sheet.
 
 enum VideoPostAspect: String, CaseIterable, Identifiable {
-    case story, portrait, square
+    case story, portrait, square, landscape
+    static func suggested(for asset: AVAsset) async -> Self {
+        guard let video = try? await asset.loadTracks(withMediaType: .video).first,
+              let size = try? await video.load(.naturalSize),
+              let transform = try? await video.load(.preferredTransform) else { return .story }
+        let rect = CGRect(origin: .zero, size: size).applying(transform)
+        guard rect.height > 0 else { return .story }
+        let ratio = rect.width / rect.height
+        return allCases.min { abs(log($0.size.width / $0.size.height / ratio)) <
+                              abs(log($1.size.width / $1.size.height / ratio)) } ?? .story
+    }
+
     var id: String { rawValue }
     var size: CGSize {
         switch self {
         case .story: CGSize(width: 1080, height: 1920)
         case .portrait: CGSize(width: 1080, height: 1350)
+        case .landscape: CGSize(width: 1920, height: 1080)
         case .square: CGSize(width: 1080, height: 1080)
         }
     }
@@ -30,6 +42,7 @@ enum VideoPostAspect: String, CaseIterable, Identifiable {
         case .story: "9:16"
         case .portrait: "4:5"
         case .square: "1:1"
+        case .landscape: "16:9"
         }
     }
 }

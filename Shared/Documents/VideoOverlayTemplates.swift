@@ -7,18 +7,24 @@ import AppKit
 #endif
 
 // THE VIDEO OVERLAYS (26 Nov 2026; in Shared since 14 Dec 2026 so the Mac
-// burns the same overlays). Six animated designs over a clip, built as
-// a CALayer tree in the frame's pixels (1080 wide), origin top-left. Each part
+// burns the same overlays). Animated designs over a clip, built as
+// a CALayer tree in the frame's pixels (1080 short edge), origin top-left. Each part
 // is drawn once by SwiftUI (ImageRenderer, transparent) and moved by Core
 // Animation on the clip's timeline (VideoTrack) — the same tree plays over the
 // preview and is burnt into the export. No league marks: the academy's name
 // stands where a broadcaster's would.
 
 enum VideoOverlayTemplate: String, CaseIterable, Identifiable {
+    case finalFour, boardingPass, blueprint, velocity, courtside
     case lowerThird, statBug, titleCard, countUp, cinema, neonFrame
     var id: String { rawValue }
     func title(chinese: Bool) -> String {
         switch self {
+        case .finalFour: chinese ? "四强拼贴" : "Final Four"
+        case .boardingPass: chinese ? "登机牌" : "Boarding pass"
+        case .blueprint: chinese ? "战术蓝图" : "Blueprint"
+        case .velocity: chinese ? "疾速" : "Velocity"
+        case .courtside: chinese ? "场边画报" : "Courtside"
         case .lowerThird: chinese ? "转播字幕条" : "Lower third"
         case .statBug: chinese ? "角标" : "Score bug"
         case .titleCard: chinese ? "片头片尾" : "Title card"
@@ -29,6 +35,11 @@ enum VideoOverlayTemplate: String, CaseIterable, Identifiable {
     }
     var symbol: String {
         switch self {
+        case .finalFour: "rectangle.split.3x3"
+        case .boardingPass: "ticket"
+        case .blueprint: "basketball"
+        case .velocity: "bolt.fill"
+        case .courtside: "magazine"
         case .lowerThird: "rectangle.bottomthird.inset.filled"
         case .statBug: "rectangle.inset.topleft.filled"
         case .titleCard: "rectangle.on.rectangle.angled"
@@ -43,12 +54,17 @@ enum VideoOverlayTemplate: String, CaseIterable, Identifiable {
 enum VideoOverlay {
     /// The overlay for a clip of `duration` seconds in a frame of `size`.
     static func layer(_ template: VideoOverlayTemplate, facts: AthletePostFacts,
-                      size: CGSize, duration: Double) -> CALayer {
+                      size: CGSize, duration: Double, collage: VideoCollage = .init()) -> CALayer {
         let root = CALayer()
         root.frame = CGRect(origin: .zero, size: size)
         root.masksToBounds = true
         let b = Builder(facts: facts, size: size, track: VideoTrack(duration: duration), root: root)
         switch template {
+        case .finalFour: b.montage(collage)
+        case .boardingPass: b.ticket()
+        case .blueprint: b.diagram()
+        case .velocity: b.sprint()
+        case .courtside: b.editorial()
         case .lowerThird: b.lowerThird()
         case .statBug: b.statBug()
         case .titleCard: b.titleCard()
@@ -93,7 +109,7 @@ private struct Builder {
     func sprite<V: View>(_ view: V, _ frame: CGRect, in parent: CALayer? = nil) -> CALayer {
         let l = CALayer()
         l.frame = frame
-        l.contents = VideoOverlay.image(view, frame.size)
+        l.contents = VideoOverlay.image(view.environment(\.academyOrganization, facts.organizationId), frame.size)
         l.contentsGravity = .resize
         (parent ?? root).addSublayer(l)
         return l
@@ -303,14 +319,15 @@ private struct Builder {
         let inner = tubeLayer(rect.insetBy(dx: 18, dy: 18), PlatformColor(red: 1, green: 0.25, blue: 0.75, alpha: 1), 3)
         track.animate(inner, "strokeEnd", [(0.5, 0.0), (1.9, 1.0)], timing: .easeInEaseOut)
         // The sign: the name flickers on, then the numbers.
-        let signY = h - safeBottom - 330
+        masthead(tint: .pink)
+        let signY = h - safeBottom - 380
         let sign = sprite(NeonSign(name: facts.lastName.uppercased(), first: facts.firstName.uppercased(), color: facts.color),
                           CGRect(x: 0, y: signY, width: w, height: 230))
-        track.animate(sign, "opacity", [(1.5, 0.0), (1.56, 1.0), (1.62, 0.15), (1.7, 1.0), (1.78, 0.4), (1.86, 1.0)],
+        track.animate(sign, "opacity", [(0, 0.0), (min(d * 0.25, 0.6), 1.0)],
                       timing: .linear)
         if !stats.isEmpty {
             let row = sprite(NeonStats(stats: stats), CGRect(x: 0, y: signY + 230, width: w, height: 130))
-            track.animate(row, "opacity", [(2.1, 0.0), (2.18, 1.0), (2.26, 0.3), (2.4, 1.0)], timing: .linear)
+            track.animate(row, "opacity", [(0, 0.0), (min(d * 0.35, 0.85), 1.0)], timing: .linear)
         }
     }
 }
@@ -556,5 +573,250 @@ enum VideoTime {
     static func text(_ seconds: Double) -> String {
         let s = Int(seconds.rounded())
         return String(format: "%d:%02d", s / 60, s % 60)
+    }
+}
+
+private extension Builder {
+    var wide: Bool { w > h }
+    var edge: CGFloat { wide ? 90 : 62 }
+    var base: CGFloat { h - safeBottom }
+    var ink: Color { Color(red: 0.045, green: 0.055, blue: 0.09) }
+
+    func reveal(_ layer: CALayer, x: CGFloat = 0, y: CGFloat = 0, delay: Double = 0) {
+        let start = min(d * 0.12, delay)
+        let end = start + min(0.54, d * 0.28)
+        track.animate(layer, "opacity", [(start, 0.0), (end, 1.0)])
+        if x != 0 { track.animate(layer, "transform.translation.x", [(start, x), (end, 0.0)]) }
+        if y != 0 { track.animate(layer, "transform.translation.y", [(start, y), (end, 0.0)]) }
+    }
+
+    func fade(_ height: CGFloat, tint: Color = .black) {
+        sprite(LinearGradient(colors: [.clear, tint.opacity(0.80)], startPoint: .top, endPoint: .bottom),
+               CGRect(x: 0, y: h - height, width: w, height: height))
+    }
+
+    var brand: some View {
+        Text(facts.academy.uppercased()).font(.system(size: 23, weight: .heavy)).tracking(4)
+            .lineLimit(1).minimumScaleFactor(0.42).withAcademyLogo(42)
+    }
+
+    func masthead(tint: Color) {
+        let head = HStack(spacing: 18) {
+            Rectangle().fill(tint).frame(width: 54, height: 5)
+            Text(facts.eyebrow).font(.system(size: 26, weight: .bold, design: .monospaced)).tracking(3)
+            Spacer(minLength: 30)
+            brand
+        }.foregroundStyle(.white).shadow(color: .black, radius: 5, y: 2).padding(10)
+        reveal(sprite(head, CGRect(x: edge, y: safeTop, width: w - edge * 2, height: 72)), y: -25)
+    }
+
+    func numbers(_ tint: Color, size: CGFloat, inline: Bool = false) -> some View {
+        HStack(spacing: size * 0.45) {
+            ForEach(facts.headline) { stat in
+                let layout = inline ? AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 9))
+                                    : AnyLayout(VStackLayout(spacing: 0))
+                layout {
+                    Text(stat.text).font(.system(size: size, weight: .black)).monospacedDigit()
+                    Text(stat.label).font(.system(size: max(19, size * 0.34), weight: .bold))
+                        .tracking(2).foregroundStyle(tint)
+                }
+            }
+        }.lineLimit(1).minimumScaleFactor(0.5)
+    }
+
+    // A perforated stub with a sliding cobalt scan line.
+    func ticket() {
+        let paper = Color(red: 1, green: 0.958, blue: 0.85)
+        let blue = Color(red: 0.03, green: 0.24, blue: 0.65)
+        let width: CGFloat = min(w - edge * 2, 1020)
+        let frame = CGRect(x: edge, y: base - 220, width: width, height: 220)
+        let pass = HStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Image(systemName: "airplane")
+                    Text(facts.eyebrow).tracking(3)
+                }.font(.system(size: 23, weight: .bold, design: .monospaced))
+                Text(name).font(.system(size: 56, weight: .black).width(.condensed))
+                numbers(blue, size: 40, inline: true)
+            }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 32)
+            Rectangle().stroke(style: StrokeStyle(lineWidth: 2, dash: [8, 8])).frame(width: 1)
+            VStack(spacing: 18) {
+                brand
+                Canvas { ctx, size in
+                    var x: CGFloat = 0
+                    for i in 0..<72 where x < size.width - 6 {
+                        let line = CGFloat((i * i + 3 * i + 1) % 7 + 1)
+                        ctx.fill(Path(CGRect(x: x, y: 0, width: line, height: size.height)), with: .color(ink))
+                        x += line + CGFloat(i % 3 + 2)
+                    }
+                }.frame(height: 60)
+            }.padding(24).frame(width: 278)
+        }.lineLimit(1).minimumScaleFactor(0.35).foregroundStyle(ink)
+            .frame(width: width, height: 220).background(paper)
+            .overlay(alignment: .top) { Color.orange.frame(height: 10) }
+            .overlay(alignment: .bottom) { blue.frame(height: 10) }
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+        let card = sprite(pass, frame)
+        reveal(card, y: 140)
+        let scan = sprite(blue, CGRect(x: width - 255, y: 110, width: 230, height: 4), in: card)
+        track.animate(scan, "transform.translation.y", [(0, 0), (min(1.3, d * 0.6), 64)])
+        track.animate(scan, "opacity", [(0, 1), (min(1.3, d * 0.6), 0)])
+    }
+
+    // Half court drawn around the numbers like a coach's chalk line.
+    func diagram() {
+        let ice = Color(red: 0.40, green: 0.97, blue: 1)
+        fade(h - base + 395, tint: Color(red: 0, green: 0.11, blue: 0.33))
+        masthead(tint: ice)
+        let width = min(w - 2 * edge, 1250)
+        let x = (w - width) / 2
+        let court = CAShapeLayer()
+        court.frame = CGRect(x: x, y: base - 275, width: width, height: 275)
+        let path = CGMutablePath()
+        path.move(to: CGPoint(x: 0, y: 12))
+        path.addLine(to: CGPoint(x: 0, y: 272))
+        path.addLine(to: CGPoint(x: width, y: 272))
+        path.addLine(to: CGPoint(x: width, y: 12))
+        path.move(to: CGPoint(x: width / 2 - 253, y: 272))
+        path.addArc(center: CGPoint(x: width / 2, y: 272), radius: 253,
+                    startAngle: .pi, endAngle: .pi * 2, clockwise: false)
+        court.path = path
+        court.fillColor = nil
+        court.strokeColor = PlatformColor(ice.opacity(0.75)).cgColor
+        court.lineWidth = 4
+        court.opacity = 0.62
+        root.addSublayer(court)
+        track.animate(court, "strokeEnd", [(0, 0), (min(1.25, d * 0.45), 1)])
+        let sign = VStack(spacing: 4) {
+            Text(name).font(.system(size: 72, weight: .heavy).width(.compressed)).lineLimit(1).minimumScaleFactor(0.3)
+            numbers(ice, size: 60)
+        }.foregroundStyle(.white).shadow(color: .black, radius: 5).padding(.horizontal, 30)
+        reveal(sprite(sign, CGRect(x: x, y: base - 224, width: width, height: 205)), y: 32, delay: 0.18)
+    }
+
+    func sprint() {
+        let acid = Color(red: 0.84, green: 1, blue: 0.09)
+        fade(h - base + 330)
+        masthead(tint: acid)
+        let width = min(w - edge * 2, 1350)
+        for i in 0..<3 {
+            let slash = sprite(acid.opacity(1 - Double(i) * 0.28),
+                              CGRect(x: edge + 20 + CGFloat(i * 25), y: base - 202, width: 16, height: 106))
+            slash.setAffineTransform(CGAffineTransform(rotationAngle: 0.30))
+            reveal(slash, x: -180, delay: Double(i) * 0.06)
+        }
+        let title = Text(name).font(.system(size: 110, weight: .black).width(.compressed)).italic()
+            .lineLimit(1).minimumScaleFactor(0.23).foregroundStyle(.white).padding(.horizontal, 14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        reveal(sprite(title, CGRect(x: edge + 98, y: base - 225, width: width - 98, height: 145)), x: -310)
+        let line = numbers(acid, size: 58, inline: true).foregroundStyle(.white).frame(maxWidth: .infinity, alignment: .leading)
+        reveal(sprite(line, CGRect(x: edge + 100, y: base - 86, width: width - 100, height: 84)), x: 240, delay: 0.21)
+    }
+
+    func editorial() {
+        let coral = Color(red: 1, green: 0.36, blue: 0.23)
+        fade(h - base + 380)
+        let date = Text(facts.eyebrow).tracking(5).font(.system(size: 25, weight: .semibold))
+            .foregroundStyle(.white).shadow(color: .black, radius: 4)
+        reveal(sprite(date, CGRect(x: edge, y: safeTop, width: w - edge * 2, height: 60)), y: -18)
+        let title = Text(facts.fullName).font(.system(size: 110, weight: .medium, design: .serif)).italic()
+            .lineLimit(1).minimumScaleFactor(0.25).foregroundStyle(.white).padding(.horizontal, 14)
+        reveal(sprite(title, CGRect(x: edge, y: base - 238, width: w - edge * 2, height: 140)), y: 60)
+        let rule = sprite(coral, CGRect(x: edge, y: base - 98, width: w - edge * 2, height: 4))
+        track.animate(rule, "transform.scale.x", [(0, 0.01), (min(0.9, d * 0.4), 1)])
+        let footer = HStack {
+            numbers(.white, size: 46, inline: true)
+            Spacer(minLength: 30)
+            brand
+        }.foregroundStyle(.white)
+        reveal(sprite(footer, CGRect(x: edge, y: base - 86, width: w - edge * 2, height: 84)), y: 24, delay: 0.25)
+    }
+}
+
+private extension Builder {
+    // Animate a poster over a brief section of the clip. The underlying
+    // timeline and audio keep running throughout.
+    func montage(_ collage: VideoCollage) {
+        let accent = Color(red: 1, green: 0.68, blue: 0.12)
+        masthead(tint: accent)
+        fade(h - base + 245)
+        let caption = VStack(spacing: 0) {
+            Text(name).font(.system(size: 78, weight: .black).width(.compressed))
+                .lineLimit(1).minimumScaleFactor(0.25)
+            numbers(accent, size: 46, inline: true)
+        }.foregroundStyle(.white).shadow(color: .black, radius: 5)
+        sprite(caption, CGRect(x: edge, y: base - 170, width: w - edge * 2, height: 170))
+        guard !collage.tiles.isEmpty else { return }
+        let poster = CALayer()
+        poster.frame = root.bounds
+        poster.backgroundColor = (collage.light ? PlatformColor.white : PlatformColor.black).cgColor
+        root.addSublayer(poster)
+        let span = min(2.6, d * 0.28)
+        let t = collage.closing ? d - span : 0
+        let keys: [(Double, Any)] = collage.closing
+            ? [(t, 0.0), (t + span * 0.18, 1.0)]
+            : [(span * 0.78, 1.0), (span, 0.0)]
+        track.animate(poster, "opacity", keys)
+        let paper: Color = collage.light ? .white : .black
+        let printColor: Color = collage.light ? .black : .white
+        let top = safeTop + 72
+        let grid = CGRect(x: edge, y: top, width: w - edge * 2, height: base - top - 178)
+        let header = HStack {
+            Text(facts.eyebrow).font(.system(size: 26, weight: .bold, design: .monospaced)).tracking(3)
+            Spacer()
+            brand
+        }.foregroundStyle(printColor)
+        sprite(header, CGRect(x: edge, y: safeTop, width: grid.width, height: 58), in: poster)
+        let columns = wide ? 4 : 3
+        let rows = wide ? 2 : 3
+        let cw = grid.width / CGFloat(columns), ch = grid.height / CGFloat(rows)
+        var subjects: [(CGImage, CGRect)] = []
+        for i in 0..<8 {
+            let slot = !wide && i >= 4 ? i + 1 : i
+            let rect = CGRect(x: edge + CGFloat(slot % columns) * cw, y: top + CGFloat(slot / columns) * ch,
+                              width: cw, height: ch).insetBy(dx: 5, dy: 5)
+            let tile = collage.tiles[i % collage.tiles.count]
+            let photo = Image(decorative: tile.photo, scale: 1).resizable().scaledToFill()
+                .frame(width: rect.width, height: rect.height).clipped()
+                .saturation(tile.subject == nil && i % 3 == 0 ? 1 : 0).contrast(1.16)
+            let panel = sprite(photo, rect, in: poster)
+            let at = t + Double(i) * span * 0.024
+            track.animate(panel, "opacity", [(at, 0.0), (at + span * 0.16, 1.0)])
+            if let subject = tile.subject { subjects.append((subject, rect)) }
+        }
+        // Colour subjects extend across the gutters, over the monochrome panels.
+        for (image, rect) in subjects {
+            let picture = Image(decorative: image, scale: 1).resizable().scaledToFill()
+                .frame(width: rect.width, height: rect.height).clipped()
+            let front = sprite(picture, rect, in: poster)
+            track.animate(front, "opacity", [(t + span * 0.22, 0.0), (t + span * 0.41, 1.0)])
+            track.animate(front, "transform.scale", [(t + span * 0.2, 1.0), (t + span, 1.09)])
+        }
+        if let best = facts.big, best.value > 0 {
+            let height = min(335, grid.height * 0.48)
+            let badge = ZStack {
+                Text(best.text).font(.system(size: height, weight: .black).width(.compressed)).italic()
+                    .lineLimit(1).minimumScaleFactor(0.45).foregroundStyle(printColor)
+                    .shadow(color: paper, radius: 2)
+                    .shadow(color: paper, radius: 3)
+                    .shadow(color: paper.opacity(0.9), radius: 8)
+                Text(best.label).font(.system(size: 38, weight: .black)).tracking(7)
+                    .padding(.horizontal, 28).padding(.vertical, 4)
+                    .foregroundStyle(paper).frame(minWidth: height * 0.78)
+                    .background(printColor).overlay(Rectangle().stroke(paper, lineWidth: 3))
+                    .offset(y: height * 0.13)
+            }
+            let markWidth = min(480, cw + 40)
+            let mark = sprite(badge, CGRect(x: w / 2 - markWidth / 2, y: grid.midY - height * 0.65,
+                                             width: markWidth, height: height * 1.3), in: poster)
+            track.animate(mark, "transform.scale", [(t, 0.7), (t + span * 0.35, 1.05), (t + span * 0.45, 1.0)])
+        } else if !wide {
+            sprite(brand.foregroundStyle(printColor), CGRect(x: edge + cw + 10, y: top + ch, width: cw - 20, height: ch), in: poster)
+        }
+        let footer = VStack(spacing: 0) {
+            Text(name).font(.system(size: 76, weight: .black).width(.compressed)).italic().lineLimit(1).minimumScaleFactor(0.25)
+            numbers(printColor, size: 42, inline: true)
+        }.foregroundStyle(printColor)
+        sprite(footer, CGRect(x: edge, y: base - 164, width: grid.width, height: 164), in: poster)
     }
 }

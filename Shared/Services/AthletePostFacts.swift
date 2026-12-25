@@ -12,6 +12,11 @@ nonisolated struct AthletePostFacts: Equatable {
     enum Source: String, CaseIterable, Identifiable {
         case lastGame, month, allTime
         var id: String { rawValue }
+        func videoTitle(chinese: Bool, sessionID: UUID?, gameID: UUID?) -> String {
+            guard self == .lastGame, sessionID != nil else { return title(chinese: chinese) }
+            if gameID != nil { return chinese ? "本场" : "This game" }
+            return chinese ? "本次最佳" : "Session best"
+        }
         func title(chinese: Bool) -> String {
             switch self {
             case .lastGame: chinese ? "最近一场" : "Last game"
@@ -66,14 +71,18 @@ nonisolated struct AthletePostFacts: Equatable {
 
     static func make(student: Student, jersey: Int?, colorHex: String, academy: String,
                      sessions: [SessionEvent], source: Source, chinese: Bool,
-                     now: Date = .now, calendar: Calendar = .current) -> AthletePostFacts {
+                     now: Date = .now, calendar: Calendar = .current,
+                     sessionID: UUID? = nil, gameID: UUID? = nil) -> AthletePostFacts {
         let names = nameParts(student, chinese: chinese)
         var facts = AthletePostFacts(firstName: names.first, lastName: names.last,
                                      signature: student.name.trimmingCharacters(in: .whitespaces),  // a signature is written in letters
                                      jersey: jersey,
                                      colorHex: colorHex, academy: academy, source: source,
                                      eyebrow: "", subtitle: "", stats: [], games: 0)
-        let all = GameStatsReport.playerGames(student.id, in: sessions)
+        let all = GameStatsReport.playerGames(student.id, in: sessions).filter {
+            source != .lastGame || ((sessionID == nil || $0.sessionId == sessionID) &&
+                                    (gameID == nil || $0.game.id == gameID))
+        }
         let monthFormat = DateFormatter()
         monthFormat.locale = Locale(identifier: chinese ? "zh_CN" : "en_US")
         switch source {
@@ -82,7 +91,7 @@ nonisolated struct AthletePostFacts: Equatable {
             guard let lastSession = all.last?.sessionId,
                   let best = all.filter({ $0.sessionId == lastSession })
                     .max(by: { contribution($0.line) < contribution($1.line) }) else {
-                facts.eyebrow = source.title(chinese: chinese).uppercased()
+                facts.eyebrow = source.videoTitle(chinese: chinese, sessionID: sessionID, gameID: gameID).uppercased()
                 return facts
             }
             monthFormat.dateFormat = chinese ? "M月d日" : "d MMM"

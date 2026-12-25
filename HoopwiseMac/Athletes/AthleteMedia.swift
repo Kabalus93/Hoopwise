@@ -51,17 +51,19 @@ struct AthleteMediaSection: View {
 
     var body: some View {
         let entries = entries
-        let shown = access ? PhotoVault.assets(for: Array(entries.prefix(12))) : []
-        CardSection(title: entries.isEmpty ? tr("Media", "照片与视频") : tr("Media · \(entries.count)", "照片与视频 · \(entries.count)"),
+        let resolved = access ? PhotoVault.assets(for: entries) : []
+        let shown = resolved.filter { $0.asset.mediaType == .image }
+        let library = AthleteVideoLibrary(student: student, data: data, resolved: resolved)
+        CardSection(title: tr("Media", "媒体"),
                     id: "athlete.media") {
             HStack(spacing: 8) {
-                if !entries.isEmpty && access {
-                    Button { makePost() } label: { Label(tr("Make a Post…", "制作图片…"), systemImage: "wand.and.stars") }
+                if !shown.isEmpty {
+                    Button { makePost() } label: { Label(tr("Photo Post…", "制作图片…"), systemImage: "wand.and.stars") }
                         .help(tr("A post with their stats on their newest photo", "用最新的照片加上数据制作图片"))
                         .accessibilityIdentifier("media.quickPost")
                 }
                 if !entries.isEmpty {
-                    Button(tr("See All", "全部")) { showingAll = true }.accessibilityIdentifier("media.all")
+                    Button(tr("Manage Imports", "管理导入项")) { showingAll = true }.accessibilityIdentifier("media.all")
                 }
                 Menu {
                     Button(tr("From Photos…", "从照片…")) { pickerShown = true }
@@ -76,21 +78,22 @@ struct AthleteMediaSection: View {
             }
             .controlSize(.small)
         } content: {
-            Group {
+            VStack(alignment: .leading, spacing: 12) {
                 if !access && !entries.isEmpty {
                     Button { Task { access = await PhotoVault.requestAccess() } } label: {
                         Label(tr("Allow Access to Photos to See Them", "允许访问照片以查看"), systemImage: "lock")
                     }
                     .accessibilityIdentifier("media.access")
-                } else if entries.isEmpty {
+                } else if entries.isEmpty && library.isEmpty {
                     Text(tr("Photos and videos you shot of this athlete. Add them here, drop files from Finder, or file a session's photos from the session's Actions ▸ Add Session Photos to Athletes.",
                             "你给这位学员拍的照片和视频。在这里添加，从访达拖入文件，或在课程的“操作 ▸ 把课堂照片加给学员”里选。"))
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
-                } else {
+                } else if !shown.isEmpty {
+                    Text(tr("Photos · \(shown.count)", "照片 · \(shown.count)")).font(.headline)
                     ScrollView(.horizontal) {
                         HStack(spacing: 8) {
-                            ForEach(shown, id: \.entry.id) { item in
+                            ForEach(shown.prefix(12), id: \.entry.id) { item in
                                 Button { opened = item.entry } label: { VaultThumb(entry: item.entry, side: compact ? 76 : 96) }
                                     .buttonStyle(.plain)
                                     .contextMenu {
@@ -103,10 +106,12 @@ struct AthleteMediaSection: View {
                         }
                         .padding(.vertical, 2)
                     }
-                    if shown.count < min(entries.count, 12) {
-                        Text(tr("Some photos are still syncing or were deleted from Photos.", "有些照片还在同步或已从照片中删除。"))
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
+                }
+                if access && resolved.count < entries.count {
+                    Text(tr("Some media is unavailable in Photos.", "部分媒体暂时无法在照片中找到。")).font(.caption).foregroundStyle(.secondary)
+                }
+                if !library.isEmpty {
+                    AthleteVideos(student: student, library: library) { opened = $0 }
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

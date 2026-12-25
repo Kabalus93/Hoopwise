@@ -1,4 +1,5 @@
 import XCTest
+import QuartzCore
 @testable import Hoopwise
 
 /// The media vault (26 Nov 2026): the index of an athlete's photos in Photos,
@@ -76,6 +77,56 @@ final class MediaVaultTests: XCTestCase {
         XCTAssertEqual(f.headline.map(\.key), ["pts", "reb"], "zeros are never headlined")
         XCTAssertEqual(f.big?.key, "pts")
         XCTAssertTrue(f.eyebrow.hasPrefix("GAME · "))
+    }
+
+    func testVideoPostUsesItsOwnGameEvenIfAnotherGameWasBetterOrLater() {
+        let kid = Student(name: "Maya")
+        let linked = game(kid.id, pts: 4, reb: 0, ast: 0)
+        let earlier = session(Date().addingTimeInterval(-86400), [linked, game(kid.id, pts: 12, reb: 0, ast: 0)])
+        let recent = session(Date(), [game(kid.id, pts: 20, reb: 0, ast: 0)])
+        func facts(_ source: AthletePostFacts.Source, _ id: UUID) -> AthletePostFacts {
+            AthletePostFacts.make(student: kid, jersey: nil, colorHex: "#000", academy: "",
+                                  sessions: [earlier, recent], source: source, chinese: false,
+                                  sessionID: earlier.id, gameID: id)
+        }
+        XCTAssertEqual(facts(.lastGame, linked.id).stats.first { $0.key == "pts" }?.text, "4")
+        XCTAssertFalse(facts(.lastGame, UUID()).hasStats)
+        XCTAssertEqual(facts(.allTime, linked.id).games, 3)
+    }
+
+    func testPosterOverlaysSupportEveryFrameAndShortClips() throws {
+        let kid = Student(name: "Maya Chen")
+        let linked = game(kid.id, pts: 14, reb: 9, ast: 8)
+        let facts = AthletePostFacts.make(student: kid, jersey: 4, colorHex: "#2244CC", academy: "Academy",
+                                          sessions: [session(Date(), [linked])], source: .lastGame, chinese: false)
+        XCTAssertEqual(VideoPostAspect.landscape.size, CGSize(width: 1920, height: 1080))
+        let context = try XCTUnwrap(CGContext(data: nil, width: 16, height: 16, bitsPerComponent: 8,
+                                              bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        let frame = try XCTUnwrap(context.makeImage())
+        let art = VideoCollage(tiles: [.init(photo: frame, subject: frame)], closing: true, light: true)
+        for aspect in VideoPostAspect.allCases {
+            for template in [VideoOverlayTemplate.finalFour, .boardingPass, .blueprint, .velocity, .courtside] {
+                autoreleasepool {
+                    let root = VideoOverlay.layer(template, facts: facts, size: aspect.size, duration: 0.6, collage: art)
+                    XCTAssertEqual(root.bounds.size, aspect.size)
+                    XCTAssertTrue(root.sublayers?.contains { $0.contents != nil } == true)
+                    if template == .finalFour {
+                        XCTAssertGreaterThan(root.sublayers?.last?.sublayers?.count ?? 0, 16)
+                    }
+                }
+            }
+        }
+    }
+
+    func testMediaFiltersKeepMixedPlaysAndUnclassifiedVideos() {
+        let mixed: Set<HighlightKind> = [.assists, .steals, .blocks]
+        XCTAssertEqual(AthleteVideoType.allCases.filter { $0.matches(mixed) }, [.all, .assists, .stocks])
+        XCTAssertEqual(AthleteVideoType.allCases.filter { $0.matches([]) }, [.all, .other])
+        XCTAssertTrue(AthleteVideoType.other.matches([.moves]))
+        XCTAssertTrue(AthleteVideoType.stocks.matches([.blocks]))
+        XCTAssertTrue(AthleteVideoType.stocks.matches([.steals]))
+        XCTAssertTrue(AthleteVideoType.scoring.matches([.scoring]))
     }
 
     func testMonthAveragesOnlyThisMonth() {

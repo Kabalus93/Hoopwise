@@ -4,9 +4,9 @@ import AppKit
 import UniformTypeIdentifiers
 
 // A VIDEO POST on the Mac (LEDGER CMP-070): a clip from the athlete's media
-// with one of six animated overlays (Lower third, Score bug, Title card,
+// with an animated overlay (Lower third, Score bug, Title card,
 // Count-up, Cinema, Neon — Shared/Documents/VideoOverlayTemplates.swift, the
-// iPhone's own), the stats range, the frame (9:16 · 4:5 · 1:1), the part of
+// iPhone's own), the stats range, the frame (9:16 · 4:5 · 1:1 · 16:9), the part of
 // the clip (start + length, at most a minute). The preview plays the overlay
 // on the clip's clock exactly as it is burnt into the export (.mp4), which is
 // saved with a panel or shared. Nothing is written to Photos.
@@ -16,11 +16,14 @@ struct VideoPostComposerMac: View {
     @Environment(\.dismiss) private var dismiss
     let student: Student
     let source: AVAsset
+    var postSessionID: UUID? = nil
+    var postGameID: UUID? = nil
 
     @State private var total: Double = 0
     @State private var start: Double = 0
     @State private var length: Double = 15
-    @State private var template: VideoOverlayTemplate = .lowerThird
+    @State private var template: VideoOverlayTemplate = .neonFrame
+    @State private var collage = CollageEditor()
     @State private var stats: AthletePostFacts.Source = .lastGame
     @State private var aspect: VideoPostAspect = .story
     @State private var cut: VideoPost.Cut?
@@ -40,14 +43,15 @@ struct VideoPostComposerMac: View {
         var f = AthletePostFacts.make(student: student, jersey: data.player(for: student.id)?.jerseyNumber,
                                       colorHex: program?.colorHex ?? "#2A78D6",
                                       academy: ProgramGuideStore.academyName(for: data.organizationScope.of(student)),
-                                      sessions: data.sessionEvents, source: stats, chinese: chinese)
+                                      sessions: data.sessionEvents, source: stats, chinese: chinese,
+                                      sessionID: postSessionID, gameID: postGameID)
         f.organizationId = data.organizationScope.of(student)
         return f
     }
 
     /// The lengths offered: what fits in the clip, up to a minute.
     private var lengths: [Double] {
-        let options: [Double] = [10, 15, 30, 60].filter { $0 < total }
+        let options: [Double] = [10, 15, 30, 60].filter { $0 < min(total, VideoPost.longest) }
         return options + [min(total, VideoPost.longest)]
     }
 
@@ -64,8 +68,11 @@ struct VideoPostComposerMac: View {
                     }
                     .pickerStyle(.inline)
                     .accessibilityIdentifier("videoPost.template")
+                    if template == .finalFour {
+                        CollageControls(editor: collage, zh: zh, update: rebuildOverlay)
+                    }
                     Picker(tr("Stats", "数据"), selection: $stats) {
-                        ForEach(AthletePostFacts.Source.allCases) { Text($0.title(chinese: zh)).tag($0) }
+                        ForEach(AthletePostFacts.Source.allCases) { Text($0.videoTitle(chinese: zh, sessionID: postSessionID, gameID: postGameID)).tag($0) }
                     }
                     .accessibilityIdentifier("videoPost.source")
                     if !facts.hasStats {
@@ -93,6 +100,7 @@ struct VideoPostComposerMac: View {
                     consentLine
                 }
                 .formStyle(.grouped)
+                .disabled(exporting)
                 .frame(width: 320)
             }
             .padding(16)
@@ -102,14 +110,14 @@ struct VideoPostComposerMac: View {
                 if exporting { ProgressView().controlSize(.small); Text(tr("Making the video…", "正在生成视频…")).foregroundStyle(.secondary) }
                 Spacer()
                 Button(tr("Save Video…", "存储视频…")) { export(then: .save) }
-                    .disabled(cut == nil || exporting)
+                    .disabled(cut == nil || exporting || collage.busy || (template == .finalFour && collage.result.tiles.isEmpty))
                     .accessibilityIdentifier("videoPost.save")
                 if let made {
                     ShareLink(item: made) { Label(tr("Share…", "分享…"), systemImage: "square.and.arrow.up") }
                         .accessibilityIdentifier("videoPost.share")
                 } else {
                     Button(tr("Make for Sharing", "生成以分享")) { export(then: .share) }
-                        .disabled(cut == nil || exporting)
+                        .disabled(cut == nil || exporting || collage.busy || (template == .finalFour && collage.result.tiles.isEmpty))
                         .accessibilityIdentifier("videoPost.share")
                 }
                 Button(tr("Done", "完成")) { player.pause(); dismiss() }.keyboardShortcut(.defaultAction)
@@ -119,7 +127,7 @@ struct VideoPostComposerMac: View {
         .frame(width: 1040, height: 760)
         .task { await load() }
         .onChange(of: start) { _, _ in recut() }
-        .onChange(of: length) { _, _ in recut() }
+        .onChange(of: length) { _, value in start = min(start, max(0, total - value)); recut() }
         .onChange(of: aspect) { _, _ in recut() }
         .onChange(of: template) { _, _ in rebuildOverlay() }
         .onChange(of: stats) { _, _ in rebuildOverlay() }
@@ -128,7 +136,7 @@ struct VideoPostComposerMac: View {
             player.seek(to: .zero)
             player.play()
         }
-        .onDisappear { player.pause(); cutTask?.cancel() }
+        .onDisappear { player.pause(); cutTask?.cancel(); collage.cancel() }
         .fileExporter(isPresented: $saving, document: MovieFile(url: made), contentType: .mpeg4Movie,
                       defaultFilename: "\(student.primaryDisplayName) \(template.rawValue).mp4") { result in
             if case .failure(let error) = result { failed = error.localizedDescription }
@@ -172,14 +180,18 @@ struct VideoPostComposerMac: View {
     // MARK: Work
 
     private func load() async {
+        aspect = await VideoPostAspect.suggested(for: source)
         total = (try? await source.load(.duration).seconds) ?? 0
         guard total > 0 else { failed = tr("This video could not be read.", "无法读取这段视频。"); return }
-        length = lengths.contains(15) ? 15 : (lengths.first ?? min(total, VideoPost.longest))
+        length = postSessionID == nil ? min(15, total) : min(total, VideoPost.longest)
         recut()
     }
 
     private func recut() {
         cutTask?.cancel()
+        collage.cancel()
+        cut = nil
+        failed = nil
         made = nil
         let s = start, l = length, a = aspect, src = source
         cutTask = Task {
@@ -204,7 +216,17 @@ struct VideoPostComposerMac: View {
     private func rebuildOverlay() {
         guard let cut else { return }
         made = nil
-        overlay = VideoOverlay.layer(template, facts: facts, size: cut.renderSize, duration: cut.duration)
+        collage.cancel()
+        if template == .finalFour {
+            collage.prepare(source: source, start: start, duration: cut.duration, done: displayOverlay)
+        } else {
+            displayOverlay()
+        }
+    }
+
+    private func displayOverlay() {
+        guard let cut else { return }
+        overlay = VideoOverlay.layer(template, facts: facts, size: cut.renderSize, duration: cut.duration, collage: collage.result)
         player.seek(to: .zero)
         player.play()
     }
@@ -216,7 +238,7 @@ struct VideoPostComposerMac: View {
         exporting = true
         failed = nil
         player.pause()
-        let layer = VideoOverlay.layer(template, facts: facts, size: cut.renderSize, duration: cut.duration)
+        let layer = VideoOverlay.layer(template, facts: facts, size: cut.renderSize, duration: cut.duration, collage: collage.result)
         let name = "\(student.primaryDisplayName) \(template.rawValue)"
         Task {
             do {

@@ -94,18 +94,21 @@ struct VaultVideoView: View {
 struct VideoPostComposer: View {
     enum Clip {
         case photos(PHAsset)
-        case asset(AVAsset)      // DEBUG gallery
+        case asset(AVAsset)
     }
 
     let student: Student
     let clip: Clip
+    var postSessionID: UUID? = nil
+    var postGameID: UUID? = nil
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
     @State private var source: AVAsset?
     @State private var total: Double = 0
     @State private var start: Double = 0
     @State private var length: Double = 15
-    @State private var template: VideoOverlayTemplate = .lowerThird
+    @State private var template: VideoOverlayTemplate = .neonFrame
+    @State private var collage = CollageEditor()
     @State private var stats: AthletePostFacts.Source = .lastGame
     @State private var aspect: VideoPostAspect = .story
     @State private var cut: VideoPost.Cut?
@@ -122,7 +125,9 @@ struct VideoPostComposer: View {
         var f = AthletePostFacts.make(student: student, jersey: dataManager.player(for: student.id)?.jerseyNumber,
                                       colorHex: program?.colorHex ?? "#2A78D6",
                                       academy: ProgramGuideStore.academyName(for: dataManager.organizationScope.of(student)),
-                                      sessions: dataManager.sessionEvents, source: stats, chinese: chinese)
+                                      sessions: dataManager.sessionEvents, source: stats, chinese: chinese,
+                                      sessionID: postSessionID, gameID: postGameID)
+        f.organizationId = dataManager.organizationScope.of(student)
         #if DEBUG
         if !f.hasStats, ProcessInfo.processInfo.environment["HOOPWISE_POST_SAMPLE"] == "1" { f = AthletePostDebug.sample(f) }
         #endif
@@ -131,50 +136,22 @@ struct VideoPostComposer: View {
 
     /// The lengths offered: what fits in the clip, up to a minute.
     private var lengths: [Double] {
-        let options: [Double] = [10, 15, 30, 60].filter { $0 < total }
+        let options: [Double] = [10, 15, 30, 60].filter { $0 < min(total, VideoPost.longest) }
         return options + [min(total, VideoPost.longest)]
     }
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 12) {
-                preview
-                if !facts.hasStats {
-                    Text(isChinese ? "这段时间没有比赛数据 — 换一个范围，或先记录比赛。"
-                                   : "No game stats for this — try another range, or score a game first.")
-                        .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                }
-                templateStrip
-                HStack {
-                    Picker(isChinese ? "数据" : "Stats", selection: $stats) {
-                        ForEach(AthletePostFacts.Source.allCases) { Text($0.title(chinese: isChinese)).tag($0) }
+            GeometryReader { bounds in
+                let wide = bounds.size.width > bounds.size.height
+                let layout = wide ? AnyLayout(HStackLayout(spacing: 16)) : AnyLayout(VStackLayout(spacing: 12))
+                layout {
+                    preview
+                        .frame(height: wide ? nil : bounds.size.height * 0.46)
+                    ScrollView {
+                        controls.disabled(exporting)
                     }
-                    .pickerStyle(.segmented)
-                    .accessibilityIdentifier("videoPost.source")
-                    Picker("", selection: $aspect) {
-                        ForEach(VideoPostAspect.allCases) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    .frame(width: 170)
-                    .accessibilityIdentifier("videoPost.aspect")
-                }
-                trim
-                consentLine
-                Button(action: export) {
-                    Group {
-                        if exporting {
-                            HStack(spacing: 10) { ProgressView().tint(.white); Text(isChinese ? "正在生成视频…" : "Making the video…") }
-                        } else {
-                            Label(isChinese ? "分享视频" : "Share video", systemImage: "square.and.arrow.up")
-                        }
-                    }
-                    .font(.headline).frame(maxWidth: .infinity, minHeight: 50)
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(cut == nil || exporting)
-                .accessibilityIdentifier("videoPost.share")
-                if let failed {
-                    Text(failed).font(.footnote).foregroundStyle(.red)
+                    .frame(width: wide ? bounds.size.width * 0.48 : nil)
                 }
             }
             .padding()
@@ -189,7 +166,7 @@ struct VideoPostComposer: View {
         }
         .task { await load() }
         .onChange(of: start) { _, _ in recut() }
-        .onChange(of: length) { _, _ in recut() }
+        .onChange(of: length) { _, value in start = min(start, max(0, total - value)); recut() }
         .onChange(of: aspect) { _, _ in recut() }
         .onChange(of: template) { _, _ in rebuildOverlay() }
         .onChange(of: stats) { _, _ in rebuildOverlay() }
@@ -198,7 +175,51 @@ struct VideoPostComposer: View {
             player.seek(to: .zero)
             player.play()
         }
-        .onDisappear { player.pause() }
+        .onDisappear { player.pause(); cutTask?.cancel(); collage.cancel() }
+    }
+
+    private var controls: some View {
+        VStack(spacing: 12) {
+            if !facts.hasStats {
+                Text(isChinese ? "这段时间没有比赛数据 — 换一个范围，或先记录比赛。"
+                               : "No game stats for this — try another range, or score a game first.")
+                    .font(.footnote).foregroundStyle(.secondary).multilineTextAlignment(.center)
+            }
+            templateStrip
+            if template == .finalFour {
+                CollageControls(editor: collage, zh: isChinese, update: rebuildOverlay)
+            }
+            VStack(spacing: 8) {
+                Picker(isChinese ? "数据" : "Stats", selection: $stats) {
+                    ForEach(AthletePostFacts.Source.allCases) { Text($0.videoTitle(chinese: isChinese, sessionID: postSessionID, gameID: postGameID)).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("videoPost.source")
+                Picker("", selection: $aspect) {
+                    ForEach(VideoPostAspect.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("videoPost.aspect")
+            }
+            trim
+            consentLine
+            Button(action: export) {
+                Group {
+                    if exporting {
+                        HStack(spacing: 10) { ProgressView().tint(.white); Text(isChinese ? "正在生成视频…" : "Making the video…") }
+                    } else {
+                        Label(isChinese ? "分享视频" : "Share video", systemImage: "square.and.arrow.up")
+                    }
+                }
+                .font(.headline).frame(maxWidth: .infinity, minHeight: 50)
+            }
+            .buttonStyle(.borderedProminent)
+            .disabled(cut == nil || exporting || collage.busy || (template == .finalFour && collage.result.tiles.isEmpty))
+            .accessibilityIdentifier("videoPost.share")
+            if let failed {
+                Text(failed).font(.footnote).foregroundStyle(.red)
+            }
+        }
     }
 
     // MARK: Parts
@@ -294,8 +315,10 @@ struct VideoPostComposer: View {
         case .asset(let av): source = av
         }
         guard let source else { failed = isChinese ? "无法读取这段视频。" : "This video could not be read."; return }
+        aspect = await VideoPostAspect.suggested(for: source)
         total = (try? await source.load(.duration).seconds) ?? 0
-        length = min(15, total, VideoPost.longest)
+        guard total > 0 else { failed = isChinese ? "无法读取这段视频。" : "This video could not be read."; return }
+        length = postSessionID == nil ? min(15, total) : min(total, VideoPost.longest)
         recut()
     }
 
@@ -304,12 +327,19 @@ struct VideoPostComposer: View {
     private func recut() {
         guard let source else { return }
         cutTask?.cancel()
+        collage.cancel()
+        cut = nil
+        failed = nil
         let s = start, l = length, a = aspect
         cutTask = Task {
             // Let a dragged slider settle.
             try? await Task.sleep(for: .milliseconds(150))
-            guard !Task.isCancelled, let c = try? await VideoPost.cut(source, start: s, length: l, aspect: a),
-                  !Task.isCancelled else { return }
+            guard !Task.isCancelled else { return }
+            guard let c = try? await VideoPost.cut(source, start: s, length: l, aspect: a) else {
+                if !Task.isCancelled { failed = isChinese ? "无法截取这段视频。" : "This part of the clip could not be cut." }
+                return
+            }
+            guard !Task.isCancelled else { return }
             cut = c
             let item = AVPlayerItem(asset: c.composition)
             item.videoComposition = c.videoComposition
@@ -322,7 +352,18 @@ struct VideoPostComposer: View {
 
     private func rebuildOverlay() {
         guard let cut else { return }
-        overlay = VideoOverlay.layer(template, facts: facts, size: cut.renderSize, duration: cut.duration)
+        collage.cancel()
+        if template == .finalFour {
+            guard let source else { return }
+            collage.prepare(source: source, start: start, duration: cut.duration, done: displayOverlay)
+        } else {
+            displayOverlay()
+        }
+    }
+
+    private func displayOverlay() {
+        guard let cut else { return }
+        overlay = VideoOverlay.layer(template, facts: facts, size: cut.renderSize, duration: cut.duration, collage: collage.result)
         player.seek(to: .zero)
         player.play()
     }
@@ -338,7 +379,7 @@ struct VideoPostComposer: View {
         exporting = true
         failed = nil
         player.pause()
-        let layer = VideoOverlay.layer(template, facts: facts, size: cut.renderSize, duration: cut.duration)
+        let layer = VideoOverlay.layer(template, facts: facts, size: cut.renderSize, duration: cut.duration, collage: collage.result)
         let name = "\(student.primaryDisplayName) \(template.rawValue)"
         Task {
             do {

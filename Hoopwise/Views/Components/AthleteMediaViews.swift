@@ -60,36 +60,20 @@ struct AthleteMediaCard: View {
     private var entries: [VaultPhoto] { VaultPhoto.ordered(student?.mediaAssets.vault ?? []) }
 
     var body: some View {
-        let shown = access ? PhotoVault.assets(for: Array(entries.prefix(12))) : []
+        let resolved = access ? PhotoVault.assets(for: entries) : []
+        let shown = resolved.filter { $0.asset.mediaType == .image }
+        let library = student.map { AthleteVideoLibrary(student: $0, data: dataManager, resolved: resolved) }
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Label(isChinese ? "照片" : "Media", systemImage: "photo.stack").font(.headline)
-                if !entries.isEmpty {
-                    Text("\(entries.count)").font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
-                }
+                Label(isChinese ? "媒体" : "Media", systemImage: "photo.stack").font(.headline)
                 Spacer()
-                if !entries.isEmpty && access {
-                    Button { makePost() } label: {
-                        if loadingPost { ProgressView() } else {
-                            Label(isChinese ? "海报" : "Post", systemImage: "wand.and.stars")
-                        }
-                    }
-                    .font(.subheadline.weight(.semibold))
-                    .disabled(loadingPost)
-                    .accessibilityIdentifier("media.quickPost")
-                }
                 if !entries.isEmpty {
-                    Button(isChinese ? "全部" : "See all") { vaultSelecting = false; showingVault = true }
+                    Button(isChinese ? "管理" : "Manage") { vaultSelecting = false; showingVault = true }
                         .font(.subheadline.weight(.semibold))
                         .accessibilityIdentifier("media.all")
                 }
                 VaultAddButton(picked: $picked,
                                matching: .any(of: [.images, .videos]), identifier: "media.add")
-            }
-            // The game highlights live in this card too (19 Dec 2026, Luther).
-            if let student { GameHighlightsCard(student: student, embedded: true) }
-            if !entries.isEmpty, let student, GameHighlightsCard.has(student, dataManager: dataManager) {
-                Text(isChinese ? "照片和视频" : "Photos and videos").font(.subheadline.weight(.semibold))
             }
             if !access && !entries.isEmpty {
                 Button {
@@ -98,13 +82,25 @@ struct AthleteMediaCard: View {
                     Label(isChinese ? "允许访问照片以查看" : "Allow access to Photos to see them", systemImage: "lock")
                         .font(.subheadline)
                 }
-            } else if entries.isEmpty {
+            } else if entries.isEmpty && library?.isEmpty != false {
                 Text(isChinese ? "用 + 添加你给这位学员拍的照片和视频。" : "Add photos and videos of this athlete with +.")
                     .font(.subheadline).foregroundStyle(.secondary)
-            } else {
+            } else if !shown.isEmpty {
+                HStack {
+                    Text(isChinese ? "照片 · \(shown.count)" : "Photos · \(shown.count)").font(.headline)
+                    Spacer()
+                    Button { makePost() } label: {
+                        if loadingPost { ProgressView() } else {
+                            Label(isChinese ? "海报" : "Photo post", systemImage: "wand.and.stars")
+                        }
+                    }
+                    .font(.subheadline.weight(.semibold))
+                    .disabled(loadingPost)
+                    .accessibilityIdentifier("media.quickPost")
+                }
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
-                        ForEach(shown, id: \.entry.id) { item in
+                        ForEach(shown.prefix(12), id: \.entry.id) { item in
                             Button { opened = item.entry } label: {
                                 VaultThumbnail(asset: item.asset)
                                     .frame(width: 96, height: 120)
@@ -124,10 +120,12 @@ struct AthleteMediaCard: View {
                         }
                     }
                 }
-                if shown.count < min(entries.count, 12) {
-                    Text(isChinese ? "有些照片还在同步或已从照片中删除。" : "Some photos are still syncing or were deleted from Photos.")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
+            }
+            if access && resolved.count < entries.count {
+                Text(isChinese ? "部分媒体暂时无法在照片中找到。" : "Some media is unavailable in Photos.").font(.caption).foregroundStyle(.secondary)
+            }
+            if let student, let library, !library.isEmpty {
+                AthleteVideos(student: student, library: library) { opened = $0 }
             }
         }
         .padding(16)
