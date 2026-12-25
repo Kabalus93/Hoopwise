@@ -10,8 +10,8 @@
 		2D8D33B32FA0B80800F1AD64 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D8D33562FA0B74100F1AD64 /* WidgetKit.framework */; };
 		2D8D33B42FA0B80800F1AD64 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2D8D33582FA0B74100F1AD64 /* SwiftUI.framework */; };
 		2D8D33C32FA0B80800F1AD64 /* SAMWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 2D8D33B22FA0B80800F1AD64 /* SAMWidgetsExtension.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		5A3E0C02000000000C000002 /* HoopwiseMacWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5A3E0C02000000000C000001 /* HoopwiseMacWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		AB0C0E012FB9000000A10C01 /* HoopwiseNotifications.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AB0C0E032FB9000000A10C01 /* HoopwiseNotifications.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5A3E0C02000000000C000002 /* Hoopsidian.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 5A3E0C02000000000C000001 /* Hoopsidian.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		AB0C0E012FB9000000A10C01 /* Hoopsidian.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AB0C0E032FB9000000A10C01 /* Hoopsidian.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,7 +60,7 @@
 			dstSubfolderSpec = 13;
 			files = (
 				2D8D33C32FA0B80800F1AD64 /* SAMWidgetsExtension.appex in Embed Foundation Extensions */,
-				AB0C0E012FB9000000A10C01 /* HoopwiseNotifications.appex in Embed Foundation Extensions */,
+				AB0C0E012FB9000000A10C01 /* Hoopsidian.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -71,7 +71,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				5A3E0C02000000000C000002 /* HoopwiseMacWidgets.appex in Embed Foundation Extensions */,
+				5A3E0C02000000000C000002 /* Hoopsidian.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -86,9 +86,9 @@
 		2D8D33582FA0B74100F1AD64 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		2D8D33B22FA0B80800F1AD64 /* SAMWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SAMWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		2D8D3AA32FA6582F00F1AD64 /* Configuration.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configuration.xcconfig; sourceTree = "<group>"; };
-		5A3E0C01000000000B000001 /* HoopwiseMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HoopwiseMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		5A3E0C02000000000C000001 /* HoopsidianMacWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HoopsidianMacWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
-		AB0C0E032FB9000000A10C01 /* HoopsidianNotifications.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HoopsidianNotifications.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A3E0C01000000000B000001 /* Hoopsidian.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Hoopsidian.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A3E0C02000000000C000001 /* Hoopsidian.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Hoopsidian.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB0C0E032FB9000000A10C01 /* Hoopsidian.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Hoopsidian.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -299,12 +299,12 @@
 			isa = PBXGroup;
 			children = (
 				0549816E2EE9F81300C56E5A /* Hoopsidian.app */,
-				5A3E0C01000000000B000001 /* HoopwiseMac.app */,
+				5A3E0C01000000000B000001 /* Hoopsidian.app */,
 				0549817F2EE9F81400C56E5A /* HoopwiseTests.xctest */,
 				054981892EE9F81400C56E5A /* HoopwiseUITests.xctest */,
 				2D8D33B22FA0B80800F1AD64 /* SAMWidgetsExtension.appex */,
-				AB0C0E032FB9000000A10C01 /* HoopwiseNotifications.appex */,
-				5A3E0C02000000000C000001 /* HoopwiseMacWidgets.appex */,
+				AB0C0E032FB9000000A10C01 /* Hoopsidian.appex */,
+				5A3E0C02000000000C000001 /* Hoopsidian.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -437,7 +437,7 @@
 			packageProductDependencies = (
 			);
 			productName = HoopwiseMac;
-			productReference = 5A3E0C01000000000B000001 /* HoopwiseMac.app */;
+			productReference = 5A3E0C01000000000B000001 /* Hoopsidian.app */;
 			productType = "com.apple.product-type.application";
 		};
 		5A3E0C02000000000C000010 /* HoopwiseMacWidgets */ = {
@@ -459,7 +459,7 @@
 			packageProductDependencies = (
 			);
 			productName = HoopwiseMacWidgets;
-			productReference = 5A3E0C02000000000C000001 /* HoopsidianMacWidgets.appex */;
+			productReference = 5A3E0C02000000000C000001 /* Hoopsidian.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 		AB0C0E0A2FB9000000A10C01 /* HoopwiseNotifications */ = {
@@ -481,7 +481,7 @@
 			packageProductDependencies = (
 			);
 			productName = HoopwiseNotifications;
-			productReference = AB0C0E032FB9000000A10C01 /* HoopsidianNotifications.appex */;
+			productReference = AB0C0E032FB9000000A10C01 /* Hoopsidian.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */

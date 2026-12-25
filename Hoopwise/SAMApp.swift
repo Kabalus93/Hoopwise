@@ -2,6 +2,7 @@ import SwiftUI
 import SwiftData
 import UserNotifications
 import CoreSpotlight
+import BackgroundTasks
 
 @main
 struct SAMApp: App {
@@ -23,6 +24,7 @@ struct SAMApp: App {
     }
 
     init() {
+        ClipBackground.register()
         // Spotlight draws a play's first step with the library's thumbnail,
         // which lives with the views (Shared/ hands the drawing in).
         SpotlightIndex.playPicture = { play in
@@ -129,6 +131,8 @@ struct SAMApp: App {
             case .active:
                 guard isInitialized else { return }
                 Task { await dataManager.refreshAllCaches() }
+            case .background:
+                if FilmPreviews.canManage(dataManager) { ClipBackground.submit() }
             default:
                 break
             }
@@ -384,4 +388,41 @@ struct SAMApp: App {
         }
     }
     #endif
+}
+
+/// Keep a request outstanding even when the phone has no pending clips.
+/// A Mac can create a new cut after the phone goes to sleep.
+@MainActor
+private enum ClipBackground {
+    static let identifier = "com.hoopwise.clips.sync"
+
+    static func register() {
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: .main) { task in
+            let job = Task { @MainActor in
+                submit()
+                let data = SwiftDataManager.shared
+                guard FilmPreviews.canManage(data), !Task.isCancelled else {
+                    task.setTaskCompleted(success: false)
+                    return
+                }
+                await data.refreshAllCaches()
+                let success = await FilmPreviews.runBackground(data)
+                if success { UserDefaults.standard.set(Date(), forKey: "clips.lastBackgroundPass") }
+                task.setTaskCompleted(success: success && !Task.isCancelled)
+            }
+            task.expirationHandler = { job.cancel() }
+        }
+    }
+
+    static func submit() {
+        let request = BGProcessingTaskRequest(identifier: identifier)
+        request.requiresNetworkConnectivity = true
+        request.requiresExternalPower = false
+        request.earliestBeginDate = Date(timeIntervalSinceNow: 15 * 60)
+        if #available(iOS 27, *) {
+            BGTaskScheduler.shared.submitTaskRequest(request) { error in
+                UserDefaults.standard.set(error?.localizedDescription, forKey: "clips.backgroundError")
+            }
+        }
+    }
 }

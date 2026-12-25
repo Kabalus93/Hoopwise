@@ -368,7 +368,7 @@ extension FilmFiles {
 @MainActor
 enum FilmPreviews {
     static let didChange = Notification.Name("HoopwiseClipPreviewsChanged")
-    private static let directory = FilmFiles.localRoot().appendingPathComponent("Clips", isDirectory: true)
+    static let directory = FilmFiles.localRoot().appendingPathComponent("Clips", isDirectory: true)
     private static var preparing = [URL: Task<URL?, Never>]()
     private static var synced = Set<URL>()
     private static var pending: Task<Void, Never>?
@@ -422,53 +422,95 @@ enum FilmPreviews {
         return (used, offset)
     }
 
+    static func canManage(_ data: SwiftDataManager) -> Bool {
+        #if DEBUG
+        if ScreenshotStore.isActive { return false }
+        #endif
+        return !data.isEphemeralTestInstance
+    }
+
     /// Run after both local edits and SwiftData imports. Metadata may arrive
     /// minutes before Drive delivers the movie, so retry outstanding transfers.
     static func schedule(_ data: SwiftDataManager) {
-        guard !data.isEphemeralTestInstance else { return }
+        guard canManage(data) else { return }
         pending?.cancel()
         pending = Task(priority: .utility) { [weak data] in
             try? await Task.sleep(for: .milliseconds(700))
             guard !Task.isCancelled, let data else { return }
-            var clips = data.studyFilms.flatMap { film in film.cuts.map { $0.clip(of: film) } }
-            clips += data.sessionEvents.flatMap { $0.curriculum.clips }
-            clips += data.drills.flatMap { $0.clips }
-            clips += PlayFootageStore.shared.records.flatMap { $0.clips }
-            clips += PlayerStudyStore.shared.players.flatMap { $0.aspects.flatMap { $0.clips } }
-            for reel in data.studyReels {
-                for clip in reel.clips {
-                    clips.append(SessionClip(id: clip.id, media: clip.media, trim: ClipTrim(start: clip.start, end: clip.end)))
-                }
-            }
-            var next = [URL: SessionClip]()
-            for clip in clips {
-                if let file = url(clip) { next[file] = clip }
-            }
-            for file in wanted.keys where next[file] == nil {
-                preparing[file]?.cancel()
-                synced.remove(file)
-                try? FileManager.default.removeItem(at: file)
-            }
-            wanted = next
-            startWorker()
+            reconcile(data)
         }
     }
+
+    static func references(_ data: SwiftDataManager) -> [URL: SessionClip] {
+        var clips = data.studyFilms.flatMap { film in film.cuts.map { $0.clip(of: film) } }
+        clips += data.sessionEvents.flatMap { $0.curriculum.clips }
+        clips += data.drills.flatMap { $0.clips }
+        clips += PlayFootageStore.shared.records.flatMap { $0.clips }
+        clips += PlayerStudyStore.shared.players.flatMap { $0.aspects.flatMap { $0.clips } }
+        for reel in data.studyReels {
+            for clip in reel.clips {
+                clips.append(SessionClip(id: clip.id, media: clip.media, trim: ClipTrim(start: clip.start, end: clip.end)))
+            }
+        }
+        var next = [URL: SessionClip]()
+        for clip in clips {
+            if let file = url(clip) { next[file] = clip }
+        }
+        return next
+    }
+
+    static func reconcile(_ data: SwiftDataManager, retryAll: Bool = false) {
+        guard canManage(data) else { return }
+        let next = references(data)
+        ClipRetirement.update(active: Set(next.keys.map(\.lastPathComponent)))
+        for file in wanted.keys where next[file] == nil {
+            preparing[file]?.cancel()
+            synced.remove(file)
+            failures[file] = nil
+        }
+        wanted = next
+        if retryAll { synced.removeAll() }
+        startWorker()
+    }
+
+    static func runBackground(_ data: SwiftDataManager) async -> Bool {
+        guard !Task.isCancelled, canManage(data), data.errorMessage == nil else { return false }
+        pending?.cancel()
+        reconcile(data, retryAll: true)
+        while worker != nil {
+            do { try await Task.sleep(for: .milliseconds(200)) }
+            catch {
+                #if os(iOS)
+                if UIApplication.shared.applicationState == .background {
+                    worker?.cancel()
+                    for job in preparing.values { job.cancel() }
+                }
+                #endif
+                return false
+            }
+        }
+        return failures.isEmpty && !Task.isCancelled
+    }
+
+    private(set) static var failures = [URL: String]()
+    static var busy: Bool { worker != nil || !preparing.isEmpty }
 
     private static func startWorker() {
         guard worker == nil else { return }
         retry?.cancel()
         worker = Task(priority: .utility) {
             var attempted = Set<URL>()
-            while true {
+            while !Task.isCancelled {
                 let batch = wanted.filter { !synced.contains($0.key) && !attempted.contains($0.key) }
                 if batch.isEmpty { break }
                 for (file, clip) in batch where wanted[file] != nil {
+                    if Task.isCancelled { break }
                     attempted.insert(file)
                     _ = await prepare(clip, localOnly: true, progress: { _ in })
                 }
             }
             worker = nil
-            if !wanted.keys.allSatisfy({ synced.contains($0) }) {
+            if !Task.isCancelled && !wanted.keys.allSatisfy({ synced.contains($0) }) {
                 retry = Task(priority: .utility) {
                     try? await Task.sleep(for: .seconds(45))
                     if !Task.isCancelled { startWorker() }
@@ -495,24 +537,32 @@ enum FilmPreviews {
             defer { preparing[file] = nil }
             let wasLocal = local(clip) != nil
             let state = await Task.detached(priority: .utility) { exchange(file) }.value
-            if state == .complete { synced.insert(file) }
+            record(state, file: file)
             if let existing = local(clip) {
                 if !wasLocal { NotificationCenter.default.post(name: didChange, object: nil) }
                 return existing
             }
-            guard !Task.isCancelled, state != .waiting else { return nil }
+            guard !Task.isCancelled else { return nil }
+            if case .waiting = state { return nil }
+            if case .failed = state, localOnly { return nil }
             guard let saved = await render(clip.media, trim: trim, to: file, localOnly: localOnly, progress: progress)
             else { return nil }
-            if await Task.detached(priority: .utility, operation: { exchange(file) }).value == .complete {
-                synced.insert(file)
-            }
+            let result = await Task.detached(priority: .utility) { exchange(file) }.value
+            record(result, file: file)
             return saved
         }
         preparing[file] = job
         return await job.value
     }
 
-    nonisolated private enum Transfer { case complete, waiting, absent }
+    nonisolated private enum Transfer { case complete, waiting, absent, failed(String) }
+
+    private static func record(_ state: Transfer, file: URL) {
+        failures[file] = nil
+        if case .complete = state { synced.insert(file) }
+        else { synced.remove(file) }
+        if case .failed(let reason) = state { failures[file] = reason }
+    }
 
     /// Only coordinate short, immutable movies. Never initiate a Photos
     /// download for automatic reconciliation on a receiving device.
@@ -524,10 +574,15 @@ enum FilmPreviews {
         let here = fm.fileExists(atPath: file.path)
         let there = fm.fileExists(atPath: remote.path) || fm.isUbiquitousItem(at: remote)
             || fm.fileExists(atPath: dir.appendingPathComponent("." + file.lastPathComponent + ".icloud").path)
-        if here && there { return .complete }
+        if here && there {
+            let info = try? remote.resourceValues(forKeys: [.ubiquitousItemIsUploadedKey, .ubiquitousItemUploadingErrorKey])
+            if let error = info?.ubiquitousItemUploadingError { return .failed(error.localizedDescription) }
+            return info?.ubiquitousItemIsUploaded == true ? .complete : .waiting
+        }
         if !here && !there { return .absent }
         if there && !FilmFiles.isDownloaded(remote) {
-            try? fm.startDownloadingUbiquitousItem(at: remote)
+            do { try fm.startDownloadingUbiquitousItem(at: remote) }
+            catch { return .failed(error.localizedDescription) }
             return .waiting
         }
         var error: NSError?
@@ -535,7 +590,7 @@ enum FilmPreviews {
         let coordinator = NSFileCoordinator()
         if here {
             do { try fm.createDirectory(at: dir, withIntermediateDirectories: true) }
-            catch { return .waiting }
+            catch { return .failed(error.localizedDescription) }
             coordinator.coordinate(writingItemAt: remote, options: [], error: &error) { destination in
                 copied = copyMovie(from: file, to: destination)
             }
@@ -544,7 +599,9 @@ enum FilmPreviews {
                 copied = copyMovie(from: source, to: file)
             }
         }
-        return copied && error == nil ? .complete : .waiting
+        if let error { return .failed(error.localizedDescription) }
+        guard copied else { return .failed(CocoaError(.fileWriteUnknown).localizedDescription) }
+        return here ? .waiting : .complete
     }
 
     /// Publish only a complete file. If another device got here first, keep it.
@@ -589,9 +646,11 @@ enum FilmPreviews {
         let duration = cut.end - cut.start
         // Passthrough preserves the recorded samples, including HDR and audio.
         // Never silently substitute a smaller export for an unsupported source.
-        guard !Task.isCancelled,
-              let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetPassthrough)
-        else { return nil }
+        guard !Task.isCancelled else { return nil }
+        guard let session = AVAssetExportSession(asset: asset, presetName: AVAssetExportPresetPassthrough) else {
+            failures[file] = LocalizationManager.shared.currentLanguage == .chinese ? "无法按原画质导出" : "Original-quality export unavailable"
+            return nil
+        }
         let temp = directory.appendingPathComponent(UUID().uuidString + ".mov")
         defer { try? fm.removeItem(at: temp) }
         do {
@@ -601,12 +660,16 @@ enum FilmPreviews {
             try await session.export(to: temp, as: .mov)
             let movie = AVURLAsset(url: temp)
             guard try await movie.loadTracks(withMediaType: .video).first != nil,
-                  abs((try await movie.load(.duration)).seconds - duration) < 0.15 else { return nil }
+                  abs((try await movie.load(.duration)).seconds - duration) < 0.15 else {
+                failures[file] = LocalizationManager.shared.currentLanguage == .chinese ? "导出的片段不完整" : "Exported clip is incomplete"
+                return nil
+            }
             try Task.checkCancellation()
             try fm.moveItem(at: temp, to: file)
             NotificationCenter.default.post(name: didChange, object: nil)
             return file
         } catch {
+            if !Task.isCancelled { failures[file] = error.localizedDescription }
             debugLog("Clip storage: \(error)")
             return nil
         }

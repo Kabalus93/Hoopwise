@@ -302,6 +302,7 @@ struct SyncSettings: View {
     @State private var pendingBackup: (data: Data, manifest: DataBackup.Manifest)?
     @State private var backupError: String?
     @State private var showingChargeAudit = false
+    @State private var showingClips = false
 
     var body: some View {
         Form {
@@ -330,6 +331,13 @@ struct SyncSettings: View {
             } footer: {
                 Text(tr("Data syncs with iCloud automatically; there is nothing to trigger by hand. Reload Data only refreshes what is already on this Mac.",
                         "数据通过 iCloud 自动同步，无需手动触发。「重新载入数据」仅刷新本机上已有的数据。"))
+            }
+
+            Section {
+                Button(tr("Clip Storage & Sync…", "片段存储与同步…")) { showingClips = true }
+                    .sheet(isPresented: $showingClips) {
+                        ClipStorageView().environmentObject(data)
+                    }
             }
 
             Section(tr("Backup", "备份")) {

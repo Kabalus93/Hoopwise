@@ -36,11 +36,13 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
+		<string>processing</string>
 		<string>remote-notification</string>
 	</array>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
 		<string>com.hoopwise.liveactivity.cleanup</string>
+		<string>com.hoopwise.clips.sync</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>

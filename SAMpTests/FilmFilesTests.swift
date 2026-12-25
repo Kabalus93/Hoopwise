@@ -5,6 +5,24 @@ import XCTest
 /// Game film kept as a file (FilmFiles.swift), not in Photos.
 @MainActor
 final class FilmFilesTests: XCTestCase {
+    func testRetirementRequiresLastReferenceGraceAndKnownMovie() throws {
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        let media = VaultPhoto(localId: "test", cloudId: nil, addedAt: start)
+        let name = FilmPreviews.url(media: media, start: 5, end: 9).lastPathComponent
+        var state = ClipRetirement()
+        state.observe([name, "../movie.mov", "unrelated.mov"], now: start)
+        state.observe([], now: start)
+        let day7 = start.addingTimeInterval(ClipRetirement.grace)
+        XCTAssertTrue(state.eligible(now: day7.addingTimeInterval(-1), referenced: []).isEmpty)
+        XCTAssertEqual(state.eligible(now: day7, referenced: []), [name])
+        XCTAssertTrue(state.eligible(now: day7, referenced: [name]).isEmpty)
+        state.observe([name], now: day7)
+        XCTAssertTrue(state.removed.isEmpty)
+        state.observe([], now: day7)
+        let restored = try JSONDecoder().decode(ClipRetirement.self, from: JSONEncoder().encode(state))
+        XCTAssertTrue(restored.eligible(now: day7, referenced: []).isEmpty)
+    }
+
     func testOnlyValidTrimsAreStoredAndReferencesShareTheSameMovie() throws {
         let media = VaultPhoto(localId: "test", cloudId: nil, addedAt: Date())
         var clip = SessionClip(media: media)

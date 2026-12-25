@@ -626,6 +626,13 @@ struct FlightyCoachProfileView: View {
             }
             .accessibilityIdentifier("profile.gameScoring")
 
+            NavigationLink {
+                ClipStorageView().environmentObject(dataManager)
+            } label: {
+                Label(isChinese ? "片段存储与同步" : "Clip Storage & Sync", systemImage: "externaldrive.badge.icloud")
+            }
+            .accessibilityIdentifier("profile.clipStorage")
+
             // The game camera (17 Dec 2026): what it records, how highlights
             // are kept, the clip window.
             NavigationLink {
