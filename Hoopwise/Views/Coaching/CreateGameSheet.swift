@@ -870,7 +870,7 @@ struct CreateGameSheet: View {
                             .foregroundStyle(.secondary)
                     }
                     // A team with none of a key badge while another has two.
-                    let missing = PlayerBadges.gaps(filled.map { index in teams[index].playerIds.compactMap { dataManager.badge(for: $0) } })
+                    let missing = PlayerBadges.gaps(filled.map { index in teams[index].playerIds.compactMap { dataManager.badges[$0] } })
                     if !missing.isEmpty {
                         Text(missing.map { gap in
                             let without = GameTeam.localizedColorName(teams[filled[gap.without]].name)

@@ -319,6 +319,7 @@ private struct Builder {
         let inner = tubeLayer(rect.insetBy(dx: 18, dy: 18), PlatformColor(red: 1, green: 0.25, blue: 0.75, alpha: 1), 3)
         track.animate(inner, "strokeEnd", [(0.5, 0.0), (1.9, 1.0)], timing: .easeInEaseOut)
         // The sign: the name flickers on, then the numbers.
+        fade(h - safeBottom + 570)
         masthead(tint: .pink)
         let signY = h - safeBottom - 380
         let sign = sprite(NeonSign(name: facts.lastName.uppercased(), first: facts.firstName.uppercased(), color: facts.color),

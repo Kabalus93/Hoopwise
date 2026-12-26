@@ -79,11 +79,10 @@ struct MemberCardFacts: Identifiable, Equatable {
                 facts.rank = rank
                 facts.leads = leads
             }
-            // The badge: the athlete's own (ratings + data) when they have
-            // one, else what these games give.
+            // Only coaches use the format-specific role. Athletes show earned badges.
             if let badge {
                 facts.badge = badge
-            } else if let fromGames = group.badge(person.id, format: f, chinese: zh) ?? played.first.flatMap({ group.badge(person.id, format: $0.format, chinese: zh) }) {
+            } else if isCoach, let fromGames = group.badge(person.id, format: f, chinese: zh) ?? played.first.flatMap({ group.badge(person.id, format: $0.format, chinese: zh) }) {
                 facts.badge = fromGames.archetype
                 facts.badgeReason = fromGames.reason
             }

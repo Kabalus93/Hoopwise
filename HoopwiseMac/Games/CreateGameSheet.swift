@@ -460,7 +460,7 @@ struct CreateGameSheet: View {
             let spread = (strengths.max() ?? 0) - (strengths.min() ?? 0)
             let gaps = TeamBalance.gaps(shapes).prefix(2)
             let even = spread < 0.4 && gaps.isEmpty
-            let missing = PlayerBadges.gaps(filled.map { index in teams[index].playerIds.compactMap { data.badge(for: $0) } })
+            let missing = PlayerBadges.gaps(filled.map { index in teams[index].playerIds.compactMap { data.badges[$0] } })
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Image(systemName: even ? "checkmark.circle.fill" : "scale.3d").foregroundStyle(even ? Color.green : Color.orange)
                 Text(verdictTitle(even: even, strengths: strengths, filled: filled)).font(.callout.weight(.semibold))

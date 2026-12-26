@@ -20,10 +20,13 @@ struct AthleteCardShareSheet: View {
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
     /// The month chosen here; nil = the month the card in the app shows.
     @State private var month: Date?
+    @State private var showBadges = true
     private var card: AthleteCardFacts {
-        dataManager.athleteCard(for: student, coachLine: coachLine, backdrop: backdrop,
+        var result = dataManager.athleteCard(for: student, coachLine: coachLine, backdrop: backdrop,
                                 period: month.map { .month($0) } ?? .live, shared: true,
                                 back: back, highlightId: highlight)
+        if showBadges { result.emblems = dataManager.badgeShelves[student.id]?.ordered ?? [] }
+        return result
     }
     /// Only a cut-out photo has a background to choose.
     private var photoIsCutOut: Bool { card.backdropHex != nil }
@@ -33,6 +36,10 @@ struct AthleteCardShareSheet: View {
             ScrollView {
                 VStack(spacing: 20) {
                     preview
+                    if dataManager.badgeShelves[student.id]?.earned.isEmpty == false {
+                        Toggle(isChinese ? "显示已获得的徽章" : "Show earned badges", isOn: $showBadges)
+                            .frame(maxWidth: 620)
+                    }
                     CardMonthPicker(month: Binding(get: { month ?? card.month }, set: { month = $0 }))
                         .frame(maxWidth: 620)
                     CardBackPicker(back: $back)

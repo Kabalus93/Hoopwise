@@ -357,14 +357,15 @@ struct LiveTeamPanel: View {
 
     private var floor: some View {
         GeometryReader { proxy in
-            let count = max(players.count, 5)
-            let spacing: CGFloat = 8
+            let short = court != nil && proxy.size.height < 395
+            let count = max(players.count, short ? 1 : 5)
+            let spacing: CGFloat = short ? 4 : 8
             let prompts = pendingSubs
             let asking = stealAsk != nil && !opposingFloor.isEmpty
             let benchHeight: CGFloat = (bench.isEmpty ? 0 : 84) + (prompts.isEmpty ? 0 : 60) + (asking ? 62 : 0)
             // Tall enough for a thumb, never a slab (an iPad's height / 5).
             let cap: CGFloat = court != nil ? 190 : 150
-            let rowHeight = min(cap, max(56, (proxy.size.height - benchHeight - spacing * CGFloat(count - 1)) / CGFloat(count)))
+            let rowHeight = min(cap, max(short ? 1 : 56, (proxy.size.height - benchHeight - spacing * CGFloat(count - 1)) / CGFloat(count)))
             VStack(spacing: spacing) {
                 ForEach(orderedPlayers) { student in
                     if court != nil {
@@ -373,7 +374,7 @@ struct LiveTeamPanel: View {
                         row(student, height: rowHeight)
                     }
                 }
-                Spacer(minLength: 0)
+                if !short { Spacer(minLength: 0) }
                 if asking { stealAskStrip }
                 if !prompts.isEmpty { plannedStrip(prompts) }
                 if !bench.isEmpty { benchStrip }

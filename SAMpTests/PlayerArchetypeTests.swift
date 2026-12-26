@@ -124,3 +124,19 @@ final class PlayerArchetypeTests: XCTestCase {
         }
     }
 }
+
+extension PlayerArchetypeTests {
+    func testAchievementThresholdsLeadersAndPrestige() throws {
+        let peers: [[PlayerArchetype: Double]] = [[.shooter: 0.6], [.shooter: 0.5]]
+        XCTAssertTrue(BadgeShelf.award(scores: [.shooter: 0.74], peers: peers, previous: []).earned.isEmpty)
+        XCTAssertTrue(BadgeShelf.award(scores: [.shooter: 0.8], peers: peers + [[.shooter: 0.8]], previous: []).earned.isEmpty)
+        let pair = BadgeShelf.award(scores: [.finisher: 1, .defender: 1.1], peers: [], previous: [])
+        XCTAssertEqual(pair.earned, [.finisher, .defender])
+        let trio = BadgeShelf.award(scores: [.shooter: 0.8], peers: peers, previous: pair.earned)
+        XCTAssertEqual(trio.ordered.first, .allRounder)
+        var record = SkillsEvaluation()
+        record.earnedBadges = trio.earned
+        let saved = try JSONDecoder().decode(SkillsEvaluation.self, from: JSONEncoder().encode(record))
+        XCTAssertEqual(saved.earnedBadges, [.finisher, .defender, .shooter, .allRounder])
+    }
+}

@@ -13,6 +13,7 @@ import ImageIO
 // its place empty or says so.
 
 struct AthleteCardFacts: Equatable {
+    var emblems: [PlayerArchetype] = []
     let studentId: UUID
     /// The big name (Chinese first in Chinese) and the small one.
     let name: String
@@ -281,8 +282,7 @@ struct AthleteCardFacts: Equatable {
                      back: CardBackStyle = .current,
                      chinese: Bool = AreaLanguage.isChinese(.playerCard)) -> AthleteCardFacts {
         let player = players.first { $0.studentId == student.id }
-        let program = student.programId.flatMap { id in programs.first { $0.id == id } }
-            ?? programs.first { $0.enrolledStudentIds.contains(student.id) }
+        let program = rosterProgram(of: student, in: programs)
 
         // The classes this athlete belonged to: expected (the session's own
         // roster, else the program's) or marked either way.
@@ -432,13 +432,18 @@ struct AthleteCardFacts: Equatable {
         return facts
     }
 
-    /// The class an athlete is compared with: their own class; when that is
-    /// their private lessons (or they have none), the first group class that
-    /// has them. nil = a private client only — no class to stand against.
+    /// A transfer can leave programId pointing at the old class. Prefer
+    /// actual enrolment, keeping the pointer as a fallback for incomplete rosters.
+    private static func rosterProgram(of student: Student, in programs: [Program], groupsOnly: Bool = false) -> Program? {
+        let primary = programs.first { $0.id == student.programId && (!groupsOnly || $0.programType != .privateSessions) }
+        if let primary, primary.enrolledStudentIds.contains(student.id) { return primary }
+        return programs.first {
+            (!groupsOnly || $0.programType != .privateSessions) && $0.enrolledStudentIds.contains(student.id)
+        } ?? primary
+    }
+
     static func comparisonClass(of student: Student, in programs: [Program]) -> Program? {
-        if let own = student.programId.flatMap({ id in programs.first { $0.id == id } }),
-           own.programType != .privateSessions { return own }
-        return programs.first { $0.programType != .privateSessions && $0.enrolledStudentIds.contains(student.id) }
+        rosterProgram(of: student, in: programs, groupsOnly: true)
     }
 
     /// Who a class's blend is worked out for: its enrolment, and the athlete

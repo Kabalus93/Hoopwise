@@ -92,7 +92,10 @@ struct AthleteCardFront: View {
         VStack(spacing: 0) {
             header
             middle
-            monthPill
+            HStack(spacing: 4) {
+                monthPill
+                ForEach(card.emblems) { role in ArchetypeBadge(archetype: role, size: 25) }
+            }
             statsGrid
         }
         .frame(width: AthleteCardLayout.size.width, height: AthleteCardLayout.size.height, alignment: .top)

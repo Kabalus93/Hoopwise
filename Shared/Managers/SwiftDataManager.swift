@@ -88,6 +88,7 @@ class SwiftDataManager: ObservableObject {
     /// Every athlete's badge (Models/PlayerArchetype.swift): the coach's
     /// pick, else what their class's blend gives. Rebuilt with the levels,
     /// published only when one changes.
+    @Published private(set) var badgeShelves: [UUID: BadgeShelf] = [:]
     @Published private(set) var badges: [UUID: PlayerArchetype] = [:]
     private var pendingSkillTiers: Task<Void, Never>?
     
@@ -803,7 +804,37 @@ class SwiftDataManager: ObservableObject {
         if map != skillTiers { skillTiers = map }
         let given = PlayerBadges.build(students: cachedStudents, programs: cachedPrograms,
                                        evaluations: evaluations, blends: classBlends)
-        if given != badges { badges = given }
+        let shelves = BadgeShelf.build(students: cachedStudents, programs: cachedPrograms, evaluations: evaluations,
+                                       blends: classBlends, sessions: cachedSessionEvents, now: now)
+        if shelves != badgeShelves { badgeShelves = shelves }
+        var roles = given
+        for (id, shelf) in shelves where evaluations[id]?.badge == nil {
+            if let primary = shelf.ordered.first(where: { $0 != .allRounder }) { roles[id] = primary }
+        }
+        if roles != badges { badges = roles }
+
+        // Batch new unlocks into the existing synced skills blob. Never replace
+        // a fresher evaluation with a cached one, or create a record on fetch failure.
+        let additions = shelves.filter { !$0.value.earned.isSubset(of: evaluations[$0.key]?.earnedBadges ?? []) }
+        guard !additions.isEmpty, let rows = try? modelContext.fetch(FetchDescriptor<SDPlayer>()) else { return }
+        var changed = false
+        for (id, shelf) in additions {
+            let row: SDPlayer
+            if let existing = rows.first(where: { $0.studentId == id }) {
+                if let blob = existing.skillsData, (try? JSONDecoder().decode(SkillsEvaluation.self, from: blob)) == nil { continue }
+                row = existing
+            } else {
+                row = SDPlayer.from(Player(studentId: id))
+                modelContext.insert(row)
+            }
+            var skills = row.getSkills()
+            guard !shelf.earned.isSubset(of: skills.earnedBadges) else { continue }
+            skills.earnedBadges.formUnion(shelf.earned)
+            row.setSkills(skills)
+            row.updatedAt = now
+            changed = true
+        }
+        if changed { saveAndRefresh() }
     }
 
     /// The athlete's level in `program` (nil = their primary program).
@@ -1508,7 +1539,9 @@ class SwiftDataManager: ObservableObject {
                 sdPlayer.setParentInfo(player.parentInfo)
                 sdPlayer.setSecondaryParentInfo(player.secondaryParentInfo)
                 sdPlayer.setContractInfo(player.contractInfo)
-                sdPlayer.setSkills(player.skills)
+                var updatedSkills = player.skills
+                updatedSkills.earnedBadges.formUnion(sdPlayer.getSkills().earnedBadges)
+                sdPlayer.setSkills(updatedSkills)
                 sdPlayer.coachNotes = player.coachNotes
                 sdPlayer.medicalNotes = player.medicalNotes
                 sdPlayer.updatedAt = Date()

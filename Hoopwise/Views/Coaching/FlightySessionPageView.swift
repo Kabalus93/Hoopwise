@@ -248,10 +248,9 @@ struct FlightySessionPageView: View {
     }
 
     /// The status bar / Dynamic Island inset of a pushed page (0 in a sheet).
-    @State private var windowSafeTop: CGFloat = 0
     /// Back and ⋯ sit just under the status bar on a full page, 30 pt into
     /// the card in a sheet.
-    private var floatingButtonsTop: CGFloat { windowSafeTop > 0 ? windowSafeTop + 4 : 30 }
+    private var floatingButtonsTop: CGFloat { 8 }
 
     var programColor: Color {
         parentProgram.map { Color(hex: $0.colorHex) } ?? .blue
@@ -435,7 +434,7 @@ struct FlightySessionPageView: View {
                     } else if selectedTab == 1 {
                         ScrollView(showsIndicators: false) {
                             VStack(spacing: 0) {
-                                heroCard(safeAreaTop: windowSafeTop)
+                                heroCard()
                                 primarySessionCTA
                                 tabSelector
                                     .frame(maxWidth: .infinity)
@@ -446,7 +445,7 @@ struct FlightySessionPageView: View {
                     } else {
                         ScrollView(showsIndicators: false) {
                             VStack(spacing: 0) {
-                                heroCard(safeAreaTop: windowSafeTop)
+                                heroCard()
                                 primarySessionCTA
                                 tabSelector
                                     .frame(maxWidth: .infinity)
@@ -458,7 +457,7 @@ struct FlightySessionPageView: View {
                 #else
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 0) {
-                        heroCard(safeAreaTop: windowSafeTop)
+                        heroCard()
                         primarySessionCTA
                         tabSelector
                             .frame(maxWidth: .infinity)
@@ -595,22 +594,9 @@ struct FlightySessionPageView: View {
                 .padding(.top, floatingButtonsTop)
             }
         }
-        // No iOS 26 scroll-edge bar at the top: it drew a grey band beside
-        // the Dynamic Island over the hero's blue on a pushed page.
-        .scrollEdgeEffectHidden(true, for: .top)
-        .ignoresSafeArea(edges: .top)
+        .clipped()
         .filmRoomPage()
         .background { allPresentConfirmation(Color.clear) }
-        // The REAL top inset (status bar / Dynamic Island): the GeometryReader
-        // above sits inside ignoresSafeArea and always reads 0, which put Back
-        // and ⋯ in the status bar on a pushed page. A sheet reads 0 here.
-        .background {
-            GeometryReader { g in
-                Color.clear
-                    .onAppear { windowSafeTop = g.safeAreaInsets.top }
-                    .onChange(of: g.safeAreaInsets.top) { _, top in windowSafeTop = top }
-            }
-        }
         // Folding and unfolding resize the window: the page turns between
         // the phone page and the Duo spread in place.
         #if os(iOS)
@@ -933,7 +919,7 @@ struct FlightySessionPageView: View {
     }
     
     // MARK: - Hero Card (Extends under Dynamic Island)
-    private func heroCard(safeAreaTop: CGFloat) -> some View {
+    private func heroCard() -> some View {
         // The content starts BELOW the floating back / ⋯ buttons (40 pt at
         // safe area + 30) and the card grows to fit it, so nothing ever sits
         // under them (Luther, 12 Nov 2026: the status tag ran under Back).
@@ -986,7 +972,7 @@ struct FlightySessionPageView: View {
         .padding(.horizontal, 16)
         .padding(.bottom, 16)
         .padding(.top, floatingButtonsTop + 52)
-        .frame(maxWidth: .infinity, minHeight: 200 + safeAreaTop, alignment: .bottomLeading)
+        .frame(maxWidth: .infinity, minHeight: 200, alignment: .bottomLeading)
         .background {
             ZStack {
                 heroMapBackground
@@ -1903,6 +1889,16 @@ struct FlightySessionPageView: View {
                         // High priority: the page's own scrolling must not take a quick pull on the grip.
                         .highPriorityGesture(planReorderGesture(drill.id, in: section))
                         .padding(.horizontal, -10).padding(.vertical, -12)
+                        .accessibilityLabel(isChinese ? "调整顺序" : "Reorder drill")
+                        .accessibilityAdjustableAction { direction in
+                            switch direction {
+                            case .increment where index + 1 < totalCount:
+                                moveDrill(from: index, to: index + 1, in: section)
+                            case .decrement where index > 0:
+                                moveDrill(from: index, to: index - 1, in: section)
+                            default: break
+                            }
+                        }
                         .accessibilityIdentifier("plan.drag")
                 }
 
@@ -2069,87 +2065,68 @@ struct FlightySessionPageView: View {
                     }
 
                     // Quick actions
-                    HStack(spacing: 8) {
-                        Button {
-                            selectedDrillForDetail = drill
-                        } label: {
-                            Label(isChinese ? "详情" : "Details", systemImage: "info.circle")
-                                .font(.caption.weight(.medium))
-                        }
-                        .buttonStyle(.bordered)
-                        .buttonBorderShape(.capsule)
-                        .controlSize(.mini)
-                        .tint(Color.accentColor)
-
-                        Spacer()
-
-                        if accessMode.canEdit {
-                            if index > 0 {
-                                Button {
-                                    withAnimation { moveDrill(from: index, to: index - 1, in: section) }
-                                } label: {
-                                    Image(systemName: "arrow.up")
-                                }
-                                .buttonStyle(.bordered)
-                                .buttonBorderShape(.circle)
-                                .controlSize(.mini)
-                                .tint(.secondary)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            Button {
+                                selectedDrillForDetail = drill
+                            } label: {
+                                Label(isChinese ? "详情" : "Details", systemImage: "info.circle")
+                                    .font(.caption.weight(.medium))
                             }
+                            .buttonStyle(.bordered)
+                            .buttonBorderShape(.capsule)
+                            .controlSize(.mini)
+                            .tint(Color.accentColor)
 
-                            if index < totalCount - 1 {
-                                Button {
-                                    withAnimation { moveDrill(from: index, to: index + 1, in: section) }
-                                } label: {
-                                    Image(systemName: "arrow.down")
-                                }
-                                .buttonStyle(.bordered)
-                                .buttonBorderShape(.circle)
-                                .controlSize(.mini)
-                                .tint(.secondary)
-                            }
+                            Spacer()
 
-                            // How the engine should use it (19 Nov 2026, Luther).
-                            Menu {
-                                Picker(isChinese ? "在我的计划里" : "In my plans", selection: Binding(
-                                    get: { drill.preference },
-                                    set: { dataManager.setDrillPreference(drill.id, $0, reason: drill.preferenceReason) })) {
-                                    ForEach(DrillPreference.allCases) { p in
-                                        Label(p.title(chinese: isChinese), systemImage: p.icon).tag(p)
+                            if accessMode.canEdit {
+                                // How the engine should use it (19 Nov 2026, Luther).
+                                Menu {
+                                    Picker(isChinese ? "在我的计划里" : "In my plans", selection: Binding(
+                                        get: { drill.preference },
+                                        set: { dataManager.setDrillPreference(drill.id, $0, reason: drill.preferenceReason) })) {
+                                        ForEach(DrillPreference.allCases) { p in
+                                            Label(p.title(chinese: isChinese), systemImage: p.icon).tag(p)
+                                        }
                                     }
+                                    Button(role: .destructive) {
+                                        dataManager.setDrillPreference(drill.id, .never, reason: drill.preferenceReason)
+                                        withAnimation {
+                                            expandedDrillId = nil
+                                            removeDrill(drill.id, from: section)
+                                        }
+                                    } label: {
+                                        Label(isChinese ? "不再使用，并从计划移除" : "Never use, and take it out",
+                                              systemImage: "nosign")
+                                    }
+                                } label: {
+                                    Label(isChinese ? "评价" : "Rate", systemImage: drill.preference == .normal ? "hand.thumbsup" : drill.preference.icon)
+                                        .font(.caption.weight(.medium))
                                 }
+                                .buttonStyle(.bordered)
+                                .buttonBorderShape(.capsule)
+                                .controlSize(.mini)
+                                .accessibilityIdentifier("plan.rateDrill")
+
                                 Button(role: .destructive) {
-                                    dataManager.setDrillPreference(drill.id, .never, reason: drill.preferenceReason)
                                     withAnimation {
                                         expandedDrillId = nil
                                         removeDrill(drill.id, from: section)
                                     }
                                 } label: {
-                                    Label(isChinese ? "不再使用，并从计划移除" : "Never use, and take it out",
-                                          systemImage: "nosign")
+                                    Label(isChinese ? "移除" : "Remove", systemImage: "trash")
+                                        .font(.caption.weight(.medium))
                                 }
-                            } label: {
-                                Label(isChinese ? "评价" : "Rate", systemImage: drill.preference == .normal ? "hand.thumbsup" : drill.preference.icon)
-                                    .font(.caption.weight(.medium))
+                                .buttonStyle(.bordered)
+                                .buttonBorderShape(.capsule)
+                                .controlSize(.mini)
                             }
-                            .buttonStyle(.bordered)
-                            .buttonBorderShape(.capsule)
-                            .controlSize(.mini)
-                            .accessibilityIdentifier("plan.rateDrill")
-
-                            Button(role: .destructive) {
-                                withAnimation {
-                                    expandedDrillId = nil
-                                    removeDrill(drill.id, from: section)
-                                }
-                            } label: {
-                                Label(isChinese ? "移除" : "Remove", systemImage: "trash")
-                                    .font(.caption.weight(.medium))
-                            }
-                            .buttonStyle(.bordered)
-                            .buttonBorderShape(.capsule)
-                            .controlSize(.mini)
                         }
+                        .lineLimit(1)
+                        .fixedSize(horizontal: true, vertical: false)
                     }
+                    .padding(.horizontal, -36)
                 }
                 .padding(.horizontal, accessMode.canEdit ? 58 : 64)
                 .padding(.bottom, 12)

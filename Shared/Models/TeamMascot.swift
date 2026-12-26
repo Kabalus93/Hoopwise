@@ -53,7 +53,7 @@ enum TeamMascot: String, CaseIterable {
     var artName: String? {
         switch self {
         case .wolves: "mascot-black-wolves"
-        case .tigers: nil
+        case .tigers: "mascot-white-tigers"
         case .lions: "mascot-golden-lions"
         case .dragons: "mascot-red-dragons"
         case .sharks: "mascot-blue-sharks"

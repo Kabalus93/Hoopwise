@@ -201,3 +201,19 @@ final class MediaVaultTests: XCTestCase {
         XCTAssertTrue(t.cutAtBottom)
     }
 }
+
+extension MediaVaultTests {
+    func testCropKeyframesClampInterpolateAndReplace() {
+        var path = CropPath()
+        XCTAssertEqual(path.position(3), CGPoint(x: 0.5, y: 0.5))
+        path.put(CGPoint(x: -1, y: 2), at: 1)
+        path.put(CGPoint(x: 1, y: 0), at: 5)
+        XCTAssertEqual(path.position(0), CGPoint(x: 0, y: 1))
+        XCTAssertEqual(path.position(2), CGPoint(x: 0.25, y: 0.75))
+        XCTAssertEqual(path.position(10), CGPoint(x: 1, y: 0))
+        path.put(.zero, at: 5)
+        XCTAssertEqual(path.keys.count, 2)
+        path.remove(at: 5)
+        XCTAssertEqual(path.position(10), CGPoint(x: 0, y: 1))
+    }
+}

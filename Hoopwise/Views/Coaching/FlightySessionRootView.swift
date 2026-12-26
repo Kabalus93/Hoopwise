@@ -42,9 +42,33 @@ struct FlightySessionRootView: View {
     private var phoneHeader: some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         return VStack(spacing: 0) {
-            // Centered segment picker with a trailing "+" button overlay so the
-            // primary action lives in the header rather than its own band.
-            ZStack {
+            if OrganizationStore.hasSeveral || selectedSegment == 0 {
+                HStack {
+                    if OrganizationStore.hasSeveral {
+                        OrganizationSwitcher(compact: true).lineLimit(1).padding(.leading, 12)
+                    }
+                    Spacer(minLength: 8)
+                    if selectedSegment == 0 {
+                        Button {
+                            showingAddProgram = true
+                        } label: {
+                            Image(systemName: "plus")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundColor(.white)
+                                .frame(width: 32, height: 32)
+                                .background(
+                                    Circle()
+                                        .fill(AppTheme.accentColor)
+                                )
+                                .accessibilityLabel(isChinese ? "新建训练班" : "New Class")
+                        }
+                        .buttonStyle(.plain)
+                        .sensoryFeedback(.selection, trigger: showingAddProgram)
+                        .padding(.trailing, 12)
+                        .transition(.opacity.combined(with: .scale))
+                    }
+                }
+            }
             HStack(spacing: 16) {
                 // Programs tab
                 Button {
@@ -122,40 +146,6 @@ struct FlightySessionRootView: View {
             }
             .frame(maxWidth: .infinity)
 
-            // Which organization this device shows — only with two
-            // (11 Dec 2026, ORGANIZATIONS.md).
-            if OrganizationStore.hasSeveral {
-                HStack {
-                    OrganizationSwitcher(compact: true)
-                        .padding(.leading, 12)
-                    Spacer()
-                }
-            }
-
-            // Trailing "+" pill — only meaningful while viewing Programs.
-            if selectedSegment == 0 {
-                HStack {
-                    Spacer()
-                    Button {
-                        showingAddProgram = true
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundColor(.white)
-                            .frame(width: 32, height: 32)
-                            .background(
-                                Circle()
-                                    .fill(AppTheme.accentColor)
-                            )
-                            .accessibilityLabel(isChinese ? "新建训练班" : "New Class")
-                    }
-                    .buttonStyle(.plain)
-                    .sensoryFeedback(.selection, trigger: showingAddProgram)
-                    .padding(.trailing, 12)
-                    .transition(.opacity.combined(with: .scale))
-                }
-            }
-            }
             .padding(.vertical, 8)
             .background(AnyShapeStyle(.filmMaterial))
             .sensoryFeedback(.selection, trigger: selectedSegment)
@@ -1056,7 +1046,7 @@ struct CompactSessionRow: View {
                         .font(.body.weight(.medium))
                         .foregroundStyle(isCancelled || isCompleted || isSkipped ? AnyShapeStyle(HierarchicalShapeStyle.tertiary) : AnyShapeStyle(HierarchicalShapeStyle.primary))
                         .strikethrough(isCancelled)
-                        .lineLimit(1)
+                        .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                     OrganizationRowTag(organization: dataManager.scoped.scope.of(session))
                     MediaIndicator(session: session)
                     if isNow {

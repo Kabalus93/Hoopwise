@@ -21,13 +21,7 @@ import SwiftUI
 // (Passer and Playmaker are ONE badge — the Orca — so a team split has one
 // "sets others up" role to spread, not two that overlap.)
 //
-// HOW A PLAYER GETS ONE (`PlayerBadges.automatic`, pure): the trait where
-// they stand furthest above THEIR OWN average, read from the blended skills
-// (rating + data) — so a weaker player has an identity too. Rebounding is not
-// one of the eight skills: it is read from how far their rebounds stand above
-// the class's. Nothing standing out by `standOut` = the All-rounder. Fewer
-// than four rated skills = no badge yet. THE COACH'S PICK WINS
-// (`SkillsEvaluation.badge`, in the synced skills JSON — no schema change).
+// BadgeShelf tracks achievements. PlayerBadges retains the single split role.
 
 enum PlayerArchetype: String, CaseIterable, Identifiable, Codable, Sendable {
     case pointGuard, shooter, playmaker, finisher, rebounder, defender, allRounder
@@ -73,13 +67,13 @@ enum PlayerArchetype: String, CaseIterable, Identifiable, Codable, Sendable {
     /// What earns it, for the coach.
     func basis(chinese zh: Bool) -> String {
         switch self {
-        case .pointGuard: zh ? "运球是最突出的技能" : "Ball handling is their strongest skill"
-        case .shooter: zh ? "投篮是最突出的技能" : "Shooting is their strongest skill"
-        case .playmaker: zh ? "传球、组织和球商最突出" : "Passing, playmaking and game IQ stand out"
-        case .finisher: zh ? "终结是最突出的技能" : "Finishing is their strongest skill"
-        case .rebounder: zh ? "篮板明显高于全班" : "Their rebounds stand well above the class"
-        case .defender: zh ? "防守是最突出的技能" : "Defense is their strongest skill"
-        case .allRounder: zh ? "各项均衡，没有单项特别突出" : "Even across the board: no single skill stands out"
+        case .pointGuard: zh ? "控球 8 分" : "Ball handling 8/10"
+        case .shooter: zh ? "投篮 8 分，或至少出手 15 次且命中率达 55%" : "Shooting 8/10 or 55% on 15+ shots"
+        case .playmaker: zh ? "传球、组织和球商平均 8 分，或场均 3 次助攻" : "Passing, playmaking and IQ average 8/10 or 3 assists per game"
+        case .finisher: zh ? "终结 8 分或场均进 4 球" : "Finishing 8/10 or 4 basket equivalents per game"
+        case .rebounder: zh ? "场均 4 个篮板" : "4 rebounds per game"
+        case .defender: zh ? "防守 8 分或场均抢断和盖帽合计 2 次" : "Defense 8/10 or 2 steals and blocks combined per game"
+        case .allRounder: zh ? "获得其他任意 3 枚徽章" : "Earn three other badges"
         }
     }
 
@@ -189,7 +183,7 @@ enum PlayerBadges {
 
 extension SwiftDataManager {
     /// The athlete's badge (the coach's pick, else the data's); nil = none yet.
-    func badge(for studentId: UUID) -> PlayerArchetype? { badges[studentId] }
+    func badge(for studentId: UUID) -> PlayerArchetype? { badgeShelves[studentId]?.ordered.first }
 
     /// Whether the badge was picked by the coach.
     func badgeIsPicked(for studentId: UUID) -> Bool {
@@ -222,8 +216,77 @@ struct ArchetypeBadge: View {
             .foregroundStyle(Color(white: 0.08))
             .padding(size * 0.14)
             .frame(width: size, height: size)
-            .background(Circle().fill(Color.white))
+            .background(Circle().fill(archetype == .allRounder ? Color(red: 1, green: 0.77, blue: 0.23) : Color.white))
             .overlay(Circle().strokeBorder(Color.black.opacity(0.18), lineWidth: 0.5))
             .accessibilityLabel(archetype.title(chinese: LocalizationManager.shared.currentLanguage == .chinese))
+    }
+}
+
+struct BadgeShelf: Equatable {
+    var earned: Set<PlayerArchetype> = []
+    var progress: [PlayerArchetype: Double] = [:]
+    var ordered: [PlayerArchetype] {
+        PlayerArchetype.allCases.filter { earned.contains($0) }.sorted {
+            if $0 == .allRounder || $1 == .allRounder { return $0 == .allRounder && $1 != .allRounder }
+            return progress[$0, default: 0] > progress[$1, default: 0]
+        }
+    }
+
+    static func scores(_ skills: [DrillAttribute: SkillBlend.Skill], evaluation: SkillsEvaluation?,
+                       lines: [GameLedger.Line]) -> [PlayerArchetype: Double] {
+        var result: [PlayerArchetype: Double] = [:]
+        for (role, axes) in PlayerBadges.skills {
+            let values = axes.compactMap { axis in
+                skills[axis]?.value ?? evaluation?.rating(axis).map(Double.init)
+            }
+            if !values.isEmpty { result[role] = values.reduce(0,+) / Double(values.count) / 8 }
+        }
+        guard lines.count >= 3 else { return result }
+        let n = Double(lines.count)
+        result[.rebounder] = Double(lines.reduce(0) { $0 + $1.rebounds }) / (4 * n)
+        result[.defender] = max(result[.defender] ?? 0, Double(lines.reduce(0) { $0 + $1.steals + $1.blocks }) / (2 * n))
+        result[.finisher] = max(result[.finisher] ?? 0, lines.reduce(0.0) { $0 + $1.baskets } / (4 * n))
+        result[.playmaker] = max(result[.playmaker] ?? 0, Double(lines.reduce(0) { $0 + $1.assists }) / (3 * n))
+        let shots = lines.compactMap(\.attempts).reduce(0,+)
+        if shots >= 15 {
+            result[.shooter] = max(result[.shooter] ?? 0, Double(lines.compactMap(\.made).reduce(0,+)) / (Double(shots) * 0.55))
+        }
+        return result
+    }
+
+    static func award(scores: [PlayerArchetype: Double], peers: [[PlayerArchetype: Double]],
+                      previous: Set<PlayerArchetype>) -> Self {
+        var shelf = Self(earned: previous.subtracting([.allRounder]), progress: scores)
+        for (role, score) in scores where role != .allRounder {
+            let rivals = peers.compactMap { $0[role] }
+            if score >= 1 || (score >= 0.75 && rivals.count >= 2 && rivals.allSatisfy { $0 < score }) {
+                shelf.earned.insert(role)
+            }
+        }
+        shelf.progress[.allRounder] = Double(shelf.earned.count) / 3
+        if shelf.earned.count >= 3 { shelf.earned.insert(.allRounder) }
+        return shelf
+    }
+
+    static func build(students: [Student], programs: [Program], evaluations: [UUID: SkillsEvaluation],
+                      blends: [UUID: SkillBlend.ClassBlend], sessions: [SessionEvent], now: Date) -> [UUID: Self] {
+        let completed = Set(sessions.flatMap { $0.games.filter { $0.status == .completed }.map(\.id) })
+        let games = GameLedger.lines(sessions: sessions, now: now)
+        var groups: [UUID: UUID] = [:]
+        var values: [UUID: [PlayerArchetype: Double]] = [:]
+        for student in students {
+            let id = student.id
+            let group = AthleteCardFacts.comparisonClass(of: student, in: programs)?.id
+            groups[id] = group
+            let lines = (games[id] ?? []).filter { completed.contains($0.gameId) && (group == nil || $0.programId == group) }
+            values[id] = scores(group.flatMap { blends[$0]?.athletes[id] } ?? [:], evaluation: evaluations[id], lines: lines)
+        }
+        return values.reduce(into: [:]) { output, entry in
+            let id = entry.key
+            let peers = groups[id].map { group in
+                groups.compactMap { other, g in g == group && other != id ? values[other] : nil }
+            } ?? []
+            output[id] = award(scores: entry.value, peers: peers, previous: evaluations[id]?.earnedBadges ?? [])
+        }
     }
 }

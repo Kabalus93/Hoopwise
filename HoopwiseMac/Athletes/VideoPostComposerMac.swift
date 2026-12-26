@@ -23,6 +23,7 @@ struct VideoPostComposerMac: View {
     @State private var start: Double = 0
     @State private var length: Double = 15
     @State private var template: VideoOverlayTemplate = .neonFrame
+    @State private var crop = CropEditor()
     @State private var collage = CollageEditor()
     @State private var stats: AthletePostFacts.Source = .lastGame
     @State private var aspect: VideoPostAspect = .story
@@ -97,6 +98,9 @@ struct VideoPostComposerMac: View {
                                 .accessibilityIdentifier("videoPost.start")
                         }
                     }
+                    if let cut, max(cut.extra.width, cut.extra.height) > 0.5 {
+                        ReframeControls(editor: crop, player: player, cut: cut, changed: applyCrop)
+                    }
                     consentLine
                 }
                 .formStyle(.grouped)
@@ -132,7 +136,7 @@ struct VideoPostComposerMac: View {
         .onChange(of: template) { _, _ in rebuildOverlay() }
         .onChange(of: stats) { _, _ in rebuildOverlay() }
         .onReceive(NotificationCenter.default.publisher(for: AVPlayerItem.didPlayToEndTimeNotification)) { note in
-            guard (note.object as? AVPlayerItem) === player.currentItem else { return }
+            guard !crop.active, (note.object as? AVPlayerItem) === player.currentItem else { return }
             player.seek(to: .zero)
             player.play()
         }
@@ -159,9 +163,9 @@ struct VideoPostComposerMac: View {
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
             // A sideways drag scrubs the preview; it plays on when let go.
-            .scrubsOnDrag(.player(player, resumes: true))
+            .modifier(ReframeSurface(editor: crop, player: player, cut: cut, changed: applyCrop))
+            .allowsHitTesting(!exporting)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .onTapGesture { player.seek(to: .zero); player.play() }
             .help(tr("Click to play from the start · drag across to scrub", "点击从头播放 · 横向拖动快速浏览"))
         }
         .accessibilityElement(children: .ignore)
@@ -188,6 +192,7 @@ struct VideoPostComposerMac: View {
     }
 
     private func recut() {
+        crop.active = false
         cutTask?.cancel()
         collage.cancel()
         cut = nil
@@ -201,6 +206,7 @@ struct VideoPostComposerMac: View {
             do {
                 let c = try await VideoPost.cut(src, start: s, length: l, aspect: a)
                 guard !Task.isCancelled else { return }
+                c.apply(crop.paths[c.aspect] ?? CropPath())
                 cut = c
                 let item = AVPlayerItem(asset: c.composition)
                 item.videoComposition = c.videoComposition
@@ -224,11 +230,19 @@ struct VideoPostComposerMac: View {
         }
     }
 
+    private func applyCrop() {
+        guard let cut else { return }
+        cut.apply(crop.paths[cut.aspect] ?? CropPath())
+        player.currentItem?.videoComposition = cut.videoComposition.copy() as? AVVideoComposition
+        crop.seek(player, crop.seconds)
+        made = nil
+    }
+
     private func displayOverlay() {
         guard let cut else { return }
         overlay = VideoOverlay.layer(template, facts: facts, size: cut.renderSize, duration: cut.duration, collage: collage.result)
-        player.seek(to: .zero)
-        player.play()
+        if crop.active { crop.seek(player, crop.seconds) }
+        else { player.seek(to: .zero); player.play() }
     }
 
     private enum After { case save, share }

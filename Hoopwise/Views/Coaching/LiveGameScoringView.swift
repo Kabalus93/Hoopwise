@@ -192,8 +192,11 @@ struct LiveGameScoringView: View {
 
     private var scheme: GameScoringScheme { GameScoringScheme(rawValue: schemeRaw) ?? .tapMiss }
     /// The court board: an iPad (regular width), two teams on court.
+    @Environment(\.verticalSizeClass) private var courtHeightClass
+    @State private var showLastPlay = false
+    private var shortCourt: Bool { courtHeightClass == .compact && !isBattleRoyal && activeTeamsForScoring.count == 2 }
     private var usesCourt: Bool {
-        !isBattleRoyal && isIPad && activeTeamsForScoring.count == 2
+        !isBattleRoyal && (isIPad || shortCourt) && activeTeamsForScoring.count == 2
     }
     
     var body: some View {
@@ -226,6 +229,16 @@ struct LiveGameScoringView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(isChinese ? "完成" : "Done") { onSave(); dismiss() }
+                }
+                ToolbarItem(placement: .topBarLeading) {
+                    if shortCourt && (game.events?.last != nil || GameCameraController.shared.remoteRecording) {
+                        Button { showLastPlay = true } label: {
+                            Label(lastActionText, systemImage: GameCameraController.shared.remoteRecording ? "record.circle" : "clock.arrow.circlepath")
+                        }
+                        .popover(isPresented: $showLastPlay) {
+                            lastActionBar.frame(width: 350).padding(6).presentationCompactAdaptation(.popover)
+                        }
+                    }
                 }
                 ToolbarItem(placement: .principal) {
                     if !isBattleRoyal && onNextGame != nil {
@@ -723,21 +736,21 @@ struct LiveGameScoringView: View {
     private var courtScoreboard: some View {
         let teams = activeTeamsForScoring
         return VStack(spacing: 6) {
-            HStack(alignment: .center, spacing: 20) {
+            HStack(alignment: .center, spacing: shortCourt ? 6 : 20) {
                 if let a = teams.first { courtSide(a, index: 0, trailing: false) }
                 VStack(spacing: 6) {
                     if game.status == .completed {
                         Text(formattedClock)
                             .font(.system(size: 42, weight: .heavy, design: .rounded)).monospacedDigit()
                             .foregroundStyle(.secondary)
-                    } else if screenWidth >= 1000 {
-                        HStack(spacing: 16) {
+                    } else if shortCourt || screenWidth >= 1000 {
+                        HStack(spacing: shortCourt ? 5 : 16) {
                             CourtClock(text: formattedClock, tint: clockTint, running: isTimerRunning,
                                        started: timerSeconds > 0 || game.startedAt != nil, period: periodBadge, startsQuarter: quarterToStart,
                                        periodNote: periodNote, onEndQuarter: canEndQuarter ? { endQuarterNow() } : nil,
                                        endQuarterTitle: endQuarterTitle, onQuarterStats: { showingQuarters = true },
                                        action: toggleTimer)
-                            basketValueStrip.frame(width: 200)
+                            basketValueStrip.frame(width: shortCourt ? 142 : 200)
                         }
                     } else {
                         CourtClock(text: formattedClock, tint: clockTint, running: isTimerRunning,
@@ -763,11 +776,19 @@ struct LiveGameScoringView: View {
                 }
             }
         }
-        .padding(.horizontal, 24)
-        .padding(.vertical, 10)
+        .padding(.horizontal, shortCourt ? 8 : 24)
+        .padding(.vertical, shortCourt ? 3 : 10)
         .frame(maxWidth: 1600)
         .frame(maxWidth: .infinity)
         .background(.filmMaterial)
+        .overlay {
+            if shortCourt && game.status != .completed && (court.rebound != nil || court.message != nil || showsCourtHint) {
+                CourtFooterLine(board: court, scheme: scheme, showsHint: showsCourtHint)
+                    .background(.regularMaterial)
+                    .allowsHitTesting(court.rebound != nil)
+                    .task { try? await Task.sleep(for: .seconds(3)); if !Task.isCancelled { showsCourtHint = false } }
+            }
+        }
     }
 
     private func courtSide(_ team: GameTeam, index: Int, trailing: Bool) -> some View {
@@ -786,7 +807,7 @@ struct LiveGameScoringView: View {
             }
         }
         let number = Text("\(score)")
-            .font(.system(size: 60, weight: .heavy, design: .rounded))
+            .font(.system(size: shortCourt ? 32 : 60, weight: .heavy, design: .rounded))
             .monospacedDigit()
             .foregroundStyle(Self.readableScore(colour, hex: team.colorHex, dark: colorScheme == .dark))
             .contentTransition(.numericText(value: Double(score)))
@@ -797,7 +818,7 @@ struct LiveGameScoringView: View {
                 CubicKeyframe(0.985, duration: 0.11)
                 CubicKeyframe(1, duration: 0.12)
             }
-        return HStack(spacing: 16) {
+        return HStack(spacing: shortCourt ? 5 : 16) {
             if trailing { number; name } else { name; number }
         }
         .frame(maxWidth: .infinity, alignment: trailing ? .leading : .trailing)
@@ -823,10 +844,10 @@ struct LiveGameScoringView: View {
     /// another team on (WHO IS UP); else just the name.
     @ViewBuilder
     private func teamScoreSwitchLabel(team: GameTeam, index: Int) -> some View {
-        let label = HStack(spacing: 10) {
-            TeamMark(team: team, size: 68)
+        let label = HStack(spacing: shortCourt ? 4 : 10) {
+            TeamMark(team: team, size: shortCourt ? 32 : 68)
 
-            Text(GameTeam.localizedColorName(team.name)).font(.title3.weight(.bold))
+            Text(GameTeam.localizedColorName(team.name)).font(shortCourt ? .caption.bold() : .title3.weight(.bold))
                 .lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             if lineupEditable { Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold)).foregroundStyle(.secondary) }
@@ -1049,14 +1070,14 @@ struct LiveGameScoringView: View {
                 .frame(maxHeight: .infinity)
                 .overlay { CourtDragOverlay(board: court) }
                 .onChange(of: teams.map(\.id), initial: true) { _, ids in court.onCourt = Set(ids) }
-                if game.status != .completed {
+                if !shortCourt && game.status != .completed {
                     CourtFooterLine(board: court, scheme: scheme, showsHint: showsCourtHint)
                 }
-                lastActionBar
+                if !shortCourt { lastActionBar }
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 12)
-            .padding(.bottom, 8)
+            .padding(.horizontal, shortCourt ? 6 : 16)
+            .padding(.top, shortCourt ? 3 : 12)
+            .padding(.bottom, shortCourt ? 3 : 8)
             .background {
                 // Empty space: "nobody got the rebound".
                 Color.clear.contentShape(Rectangle())

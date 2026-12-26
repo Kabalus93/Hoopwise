@@ -151,6 +151,7 @@ struct PlayerCardSheet: View {
     @State private var backdrop: CardBackdrop = .level
     @State private var back = CardBackStyle.current
     @State private var highlight: String?
+    @State private var showBadges = true
     @State private var coachLine = ""
     @State private var copies = 1
     @State private var exporting: Export?
@@ -162,8 +163,11 @@ struct PlayerCardSheet: View {
     private var student: Student? { data.students.first { $0.id == studentId } }
 
     private var card: AthleteCardFacts? {
-        student.map { data.athleteCard(for: $0, coachLine: coachLine, backdrop: backdrop, period: .month(month), shared: true,
-                                       back: back, highlightId: highlight) }
+        guard let student else { return nil }
+        var result = data.athleteCard(for: student, coachLine: coachLine, backdrop: backdrop, period: .month(month), shared: true,
+                                       back: back, highlightId: highlight)
+        if showBadges { result.emblems = data.badgeShelves[studentId]?.ordered ?? [] }
+        return result
     }
     private var stem: String {
         "\(student?.primaryDisplayName ?? "Athlete") card \(AthleteCardMonth.label(month, chinese: false))"
@@ -181,6 +185,9 @@ struct PlayerCardSheet: View {
                         ForEach(AthleteCardFacts.monthChoices(), id: \.self) { Text(AthleteCardMonth.label($0, chinese: zh)).tag($0) }
                     }
                     .accessibilityIdentifier("cardPrint.month")
+                    if data.badgeShelves[studentId]?.earned.isEmpty == false {
+                        Toggle(tr("Show earned badges", "显示已获得的徽章"), isOn: $showBadges)
+                    }
                     CardBackPicker(back: $back, chinese: zh)
                     if back == .progress, let card { CardHighlightPicker(card: card, picked: $highlight, chinese: zh) }
                     CardBackdropRow(backdrop: $backdrop, back: back)
@@ -216,7 +223,7 @@ struct PlayerCardSheet: View {
                 month = choices.first { Calendar.current.isDate($0, equalTo: shown, toGranularity: .month) } ?? choices.first ?? month
             }
         }
-        .task(id: "\(coachLine)|\(month.timeIntervalSince1970)|\(String(describing: backdrop))|\(back.rawValue)|\(highlight ?? "")") { makeImage() }
+        .task(id: "\(showBadges)|\(data.badgeShelves[studentId]?.ordered.map(\.rawValue).joined() ?? "")|\(coachLine)|\(month.timeIntervalSince1970)|\(String(describing: backdrop))|\(back.rawValue)|\(highlight ?? "")") { makeImage() }
         .fileExporter(isPresented: Binding(get: { exporting != nil }, set: { if !$0 { exporting = nil } }),
                       document: DataDocument(data: exporting?.data ?? Data()),
                       contentType: exporting?.type ?? .png, defaultFilename: exporting?.name) { result in

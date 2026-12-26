@@ -223,16 +223,23 @@ struct AthleteHeader: View {
         let current = data.badge(for: student.id)
         let picked = data.player(for: student.id)?.skills.badge != nil
         return Menu {
+            Section(tr("Earned badges", "已获得的徽章")) {
+                ForEach(data.badgeShelves[student.id]?.ordered ?? []) { role in
+                    Text(role.animal(chinese: zh) + " · " + role.title(chinese: zh))
+                }
+            }
+            Section(tr("Team split role", "分队角色")) {
             ForEach(PlayerArchetype.allCases) { a in
                 Button {
                     data.setAthleteBadge(a, for: student.id)
                 } label: {
-                    if current == a && picked { Label("\(a.animal(chinese: zh)) · \(a.title(chinese: zh))", systemImage: "checkmark") }
+                    if data.player(for: student.id)?.skills.badge == a.rawValue { Label("\(a.animal(chinese: zh)) · \(a.title(chinese: zh))", systemImage: "checkmark") }
                     else { Text("\(a.animal(chinese: zh)) · \(a.title(chinese: zh))") }
                 }
             }
             Divider()
             Button(tr("Back to Automatic", "恢复自动")) { data.setAthleteBadge(nil, for: student.id) }.disabled(!picked)
+            }
         } label: {
             HStack(spacing: 6) {
                 if let current {
@@ -248,7 +255,7 @@ struct AthleteHeader: View {
         .buttonStyle(.bordered)
         .controlSize(.small)
         .fixedSize()
-        .help(current.map { $0.why(chinese: zh) } ?? tr("A badge comes from the skill graph once four skills are rated.", "评估四项技能后，会根据技能图自动给出徽章。"))
+        .help(current.map { $0.why(chinese: zh) } ?? tr("Meet a skill or game target to earn a badge.", "达成技能或比赛目标可获得徽章。"))
         .accessibilityIdentifier("athlete.badge")
     }
 }

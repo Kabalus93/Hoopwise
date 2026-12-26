@@ -108,6 +108,7 @@ struct VideoPostComposer: View {
     @State private var start: Double = 0
     @State private var length: Double = 15
     @State private var template: VideoOverlayTemplate = .neonFrame
+    @State private var crop = CropEditor()
     @State private var collage = CollageEditor()
     @State private var stats: AthletePostFacts.Source = .lastGame
     @State private var aspect: VideoPostAspect = .story
@@ -116,7 +117,7 @@ struct VideoPostComposer: View {
     @State private var overlay: CALayer?
     @State private var exporting = false
     @State private var failed: String?
-    @State private var sharing: [Any]?
+    @State private var sharing: URL?
 
     private var chinese: Bool { AreaLanguage.isChinese(.playerCard) }
 
@@ -160,9 +161,7 @@ struct VideoPostComposer: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(isChinese ? "完成" : "Done") { player.pause(); dismiss() } }
             }
-            .sheet(isPresented: Binding(get: { sharing != nil }, set: { if !$0 { sharing = nil } })) {
-                if let sharing { ShareSheet(items: sharing) }
-            }
+            .background { VideoSharePresenter(file: $sharing) }
         }
         .task { await load() }
         .onChange(of: start) { _, _ in recut() }
@@ -171,7 +170,7 @@ struct VideoPostComposer: View {
         .onChange(of: template) { _, _ in rebuildOverlay() }
         .onChange(of: stats) { _, _ in rebuildOverlay() }
         .onReceive(NotificationCenter.default.publisher(for: AVPlayerItem.didPlayToEndTimeNotification)) { note in
-            guard (note.object as? AVPlayerItem) === player.currentItem else { return }
+            guard !crop.active, (note.object as? AVPlayerItem) === player.currentItem else { return }
             player.seek(to: .zero)
             player.play()
         }
@@ -202,6 +201,9 @@ struct VideoPostComposer: View {
                 .accessibilityIdentifier("videoPost.aspect")
             }
             trim
+            if let cut, max(cut.extra.width, cut.extra.height) > 0.5 {
+                ReframeControls(editor: crop, player: player, cut: cut, changed: applyCrop)
+            }
             consentLine
             Button(action: export) {
                 Group {
@@ -240,9 +242,9 @@ struct VideoPostComposer: View {
             .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
             .shadow(color: .black.opacity(0.25), radius: 12, y: 4)
             // A sideways drag scrubs the preview; it plays on when let go.
-            .scrubsOnDrag(.player(player, resumes: true))
+            .modifier(ReframeSurface(editor: crop, player: player, cut: cut, changed: applyCrop))
+            .allowsHitTesting(!exporting)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .onTapGesture { player.seek(to: .zero); player.play() }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(isChinese ? "预览" : "Preview")
@@ -269,6 +271,7 @@ struct VideoPostComposer: View {
                     }
                 }
             }
+            .onAppear { proxy.scrollTo(template, anchor: .center) }
             .onChange(of: template) { _, t in withAnimation { proxy.scrollTo(t, anchor: .center) } }
         }
     }
@@ -326,6 +329,7 @@ struct VideoPostComposer: View {
 
     private func recut() {
         guard let source else { return }
+        crop.active = false
         cutTask?.cancel()
         collage.cancel()
         cut = nil
@@ -340,6 +344,7 @@ struct VideoPostComposer: View {
                 return
             }
             guard !Task.isCancelled else { return }
+            c.apply(crop.paths[c.aspect] ?? CropPath())
             cut = c
             let item = AVPlayerItem(asset: c.composition)
             item.videoComposition = c.videoComposition
@@ -361,11 +366,18 @@ struct VideoPostComposer: View {
         }
     }
 
+    private func applyCrop() {
+        guard let cut else { return }
+        cut.apply(crop.paths[cut.aspect] ?? CropPath())
+        player.currentItem?.videoComposition = cut.videoComposition.copy() as? AVVideoComposition
+        crop.seek(player, crop.seconds)
+    }
+
     private func displayOverlay() {
         guard let cut else { return }
         overlay = VideoOverlay.layer(template, facts: facts, size: cut.renderSize, duration: cut.duration, collage: collage.result)
-        player.seek(to: .zero)
-        player.play()
+        if crop.active { crop.seek(player, crop.seconds) }
+        else { player.seek(to: .zero); player.play() }
     }
 
     private func export() {
@@ -384,7 +396,7 @@ struct VideoPostComposer: View {
         Task {
             do {
                 let url = try await VideoPost.export(cut, overlay: layer, name: name)
-                sharing = [url]
+                sharing = url
             } catch {
                 failed = (isChinese ? "视频生成失败：" : "Couldn't make the video: ") + error.localizedDescription
             }
@@ -447,5 +459,28 @@ struct VideoPostPreview: UIViewRepresentable {
             overlay.setAffineTransform(CGAffineTransform(scaleX: scale, y: scale))
             CATransaction.commit()
         }
+    }
+}
+
+private struct VideoSharePresenter: UIViewControllerRepresentable {
+    @Binding var file: URL?
+    final class Host: UIViewController {
+        var active: URL?
+    }
+    func makeUIViewController(context: Context) -> Host { Host() }
+    func updateUIViewController(_ host: Host, context: Context) {
+        guard let file, host.active == nil, host.view.window != nil else { return }
+        host.active = file
+        let controller = UIActivityViewController(activityItems: [file], applicationActivities: nil)
+        controller.popoverPresentationController?.sourceView = host.view
+        controller.popoverPresentationController?.sourceRect = CGRect(x: host.view.bounds.midX, y: host.view.bounds.maxY, width: 1, height: 1)
+        controller.completionWithItemsHandler = { [weak host] _, _, _, _ in
+            Task { @MainActor in
+                self.file = nil
+                host?.active = nil
+                try? FileManager.default.removeItem(at: file)
+            }
+        }
+        host.present(controller, animated: true)
     }
 }

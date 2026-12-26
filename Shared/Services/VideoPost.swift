@@ -162,6 +162,32 @@ enum VideoPost {
         let videoComposition: AVMutableVideoComposition
         let duration: Double
         let renderSize: CGSize
+        let aspect: VideoPostAspect
+        let start: Double
+        let base: CGAffineTransform
+        let extra: CGSize
+        let track: AVCompositionTrack
+
+        func apply(_ path: CropPath) {
+            let layer = AVMutableVideoCompositionLayerInstruction(assetTrack: track)
+            func transform(_ t: Double) -> CGAffineTransform {
+                let p = path.position(start + t)
+                return base.concatenating(CGAffineTransform(translationX: extra.width * (0.5 - p.x),
+                                                             y: extra.height * (0.5 - p.y)))
+            }
+            let times = [0] + path.keys.map { $0.time - start }.filter { $0 > 0 && $0 < duration } + [duration]
+            for (a,b) in zip(times,times.dropFirst()) {
+                let range = CMTimeRange(start: CMTime(seconds: a, preferredTimescale: 600),
+                                        end: CMTime(seconds: b, preferredTimescale: 600))
+                if range.duration > .zero {
+                    layer.setTransformRamp(fromStart: transform(a), toEnd: transform(b), timeRange: range)
+                }
+            }
+            let instruction = AVMutableVideoCompositionInstruction()
+            instruction.timeRange = CMTimeRange(start: .zero, duration: CMTime(seconds: duration, preferredTimescale: 600))
+            instruction.layerInstructions = [layer]
+            videoComposition.instructions = [instruction]
+        }
     }
 
     /// The clip from `start` for `length` seconds (at most a minute), filling
@@ -201,7 +227,11 @@ enum VideoPost {
         videoComposition.renderSize = render
         videoComposition.frameDuration = CMTime(value: 1, timescale: CMTimeScale(fps > 0 && fps <= 60 ? fps.rounded() : 30))
         videoComposition.instructions = [instruction]
-        return Cut(composition: composition, videoComposition: videoComposition, duration: span, renderSize: render)
+        let base = fill(natural: natural, preferred: preferred, into: render)
+        let bounds = CGRect(origin: .zero, size: natural).applying(base)
+        return Cut(composition: composition, videoComposition: videoComposition, duration: span, renderSize: render,
+                   aspect: aspect, start: from, base: base,
+                   extra: CGSize(width: max(0, bounds.width - render.width), height: max(0, bounds.height - render.height)), track: track)
     }
 
     /// The transform that turns the track upright and fills `render`, centred.
@@ -237,7 +267,9 @@ enum VideoPost {
         let composition = cut.videoComposition.mutableCopy() as! AVMutableVideoComposition
         composition.animationTool = AVVideoCompositionCoreAnimationTool(postProcessingAsVideoLayer: videoLayer, in: parent)
 
-        let url = FileManager.default.temporaryDirectory
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder
             .appendingPathComponent("\(name.replacingOccurrences(of: "/", with: "-")).mp4")
         try? FileManager.default.removeItem(at: url)
         guard let session = AVAssetExportSession(asset: cut.composition, presetName: AVAssetExportPresetHighestQuality) else {

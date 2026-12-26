@@ -46,35 +46,40 @@ struct PlayerBadgeSheet: View {
     let studentId: UUID
 
     private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
-    private var badge: PlayerArchetype? { dataManager.badge(for: studentId) }
-    private var picked: Bool { dataManager.badgeIsPicked(for: studentId) }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
-                    hero
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(zh ? "七个徽章 · 点一个来指定" : "THE SEVEN · TAP ONE TO PICK IT")
-                            .font(.caption.weight(.bold)).foregroundStyle(.secondary)
-                        ForEach(PlayerArchetype.allCases) { option in
-                            Button { dataManager.setAthleteBadge(option, for: studentId) } label: { row(option) }
-                                .buttonStyle(.plain)
-                                .accessibilityIdentifier("badge.pick.\(option.rawValue)")
+                    let shelf = dataManager.badgeShelves[studentId] ?? BadgeShelf()
+                    Text(zh ? "已获得 \(shelf.earned.count) / 7" : "\(shelf.earned.count) of 7 earned").font(.title2.bold())
+                    Text(zh ? "达到目标，或达到目标的 75% 且在至少三人中独占第一。比赛数据至少需三场已结束比赛。已获得的徽章永久保留。" :
+                            "Reach the target or hit 75% and lead at least two classmates outright. Game averages require three completed games. Earned badges stay unlocked.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    ForEach(PlayerArchetype.allCases) { role in
+                        let unlocked = shelf.earned.contains(role)
+                        HStack(spacing: 12) {
+                            ArchetypeBadge(archetype: role, size: 46).saturation(unlocked ? 1 : 0).opacity(unlocked ? 1 : 0.4)
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(role.animal(chinese: zh) + " · " + role.title(chinese: zh)).font(.headline)
+                                Text(role.basis(chinese: zh)).font(.caption).foregroundStyle(.secondary)
+                                ProgressView(value: unlocked ? 1 : min(1, shelf.progress[role] ?? 0))
+                                    .tint(role == .allRounder ? .orange : .accentColor)
+                            }
+                            Image(systemName: unlocked ? "checkmark.seal.fill" : "lock")
+                                .foregroundStyle(unlocked ? Color.green : Color.secondary)
                         }
+                        .accessibilityElement(children: .combine)
                     }
-                    if picked {
-                        Button { dataManager.setAthleteBadge(nil, for: studentId) } label: {
-                            Label(zh ? "恢复自动" : "Back to automatic", systemImage: "arrow.uturn.backward")
-                                .font(.subheadline.weight(.semibold))
-                        }
-                        .buttonStyle(.bordered).buttonBorderShape(.capsule)
-                        .accessibilityIdentifier("badge.automatic")
+                    Divider()
+                    Text(zh ? "分队角色" : "Team split role").font(.headline)
+                    Picker(zh ? "角色" : "Role", selection: Binding(
+                        get: { dataManager.player(for: studentId)?.skills.badge ?? "" },
+                        set: { dataManager.setAthleteBadge(PlayerArchetype(rawValue: $0), for: studentId) })) {
+                        Text(zh ? "自动" : "Automatic").tag("")
+                        ForEach(PlayerArchetype.allCases) { role in Text(role.title(chinese: zh)).tag(role.rawValue) }
                     }
-                    Text(zh ? "自动徽章 = 相对本人平均水平最突出的一项（评分加数据）。分队时，每队尽量各有一名控球手、射手和篮板手。"
-                            : "The automatic badge is the trait furthest above the player's own average (ratings plus data). When teams are split, each team gets a point guard, a shooter and a rebounder where the group has enough.")
-                        .font(.caption).foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    Text(zh ? "只影响分队，不授予徽章。" : "This changes team balancing only.").font(.caption)
                 }
                 .padding(20)
                 .frame(maxWidth: 560)
@@ -88,44 +93,5 @@ struct PlayerBadgeSheet: View {
             }
         }
         .accessibilityIdentifier("badge.sheet")
-    }
-
-    @ViewBuilder private var hero: some View {
-        if let badge {
-            HStack(alignment: .center, spacing: 16) {
-                ArchetypeBadge(archetype: badge, size: 96)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(badge.animal(chinese: zh)).font(.title2.weight(.bold))
-                    Text(badge.title(chinese: zh)).font(.headline).foregroundStyle(.secondary)
-                    Text(badge.why(chinese: zh)).font(.subheadline).fixedSize(horizontal: false, vertical: true)
-                    Text(picked ? (zh ? "由你指定" : "Picked by you") : (zh ? "自动：" : "Automatic: ") + (picked ? "" : badge.basis(chinese: zh)))
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier("badge.hero")
-        } else {
-            Text(zh ? "还没有徽章：先评至少四项技能，或直接在下面指定一个。" : "No badge yet: rate at least four skills, or pick one below.")
-                .font(.subheadline).foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
-    private func row(_ option: PlayerArchetype) -> some View {
-        HStack(spacing: 12) {
-            ArchetypeBadge(archetype: option, size: 40)
-            VStack(alignment: .leading, spacing: 1) {
-                Text("\(option.animal(chinese: zh)) · \(option.title(chinese: zh))").font(.subheadline.weight(.semibold))
-                Text(option.why(chinese: zh)).font(.caption).foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: 4)
-            if option == badge {
-                Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.accentColor)
-            }
-        }
-        .padding(10)
-        .background(RoundedRectangle(cornerRadius: 12).fill(AppTheme.cardBackground))
-        .contentShape(Rectangle())
     }
 }

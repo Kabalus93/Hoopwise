@@ -490,6 +490,12 @@ struct CourtCard: View {
     private var content: some View {
         let lines = CourtFigures.lines(stats: stats, shooting: shooting, threes: threes, freeThrows: freeThrows, chinese: zh)
         return ViewThatFits(in: .vertical) {
+            if height < 68 {
+                HStack(spacing: 5) {
+                    names(secondName: false)
+                    statRow(lines.main + lines.more, size: 12, scales: true)
+                }
+            }
             card(lines, secondName: true)
             card(lines, secondName: false)
             VStack(alignment: textAlign, spacing: 2) {
@@ -499,7 +505,7 @@ struct CourtCard: View {
         }
         .padding(.leading, photoLeading ? 6 : 16)
         .padding(.trailing, photoLeading ? 16 : 6)
-        .padding(.vertical, tight ? 6 : 10)
+        .padding(.vertical, height < 68 ? 1 : (tight ? 6 : 10))
         .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity, alignment: photoLeading ? .trailing : .leading)
     }
 
@@ -949,6 +955,8 @@ nonisolated enum CourtPortrait {
 /// REB · BLK · TO · FOUL (MISS in Classic) between the teams, each dragged
 /// onto any player; a tap says so.
 struct CourtStatIsland: View {
+    @Environment(\.verticalSizeClass) private var vertical
+    private var short: Bool { vertical == .compact }
     let board: CourtBoard
     let chips: [CourtChip]
     let compact: Bool
@@ -956,10 +964,10 @@ struct CourtStatIsland: View {
     private let zh = LocalizationManager.shared.currentLanguage == .chinese
 
     var body: some View {
-        VStack(spacing: compact ? 6 : 4) {
+        VStack(spacing: short ? 0 : (compact ? 6 : 4)) {
             ForEach(chips) { chip in chipView(chip) }
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, short ? 0 : 10)
         .padding(.horizontal, 6)
         .background(
             RoundedRectangle(cornerRadius: 30, style: .continuous)
@@ -974,13 +982,14 @@ struct CourtStatIsland: View {
 
     private func chipView(_ chip: CourtChip) -> some View {
         let dragging = board.chip == chip
-        return VStack(spacing: 6) {
+        let layout = short ? AnyLayout(HStackLayout(spacing: 2)) : AnyLayout(VStackLayout(spacing: 6))
+        return layout {
             ZStack {
                 Circle().fill(chip.color.opacity(0.17))
                 Circle().strokeBorder(chip.color.opacity(0.4), lineWidth: 1)
-                CourtChipIcon(chip: chip).frame(width: 24, height: 24)
+                CourtChipIcon(chip: chip).frame(width: short ? 16 : 24, height: short ? 16 : 24)
             }
-            .frame(width: compact ? 46 : 50, height: compact ? 46 : 50)
+            .frame(width: short ? 24 : (compact ? 46 : 50), height: short ? 24 : (compact ? 46 : 50))
             Text(chip.label(chinese: zh))
                 .font(.system(size: 10, weight: .heavy))
                 .tracking(1)
@@ -988,8 +997,8 @@ struct CourtStatIsland: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
-        .padding(.vertical, 8)
-        .frame(maxWidth: .infinity)
+        .padding(.vertical, short ? 0 : 8)
+        .frame(maxWidth: .infinity, maxHeight: short ? .infinity : nil)
         .contentShape(RoundedRectangle(cornerRadius: 22))
         .opacity(dragging ? 0.35 : 1)
         .gesture(
@@ -1237,6 +1246,8 @@ struct CourtClock: View {
     var onEndQuarter: (() -> Void)? = nil
     var endQuarterTitle: String? = nil
     var onQuarterStats: (() -> Void)? = nil
+    @Environment(\.verticalSizeClass) private var vertical
+    private var short: Bool { vertical == .compact }
     let action: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let zh = LocalizationManager.shared.currentLanguage == .chinese
@@ -1248,9 +1259,9 @@ struct CourtClock: View {
             bump += 1
             action()
         } label: {
-            VStack(spacing: 4) {
+            VStack(spacing: short ? 0 : 4) {
                 Text(digits)
-                    .font(.system(size: 42, weight: .heavy, design: .rounded))
+                    .font(.system(size: short ? 25 : 42, weight: .heavy, design: .rounded))
                     .monospacedDigit()
                     .lineLimit(1)
                     .foregroundStyle(running ? digitTint : Color.primary.opacity(0.55))
@@ -1276,8 +1287,8 @@ struct CourtClock: View {
             }
             // One width whatever it says ("OT 00:11", "PAUSED · TAP TO
             // PLAY"), so the scores either side never move.
-            .frame(width: 236)
-            .padding(.vertical, 6)
+            .frame(width: short ? 126 : 236)
+            .padding(.vertical, short ? 2 : 6)
             .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Color.primary.opacity(running ? 0.04 : 0.06)))
             .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .strokeBorder(running ? Color.clear : Color.orange.opacity(0.45), lineWidth: 1))
@@ -1328,7 +1339,7 @@ struct CourtClock: View {
                     .background(Capsule().fill(Color.accentColor))
                     .contentShape(Capsule())
                 }
-                .offset(x: -10, y: -11)
+                .offset(x: short ? 0 : -10, y: short ? 0 : -11)
                 .accessibilityLabel(period)
                 .accessibilityIdentifier("live.period")
             }
