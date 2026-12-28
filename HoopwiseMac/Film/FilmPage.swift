@@ -14,6 +14,8 @@ struct FilmPage: View {
     @State private var picked: [PhotosPickerItem] = []
     @State private var pickerShown = false
     @State private var importing = false
+    @State private var linkInPlace = false
+    @State private var linkError: String?
     @State private var addingPlayer = false
     @State private var renamingFilm: StudyFilm?
     @State private var deletingFilm: StudyFilm?
@@ -52,7 +54,8 @@ struct FilmPage: View {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
                     Button(tr("From Photos…", "从照片…")) { pickerShown = true }
-                    Button(tr("From Files…", "从文件…")) { importing = true }
+                    Button(tr("From Files…", "从文件…")) { linkInPlace = false; importing = true }
+                    linkButton
                 } label: { Label(tr("Import Film", "导入录像"), systemImage: "plus") }
                 .help(tr("Import a film from Photos or Files", "从照片或文件导入录像"))
                 .accessibilityIdentifier("film.import")
@@ -71,6 +74,10 @@ struct FilmPage: View {
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.movie], allowsMultipleSelection: true) { result in
             guard case .success(let urls) = result else { return }
+            if linkInPlace {
+                Task { await linkFiles(urls) }
+                return
+            }
             Task {
                 let scoped = urls.map { ($0, $0.startAccessingSecurityScopedResource()) }
                 let ids = await VaultFileImport.importIntoPhotos(urls)
@@ -78,6 +85,10 @@ struct FilmPage: View {
                 add(ids)
             }
         }
+        .alert(tr("Couldn’t link recording", "无法关联录像"), isPresented: Binding(
+            get: { linkError != nil }, set: { if !$0 { linkError = nil } })) {
+            Button(tr("OK", "好")) { linkError = nil }
+        } message: { Text(linkError ?? "") }
         .modifier(FilmRename(film: $renamingFilm))
         .task { await debugOpen() }
         .sheet(isPresented: $addingPlayer) { StudyPlayerForm(player: nil) { playerRaw = $0.uuidString } }
@@ -101,8 +112,8 @@ struct FilmPage: View {
                 undoManager?.setActionName(tr("Remove Film", "移除录像"))
             }
         } message: { _ in
-            Text(tr("Its clips go too; the footage stays in Photos, and clips already filed keep their place.",
-                    "它的片段一起移除；视频仍留在照片中，已归档的片段保留。"))
+            Text(tr("The original recording and clips already filed are kept. Other cuts are removed.",
+                    "原录像和已归档的片段会保留，其他片段将被移除。"))
         }
     }
 
@@ -227,6 +238,9 @@ struct FilmPage: View {
                     Button(tr("Import Film…", "导入录像…")) { pickerShown = true }
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("film.import.empty")
+                    linkButton
+                    Text(tr("Keep the original on your drive. Only cut clips sync through iCloud.",
+                            "原录像保留在硬盘上，只有剪出的片段会通过 iCloud 同步。")).foregroundStyle(.secondary)
                 }
             } else {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 210), spacing: 16, alignment: .top)], spacing: 16) {
@@ -337,6 +351,31 @@ struct FilmPage: View {
         openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id))
     }
 
+    private var linkButton: some View {
+        Button { linkInPlace = true; importing = true } label: {
+            Label(tr("Link in Place…", "关联原文件…"), systemImage: "externaldrive")
+        }
+        .help(tr("Use a recording directly from an external drive without copying it.",
+                 "直接使用外接硬盘上的录像，不复制原文件。"))
+        .accessibilityIdentifier("film.link")
+    }
+
+    private func linkFiles(_ urls: [URL]) async {
+        var failures: [String] = []
+        for url in urls {
+            do {
+                let filed = try await FilmFiles.link(url, sessionId: nil)
+                let film = StudyFilm(media: filed.media, title: url.deletingPathExtension().lastPathComponent,
+                                     duration: filed.duration)
+                data.addFilm(film)
+                if urls.count == 1 { openCut(film) }
+            } catch {
+                failures.append(url.lastPathComponent + " — " + error.localizedDescription)
+            }
+        }
+        if !failures.isEmpty { linkError = failures.joined(separator: "\n") }
+    }
+
     private func add(_ localIds: [String]) {
         guard !localIds.isEmpty else { return }
         let entries = PhotoVault.entries(localIds: localIds)
@@ -374,8 +413,19 @@ struct FilmTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             ZStack(alignment: .bottomTrailing) {
-                VaultThumb(entry: film.media, side: 210).frame(width: 210, height: 118).clipped()
-                    .clipShape(RoundedRectangle(cornerRadius: 8))
+                Group {
+                    if FilmFiles.linked(film.media) { FilmFileThumb(media: film.media, side: 210) }
+                    else { VaultThumb(entry: film.media, side: 210) }
+                }
+                .frame(width: 210, height: 118).clipped()
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .overlay(alignment: .topLeading) {
+                    if FilmFiles.hasLinkedSource(film.media) {
+                        Label(tr("Linked", "已关联"), systemImage: "externaldrive")
+                            .font(.caption).foregroundStyle(.white).padding(5)
+                            .background(.black.opacity(0.65), in: Capsule()).padding(5)
+                    }
+                }
                 if film.duration > 0 {
                     Text(FilmStudy.length(film.duration)).font(.caption2.weight(.semibold)).foregroundStyle(.white)
                         .padding(3).background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 3)).padding(5)

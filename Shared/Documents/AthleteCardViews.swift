@@ -63,20 +63,15 @@ private struct AthleteCardWords {
     }
 }
 
-/// The original card's colours (17 Nov 2026, Luther: "make improvements
-/// based on the card I had originally"): cream stock, a saddle-brown frame,
-/// the name in capitals over the court, the photo overlapping the header, a
-/// diamond, the member-since pill and the six-cell stats grid.
 private enum AthleteCardStyle {
     static let stock = AppTheme.cream
     static let frame = AppTheme.saddleBrown
     static let label = AppTheme.neutral600
     static let rule = Color.gray.opacity(0.3)
-    static let frameWidth: CGFloat = 5
 }
 
 struct AthleteCardFront: View {
-    static let headerHeight: CGFloat = 206
+    static let headerHeight: CGFloat = 209
     let card: AthleteCardFacts
     var edge: AthleteCardEdge = .screen
     private let w = AthleteCardWords()
@@ -91,26 +86,9 @@ struct AthleteCardFront: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            middle
-            HStack(spacing: 4) {
-                monthPill
-                if !card.rackEmblems.isEmpty {
-                    HStack(spacing: 4) {
-                        ForEach(card.rackEmblems.prefix(4)) { role in
-                            RackDisc(badge: role, size: 26)
-                        }
-                        if card.rackEmblems.count > 4 {
-                            Text("+\(card.rackEmblems.count - 4)")
-                                .font(.system(size: 12, weight: .bold, design: .rounded))
-                                .foregroundStyle(AthleteCardStyle.label)
-                                .frame(width: 26, height: 26)
-                                .background(.black.opacity(0.06), in: Circle())
-                        }
-                    }
-                    .fixedSize()
-                    .padding(.leading, 4)
-                }
-            }
+                .overlay(alignment: .bottom) { photo.offset(y: 44) }
+                .zIndex(1)
+            monthRow
             statsGrid
         }
         .frame(width: AthleteCardLayout.size.width, height: AthleteCardLayout.size.height, alignment: .top)
@@ -125,123 +103,72 @@ struct AthleteCardFront: View {
     private var headerBackground: some View {
         let bleed = edge.bleed
         return ZStack(alignment: .bottom) {
-            // A radial gradient from the photo (17 Nov 2026, Luther): clear
-            // at the photo, the PHOTO'S OWN BACKGROUND colour at the edges
-            // (else the program's), the court over it.
-            // The photo's centre sits on the header's bottom edge, mid-width;
-            // the gradient reaches the far corners.
-            RadialGradient(stops: [.init(color: headerColor.opacity(0), location: 0),
-                                   .init(color: headerColor.opacity(0), location: 0.2),
-                                   .init(color: headerColor, location: 1)],
-                           center: UnitPoint(x: 0.5, y: 1), startRadius: 0,
-                           endRadius: (pow(AthleteCardLayout.size.width / 2, 2) + pow(Self.headerHeight, 2)).squareRoot())
+            RadialGradient(colors: [headerColor.opacity(0.34), headerColor.opacity(0.84), headerColor],
+                           center: .bottom, startRadius: 8, endRadius: 255)
             CourtArtwork(style: .halfCourt)
                 .frame(width: AthleteCardLayout.size.width, height: Self.headerHeight)
                 .clipped()
-            // A light shade under the name so white type reads (none behind
-            // dark type on a pale background).
             if !headerIsLight {
-                VStack(spacing: 0) {
-                    Color.black.opacity(0.22).frame(height: bleed)
-                    LinearGradient(colors: [.black.opacity(0.22), .clear], startPoint: .top, endPoint: .center)
-                        .frame(height: Self.headerHeight)
-                }
+                LinearGradient(colors: [.black.opacity(0.22), .black.opacity(0.16), .clear],
+                               startPoint: .top, endPoint: .bottom)
             }
         }
         .frame(width: AthleteCardLayout.size.width + 2 * bleed, height: Self.headerHeight + bleed)
     }
 
-    // The court in the program's colour, the name over it, the number.
     private var header: some View {
-        ZStack(alignment: .top) {
-            VStack(spacing: 4) {
-                Text(card.name.uppercased())
-                    .font(.system(size: 24, weight: .heavy))
-                    .tracking(1)
-                    .foregroundStyle(headerInk)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.7)
-                if let second = card.secondName {
-                    Text(second)
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundStyle(headerInk.opacity(0.88))
-                        .lineLimit(1)
+        VStack(spacing: 0) {
+            HStack(spacing: 0) {
+                if let age = card.ageBadge {
+                    Text(age)
+                        .font(.system(size: 15, weight: .heavy))
+                        .frame(width: 46, height: 27)
+                        .overlay(Capsule().stroke(headerInk.opacity(0.75), lineWidth: 1))
+                }
+                Spacer()
+                if let grade = card.schoolGrade {
+                    Text(grade)
+                        .font(.system(size: 13, weight: .bold))
+                        .lineLimit(1).minimumScaleFactor(0.65)
+                        .frame(maxWidth: 66, alignment: .trailing)
                 }
             }
-            .padding(.horizontal, 66)
-            .padding(.top, 34)
-            // The month's number (1 Dec 2026, Luther: the card is shared once
-            // a month — 12 on December's). It was the jersey number, on the
-            // few cards that had one.
-            Text("\(card.monthNumber)")
-                .font(.system(size: 20, weight: .bold))
-                .foregroundStyle(headerInk)
-                .frame(width: 44, height: 44)
-                .overlay(Circle().stroke(headerInk, lineWidth: 2))
-                .frame(maxWidth: .infinity, alignment: .trailing)
-                .padding(.trailing, 18)
-                .padding(.top, 18)
+            .frame(height: 28)
+            VStack(spacing: 3) {
+                Text(card.name.uppercased())
+                    .font(.system(size: 24, weight: .heavy))
+                    .tracking(1).lineLimit(1).minimumScaleFactor(0.5)
+                if let second = card.secondName {
+                    Text(second).font(.system(size: 14, weight: .medium))
+                        .lineLimit(1).minimumScaleFactor(0.65)
+                        .opacity(0.94)
+                }
+            }
+            .frame(height: 57)
+            let badges = card.rackEmblems
+            if !badges.isEmpty {
+                HStack(spacing: 5) {
+                    ForEach(badges) { badge in
+                        let tier = card.badgeTiers[badge] ?? .bronze
+                        RackDisc(badge: badge, size: 24, tier: tier)
+                            .accessibilityLabel(badge.title(w.zh))
+                            .accessibilityValue(tier.title(w.zh))
+                    }
+                }
+                .opacity(0.83)
+                .padding(.top, 3)
+            }
         }
+        .foregroundStyle(headerInk)
+        .padding(.horizontal, 20)
+        .padding(.top, 18)
         .frame(width: AthleteCardLayout.size.width, height: Self.headerHeight, alignment: .top)
         .background(alignment: .bottom) { headerBackground }
     }
 
-    // The diamond | the photo over the header's edge | age, grade, height.
-    private var middle: some View {
-        ZStack(alignment: .top) {
-            photo.offset(y: -58)
-            HStack(alignment: .center, spacing: 0) {
-                diamond
-                    .frame(width: 96, alignment: .leading)
-                Spacer()
-                VStack(alignment: .trailing, spacing: 5) {
-                    // In Chinese the grade names itself ("二年级"), so no label.
-                    if let grade = card.schoolGrade { factRow(w.zh ? "" : "GRADE", grade) }
-                }
-                .frame(width: 96, alignment: .trailing)
-            }
-            .padding(.horizontal, 20)
-            .frame(maxHeight: .infinity)
-        }
-        .frame(height: 82)
-    }
-
-    @ViewBuilder
-    private var diamond: some View {
-        if let badge = card.ageBadge {
-            ZStack {
-                Rectangle()
-                    .fill(.white)
-                    .frame(width: 50, height: 50)
-                    .overlay(Rectangle().stroke(AthleteCardStyle.rule, lineWidth: 1))
-                    .rotationEffect(.degrees(45))
-                Text(badge)
-                    .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(.black)
-            }
-            .frame(width: 72, height: 72)
-        }
-    }
-
-    private func factRow(_ label: String, _ value: String) -> some View {
-        HStack(spacing: 6) {
-            if !label.isEmpty {
-                Text(label)
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(AthleteCardStyle.label)
-            }
-            Text(value)
-                .font(.system(size: 14, weight: .bold))
-                .foregroundStyle(.black)
-                .frame(minWidth: 30, alignment: .leading)
-                .lineLimit(1)
-        }
-    }
-
     @ViewBuilder
     private var photo: some View {
-        let size: CGFloat = 116
+        let size: CGFloat = 110
         Group {
             if let data = card.photo, let image = PlatformImage(data: data) {
                 Image(platformImage: image).resizable().scaledToFill()
@@ -252,8 +179,8 @@ struct AthleteCardFront: View {
         }
         .frame(width: size, height: size)
         .clipShape(Circle())
-        .overlay(Circle().stroke(AthleteCardStyle.frame, lineWidth: 3))
-        .background(Circle().fill(.white).frame(width: size + 8, height: size + 8))
+        .overlay(Circle().strokeBorder(.white, lineWidth: 3))
+        .shadow(color: .black.opacity(0.14), radius: 5, y: 3)
     }
 
     private var monogram: some View {
@@ -265,16 +192,16 @@ struct AthleteCardFront: View {
         }
     }
 
-    /// The card's month (17 Nov 2026, Luther: the month, not "SINCE 2026").
-    private var monthPill: some View {
+    private var monthRow: some View {
         Text(w.month(card.month).uppercased())
-            .font(.system(size: 12, weight: .bold))
-            .lineLimit(1).minimumScaleFactor(0.8)
-            .foregroundStyle(.white)
-            .padding(.horizontal, card.rackEmblems.isEmpty ? 20 : 12)
-            .padding(.vertical, 6)
-            .background(Capsule().fill(accent))
-            .frame(height: 44)
+            .font(.system(size: 14, weight: .bold))
+            .foregroundStyle(headerInk)
+            .lineLimit(1)
+            .padding(.horizontal, 18)
+            .frame(height: 31)
+            .background(headerColor, in: Capsule())
+            .padding(.top, 44)
+            .frame(height: 139)
     }
 
     // PPG APG RPG / STL BLK GAMES — averages over every game. A private
@@ -294,9 +221,9 @@ struct AthleteCardFront: View {
                 Rectangle().fill(AthleteCardStyle.rule).frame(height: 1).padding(.horizontal, -edge.bleed)
                 HStack(spacing: 0) {
                     statCell(percent(workout.all), w.zh ? "总命中率" : "FG%")
-                    lastRowDivider
+                    divider
                     statCell(workout.all.map { "\(Int($0.attempted.rounded()))" } ?? "—", w.zh ? "出手" : "SHOTS")
-                    lastRowDivider
+                    divider
                     statCell("\(workout.sessionsAttended)", w.zh ? "课时" : "SESSIONS")
                 }
             } else {
@@ -310,26 +237,18 @@ struct AthleteCardFront: View {
                 Rectangle().fill(AthleteCardStyle.rule).frame(height: 1).padding(.horizontal, -edge.bleed)
                 HStack(spacing: 0) {
                     statCell(average(.steals), w.zh ? "抢断" : "STL")
-                    lastRowDivider
+                    divider
                     statCell(average(.blocks), w.zh ? "盖帽" : "BLK")
-                    lastRowDivider
+                    divider
                     statCell("\(card.gamesPlayed)", w.zh ? "比赛" : "GAMES")
                 }
             }
         }
         .frame(maxHeight: .infinity)
-        .padding(.bottom, AthleteCardStyle.frameWidth)
     }
 
     private var divider: some View {
-        Rectangle().fill(AthleteCardStyle.rule).frame(width: 1)
-    }
-
-    /// The bottom row's dividers run to the card's foot — and off it, into
-    /// the bleed, for print.
-    private var lastRowDivider: some View {
-        Rectangle().fill(AthleteCardStyle.rule).frame(width: 1)
-            .padding(.bottom, -(edge.bleed + AthleteCardStyle.frameWidth))
+        Rectangle().fill(AthleteCardStyle.rule).frame(width: 0.65, height: 50)
     }
 
     private func percent(_ value: ShotZoneValue?) -> String {

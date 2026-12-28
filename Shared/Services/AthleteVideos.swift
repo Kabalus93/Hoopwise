@@ -29,7 +29,7 @@ nonisolated enum AthleteVideoType: CaseIterable, Hashable {
 private struct AthleteVideo: Identifiable {
     enum Source {
         case photos(VaultPhoto, PHAsset)
-        case play(GamePlay, StudyFilm, UUID)
+        case play(GamePlay, StudyFilm, UUID?)
     }
     let id: UUID
     let source: Source
@@ -56,6 +56,7 @@ struct AthleteVideoLibrary {
         let zh = LocalizationManager.shared.currentLanguage == .chinese
         var copies: [VaultPhoto] = []
         let groups = Dictionary(grouping: data.studyFilms, by: { $0.game?.sessionId })
+        var included = Set<UUID>()
         for (key, group) in groups {
             guard let session = key else { continue }
             let films = GameAngles.films(group, session: session)
@@ -71,6 +72,7 @@ struct AthleteVideoLibrary {
             for play in plays {
                 let cut = play.chosen.cut
                 guard let film = films.first(where: { $0.id == play.chosen.filmId }) else { continue }
+                included.formUnion(play.angles.map { $0.cut.id })
                 copies += play.angles.flatMap { angle in
                     angle.cut.tags.filter { $0.kind == .athlete && $0.uuid == student.id }.compactMap(\.copy)
                 }
@@ -78,6 +80,20 @@ struct AthleteVideoLibrary {
                     title: index.title(cut, chinese: zh, name: data.shortName),
                     date: play.time, duration: cut.length, kinds: index.kinds(play, player: student.id),
                     gameID: gameIDs[cut.event ?? play.key]))
+            }
+        }
+        // Standalone Film Desk cuts have athlete tags but no scored game or Photos copy.
+        for film in data.studyFilms where FilmFiles.hasLinkedSource(film.media) {
+            let start = film.game?.effectiveStart ?? film.media.takenAt ?? film.createdAt
+            for cut in film.cuts where cut.review == nil && !included.contains(cut.id) {
+                guard let tag = cut.tags.first(where: { $0.kind == .athlete && $0.uuid == student.id }) else { continue }
+                if let copy = tag.copy { copies.append(copy) }
+                let angle = GamePlay.Angle(filmId: film.id, cut: cut, angle: film.game?.cameraAngle ?? GameCameraAngle(mount: .handheld),
+                                           from: start.addingTimeInterval(cut.start), to: start.addingTimeInterval(cut.end))
+                let play = GamePlay(key: cut.id.uuidString, angles: [angle])
+                items.append(AthleteVideo(id: cut.id, source: .play(play, film, nil),
+                                          title: cut.trimmedName ?? film.title, date: angle.from,
+                                          duration: cut.length, kinds: [], gameID: nil))
             }
         }
         for (entry, asset) in resolved where asset.mediaType == .video {
@@ -102,7 +118,7 @@ struct AthleteVideos: View {
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
     #else
-    @State private var playing: AthleteVideo?
+    @State private var playing: HighlightSelection?
     @State private var exportReel: StudyReel?
     @State private var question: MediaRemoveQuestion?
     #endif
@@ -168,10 +184,8 @@ struct AthleteVideos: View {
         .sheet(item: $posting) { item in AthleteVideoPost(student: student, item: item).environmentObject(data) }
         #else
         .fullScreenCover(item: $posting) { item in AthleteVideoPost(student: student, item: item).environmentObject(data) }
-        .sheet(item: $playing) { item in
-            if case let .play(play, _, session) = item.source {
-                GameClipSheet(play: play, films: data.gameAngles(ofSession: session)).environmentObject(data)
-            }
+        .sheet(item: $playing) { selection in
+            GameClipSheet(selection: selection).environmentObject(data)
         }
         .sheet(item: $exportReel) { reel in ReelExportSheet(reelId: reel.id).environmentObject(data) }
         .mediaRemoveDialog($question, dataManager: data)
@@ -187,7 +201,13 @@ struct AthleteVideos: View {
                     #if os(macOS)
                     openWindow(id: FilmWindow.id, value: FilmWindowTarget(film: film.id, cut: play.chosen.cut.id))
                     #else
-                    playing = item
+                    let highlights = library.items.compactMap { video -> GamePlay? in
+                        guard filter.matches(video.kinds), case let .play(play, _, _) = video.source else { return nil }
+                        return play
+                    }
+                    if let index = highlights.firstIndex(where: { $0.chosen.cut.id == item.id }) {
+                        playing = HighlightSelection(items: highlights, index: index)
+                    }
                     #endif
                 }
             } label: {
@@ -210,7 +230,7 @@ struct AthleteVideos: View {
             .buttonStyle(.plain)
             #if os(iOS)
             .contextMenu {
-                if case let .play(play, _, session) = item.source {
+                if case let .play(play, _, session?) = item.source {
                     Button(role: .destructive) {
                         question = MediaRemoveQuestion(picks: [.highlight(session: session, key: play.key)],
                                                        from: zh ? "比赛录像" : "the game film")

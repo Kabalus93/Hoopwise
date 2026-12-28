@@ -2,10 +2,11 @@ import SwiftUI
 
 struct BadgeDetail: View {
     let badge: RackBadge
-    let unlocked: Bool
+    let tier: BadgeTier?
+    private var unlocked: Bool { tier != nil }
     let stamp: BadgeStamp?
     let partner: String?
-    let progress: Double?
+    let progress: [String: Double]
     let zh: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var rest = 0.0
@@ -22,8 +23,8 @@ struct BadgeDetail: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                Text(badge.group.title(zh).uppercased())
-                    .font(.caption.bold()).tracking(1.4).foregroundStyle(.secondary)
+                Text((tier?.title(zh) ?? (zh ? "未解锁" : "Locked")).uppercased())
+                    .font(.caption.bold()).tracking(1.4).foregroundStyle(tier?.metal ?? .secondary)
                 coin
                     .frame(maxWidth: 275)
                     .padding(.vertical, 6)
@@ -55,17 +56,13 @@ struct BadgeDetail: View {
                         .font(.headline)
                 }
                 VStack(spacing: 10) {
-                    Label(unlocked ? (zh ? "已获得" : "Earned") : (zh ? "解锁条件" : "How to earn it"),
-                          systemImage: unlocked ? "checkmark.seal.fill" : "lock.fill")
-                        .foregroundStyle(unlocked ? badge.metal : .secondary)
-                        .font(.headline)
-                    Text(badge.target(zh))
-                    if let progress, !unlocked {
-                        ProgressView(value: min(1, max(0, progress))).tint(.orange)
+                    ForEach(BadgeTier.allCases, id: \.self) { level in
+                        milestoneRow(level)
+                        if level != .legendary { Divider() }
                     }
                     if let role = badge.role, role != .allRounder {
-                        Text(zh ? "达到目标的 75% 且在至少三人的班级中独占第一也能解锁。比赛数据至少需三场已结束的比赛。"
-                                : "You can also reach 75% of the target and lead at least two classmates outright. Game stats count after three completed games.")
+                        Text(zh ? "青铜徽章也可通过达到目标的 75% 且在至少三人的班级中独占第一解锁。比赛数据至少需三场已结束的比赛。"
+                                : "For Bronze, you can also reach 75% of the target and lead at least two classmates outright. Game stats count after three completed games.")
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
@@ -77,7 +74,7 @@ struct BadgeDetail: View {
             .padding(22)
             .frame(maxWidth: .infinity)
         }
-        .background(RadialGradient(colors: [badge.metal.opacity(0.12), .clear],
+        .background(RadialGradient(colors: [(tier?.metal ?? .gray).opacity(0.12), .clear],
                                    center: UnitPoint(x: 0.5, y: 0.27), startRadius: 20, endRadius: 310)
             .background(Color(white: 0.09)))
         .navigationTitle(badge.title(zh))
@@ -91,16 +88,41 @@ struct BadgeDetail: View {
         }
     }
 
+    private func milestoneRow(_ level: BadgeTier) -> some View {
+        let current = tier?.rawValue ?? -1
+        let earned = level.rawValue <= current
+        let next = level.rawValue == current + 1
+        return HStack(alignment: .top, spacing: 12) {
+            Image(systemName: earned ? "checkmark.seal.fill" : next ? "scope" : "lock.fill")
+                .foregroundStyle(level.metal).frame(width: 22)
+            VStack(alignment: .leading, spacing: 4) {
+                HStack {
+                    Text(level.title(zh)).foregroundStyle(level.metal)
+                    Spacer()
+                    if next { Text(zh ? "下一目标" : "Next").foregroundStyle(.secondary) }
+                }
+                .font(.subheadline.bold())
+                Text(badge.milestone(level, zh)).font(.subheadline)
+                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                if next {
+                    ProgressView(value: progress[level.key(badge)] ?? 0)
+                        .tint(level.metal).padding(.top, 4)
+                }
+            }
+        }
+        .padding(.vertical, 4)
+    }
+
     private var coin: some View {
         GeometryReader { proxy in
             let size = proxy.size.width
             let degrees = reduceMotion ? rest : rest + drag + (ready ? 0 : -66)
-            BadgeCoin(badge: badge, size: size, unlocked: unlocked, date: date, zh: zh, angle: degrees)
+            BadgeCoin(badge: badge, size: size, tier: tier, date: date, zh: zh, angle: degrees)
                 .shadow(color: .black.opacity(0.45), radius: 16, y: 12)
                 .overlay {
                     if unlocked && !reduceMotion {
                         // The rim catches the light just as a turn settles.
-                        MedalGlint(trigger: feedback, tint: badge.metal)
+                        MedalGlint(trigger: feedback, tint: (tier?.metal ?? .gray))
                             .allowsHitTesting(false).accessibilityHidden(true)
                     }
                 }
@@ -141,7 +163,8 @@ struct BadgeDetail: View {
 struct BadgeCoin: View, Animatable {
     let badge: RackBadge
     let size: CGFloat
-    let unlocked: Bool
+    let tier: BadgeTier?
+    private var unlocked: Bool { tier != nil }
     let date: String
     let zh: Bool
     var angle: Double
@@ -154,7 +177,7 @@ struct BadgeCoin: View, Animatable {
         let radians = angle * .pi / 180
         let reverse = cos(radians) < 0
         let shift = sin(radians)
-        let tint = unlocked ? badge.metal : Color(white: 0.62)
+        let tint = tier?.metal ?? Color(white: 0.62)
         ZStack {
             Capsule()
                 .fill(LinearGradient(colors: [.gray, tint, .gray, .black], startPoint: .top, endPoint: .bottom))
@@ -172,7 +195,7 @@ struct BadgeCoin: View, Animatable {
                 if reverse {
                     reverseFace
                 } else {
-                    BadgeGlyph(badge: badge).padding(size * (badge.artName == nil ? 0.25 : 0.135))
+                    BadgeGlyph(badge: badge).padding(size * 0.135)
                 }
                 LinearGradient(colors: [.clear, .white.opacity(0.55), .clear],
                                startPoint: .leading, endPoint: .trailing)

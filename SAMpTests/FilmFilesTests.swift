@@ -119,4 +119,45 @@ final class FilmFilesTests: XCTestCase {
         XCTAssertNil(loaded)
         XCTAssertTrue(footage.missing.contains(film.id))
     }
+
+    private func linkedMedia() -> VaultPhoto {
+        let id = UUID()
+        let marker = "external:" + id.uuidString
+        return VaultPhoto(id: id, localId: FilmFiles.idPrefix + marker, addedAt: Date(), file: marker)
+    }
+
+    func testUnlinkedMacKeepsTheFilmAndClipIdentity() async throws {
+        let media = linkedMedia()
+        let cut = FilmCut(start: 10, end: 14)
+        let film = StudyFilm(media: media, title: "Archived game", duration: 90, cuts: [cut])
+        let caption = try XCTUnwrap(FilmStudy.caption(film))
+        XCTAssertFalse(caption.contains("/Volumes/"))
+        let restored = try XCTUnwrap(FilmStudy.decode(caption: caption))
+        XCTAssertTrue(FilmFiles.linked(restored.media))
+        XCTAssertNil(FilmFiles.url(for: restored.media))
+        XCTAssertNil(FilmFiles.localAsset(restored.media))
+        guard case .failure(let issue) = await FilmFiles.load(restored.media, progress: { _ in }) else {
+            return XCTFail("An absent bookmark must not resolve through Photos or iCloud Drive")
+        }
+        XCTAssertTrue(issue.notHere)
+        XCTAssertFalse(issue.inCloud)
+        XCTAssertEqual(FilmPreviews.url(cut.clip(of: film)), FilmPreviews.url(cut.clip(of: restored)))
+        XCTAssertTrue(ClipRetirement.valid(try XCTUnwrap(FilmPreviews.url(cut.clip(of: restored))).lastPathComponent))
+    }
+
+    func testStandaloneLinkedCutIsAvailableToTheTaggedAthleteWithoutPhotos() {
+        let data = SwiftDataManager.inMemoryForTesting()
+        let player = Student(name: "Guard")
+        let other = Student(name: "Wing")
+        let film = StudyFilm(media: linkedMedia(), title: "Game", duration: 300)
+        data.addFilm(film)
+        defer { data.deleteFilm(film.id) }
+        let tag = FilmTag(kind: .athlete, ref: player.id.uuidString, label: player.name)
+        let cut = FilmCut(name: "Closeout", start: 15, end: 18, tags: [tag])
+        data.saveCut(cut, in: film.id)
+        XCTAssertFalse(AthleteVideoLibrary(student: player, data: data, resolved: []).isEmpty)
+        XCTAssertTrue(AthleteVideoLibrary(student: other, data: data, resolved: []).isEmpty)
+        XCTAssertNil(data.studyFilm(film.id)?.cut(cut.id)?.tags.first?.copy)
+        XCTAssertNotNil(FilmPreviews.references(data)[FilmPreviews.url(media: film.media, start: 15, end: 18)])
+    }
 }

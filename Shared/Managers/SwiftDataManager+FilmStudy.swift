@@ -99,6 +99,8 @@ extension SwiftDataManager {
         let clip = saved.clip(of: updated)
         for tag in change.removed where tag.isLinked { unfile(cut: cut.id, from: tag) }
         for tag in saved.tags where tag.isLinked { file(clip, previousName: previousName, to: tag) }
+        // Linked cuts are indexed directly in AthleteVideoLibrary and synced by FilmPreviews.
+        guard !FilmFiles.hasLinkedSource(updated.media) else { return }
         for tag in saved.tags where tag.kind == .athlete && tag.copy == nil {
             makeCopy(of: saved, film: updated, for: tag)
         }

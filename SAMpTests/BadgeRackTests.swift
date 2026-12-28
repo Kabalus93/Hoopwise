@@ -28,6 +28,7 @@ final class BadgeRackTests: XCTestCase {
         XCTAssertEqual(rack.earned, [.pointGuard, .defender])
         XCTAssertEqual(Set(rack.collection), [.pointGuard, .defender, .vision, .footwork])
         XCTAssertNil(rack.stamps["pointGuard"])
+        XCTAssertEqual(rack.tier(for: .pointGuard), .bronze)
         XCTAssertFalse(rack.has(.allRounder))
         skills.badgeStamps = rack.stamps
         skills.setRating(2, for: .footwork)
@@ -38,48 +39,18 @@ final class BadgeRackTests: XCTestCase {
         let complete = try shelf([], skills)
         XCTAssertTrue(complete.has(.playmaker))
         XCTAssertTrue(complete.has(.allRounder))
-        XCTAssertEqual(RackBadge.allCases.count, 23)
+        XCTAssertEqual(RackBadge.allCases.count, 11)
+        XCTAssertEqual(BadgeGroup.allCases, [.core, .specialty])
+        XCTAssertEqual(Set(RackBadge.allCases.map(\.artName)).count, 11)
         XCTAssertEqual(RackBadge.allCases.compactMap(\.role), PlayerArchetype.allCases)
         for badge in RackBadge.allCases {
             for chinese in [false,true] {
                 XCTAssertFalse(badge.title(chinese).isEmpty)
-                XCTAssertFalse(badge.target(chinese).isEmpty)
+                for level in BadgeTier.allCases {
+                    XCTAssertFalse(badge.milestone(level, chinese).isEmpty)
+                }
             }
         }
-    }
-
-    private func drill(_ type: ShootingDrill, _ made: [Int?], shots: Int = 10) -> ShootingRun {
-        ShootingRun(setup: .init(drill: type, mode: .attempts, shots: shots),
-                    entries: [.init(studentId: id, makes: made)])
-    }
-
-    func testFirstDatePoolingAndShootingMilestones() throws {
-        var workouts = (0..<7).map { n in
-            var s = session(n)
-            s.curriculum.shooting = [drill(.freeThrows, [n < 3 ? 4 : 5])]
-            return s
-        }
-        var layups = drill(.layups, [8,9])
-        layups.more = [layups.entries]
-        workouts[0].curriculum.shooting += [layups, drill(.twos,[2,2,2,2,2], shots: 5),
-                                            drill(.shotChart, Array(repeating: 2, count: 10))]
-        let first = try shelf([workouts[0], workouts[0]])
-        XCTAssertTrue(first.has(.bothHands))
-        XCTAssertFalse(first.has(.noWeakSide))
-        XCTAssertTrue(first.has(.everyAngle))
-        XCTAssertTrue(first.has(.zoneSweep))
-        workouts[3].curriculum.shooting.append(drill(.layups, [8,8]))
-        let full = try shelf(Array(workouts.reversed()))
-        XCTAssertEqual(full.stamps["noWeakSide"]?.sessionID, workouts[3].id)
-        XCTAssertEqual(full.stamps["turningTheCorner"]?.date, workouts[5].startTime)
-        XCTAssertEqual(full.stamps["showingUp"]?.date, workouts[4].startTime)
-        workouts[1].programId = UUID()
-        workouts[2].actualAttendeeIds = []
-        workouts[3].curriculum.shooting = [drill(.layups, [8,nil])]
-        let incomplete = try shelf(Array(workouts.prefix(6)))
-        XCTAssertFalse(incomplete.has(.turningTheCorner))
-        XCTAssertFalse(incomplete.has(.showingUp))
-        XCTAssertFalse(incomplete.has(.noWeakSide))
     }
 
     func testChemistryIsReciprocalAndRequiresTwoCompletedGames() throws {
@@ -95,7 +66,7 @@ final class BadgeRackTests: XCTestCase {
         b.baskets = [strokes[0]]
         s.games = [a,b]
         let one = try shelf([s])
-        XCTAssertTrue(one.has(.firstConnection))
+        XCTAssertTrue(one.collection.isEmpty)
         XCTAssertFalse(one.has(.chemistry))
         b.status = .completed
         s.games = [a,b]
@@ -107,47 +78,33 @@ final class BadgeRackTests: XCTestCase {
         XCTAssertEqual(both[mate]?["chemistry"]?.gameID, b.id)
     }
 
-    func testGameEvidenceAndMissingData() throws {
-        let mates = [UUID(),UUID(),UUID()]
-        var team = GameTeam(name: "Black", colorHex: "#000000", playerIds: [id] + mates + [UUID()])
-        team.starters = 4
+    func testOnlyActiveBadgesAppearAndPickpocketNeedsACompletedGame() throws {
+        var skills = SkillsEvaluation()
+        skills.badgeStamps["retired"] = BadgeStamp(date: day)
         var s = session()
-        var g = SessionGame(sessionId: s.id, teams: [team], status: .completed)
-        g.playerStats = [.init(playerId: id, gameId: g.id, teamId: team.id, points: 8, rebounds: 3,
-                               assists: 5, steals: 3, blocks: 1)]
-        g.baskets = mates.map { GameBasket(scorerId: $0, assisterId: id, points: 2, teamId: team.id) }
-        g.baskets.append(.init(scorerId: id, points: 2, teamId: team.id))
-        s.games = [g]
-        let bare = try shelf([s])
-        XCTAssertFalse(bare.has(.cleanSheet))
-        XCTAssertFalse(bare.has(.secondChances))
-        XCTAssertFalse(bare.has(.fourForFour))
-        XCTAssertTrue(bare.has(.everyoneEats))
-        XCTAssertTrue(bare.has(.acrossTheBoard))
-        XCTAssertTrue(bare.has(.pickpocket))
-        var other = SessionPlayerStats(playerId: mates[0], gameId: g.id, teamId: team.id)
-        other.turnovers = 1
-        g.playerStats.append(other)
-        g.periods = GamePeriods(mode: .time)
-        var events: [GameStatAction] = []
-        for q in 1...4 {
-            var shot = GameStatAction(playerId: id, teamId: team.id, kind: .points(2))
-            var pass = GameStatAction(playerId: mates[0], teamId: team.id, kind: .points(2), assistId: id)
-            shot.period = q
-            pass.period = q
-            events += [shot, pass, .init(playerId: id, teamId: team.id, kind: .miss),
-                       .init(playerId: id, teamId: team.id, kind: .rebound)]
-        }
-        g.events = events
-        g.teams[0].starters = 5
-        s.games = [g]
-        let complete = try shelf([s])
-        XCTAssertTrue(complete.has(.cleanSheet))
-        XCTAssertTrue(complete.has(.secondChances))
-        XCTAssertTrue(complete.has(.fourForFour))
-        XCTAssertFalse(complete.has(.everyoneEats))
-        s.games[0].status = .inProgress
-        XCTAssertTrue(try shelf([s]).collection.isEmpty)
+        var game = SessionGame(sessionId: s.id, status: .inProgress)
+        game.playerStats = [.init(playerId: id, gameId: game.id, teamId: UUID(), steals: 3)]
+        s.games = [game]
+        XCTAssertTrue(try shelf([s], skills).collection.isEmpty)
+        s.games[0].status = .completed
+        let rack = try shelf([s], skills)
+        XCTAssertEqual(rack.collection, [.pickpocket])
+        XCTAssertEqual(rack.stamps["pickpocket"]?.gameID, game.id)
+    }
+
+    func testCardOrdersAcrossRolesAndSpecialtiesWithoutLosingEarlierAwards() {
+        let data = SwiftDataManager.inMemoryForTesting()
+        var card = data.athleteCard(for: student)
+        card.emblems = PlayerArchetype.allCases
+        card.achievements = [.footwork, .vision, .pickpocket, .chemistry]
+        card.awardDates = ["vision": day, "shooter": day.addingTimeInterval(1),
+                           "chemistry": day.addingTimeInterval(2), "defender": day.addingTimeInterval(3)]
+        XCTAssertEqual(Array(card.rackEmblems.prefix(4)), [.defender, .chemistry, .shooter, .vision])
+        XCTAssertEqual(Array(card.rackEmblems.dropFirst(4)), [.pointGuard, .playmaker, .finisher,
+                                                               .rebounder, .allRounder, .footwork, .pickpocket])
+        card.emblems = []
+        card.achievements = []
+        XCTAssertTrue(card.rackEmblems.isEmpty)
     }
 
     func testStaleEvaluationCannotEraseAwardAndCardsIncludeExtras() throws {
@@ -163,5 +120,81 @@ final class BadgeRackTests: XCTestCase {
         XCTAssertEqual(data.badgeShelves[id]?.stamps["footwork"], first)
         XCTAssertTrue(data.athleteCard(for: student, shared: true).rackEmblems.contains(.footwork))
         XCTAssertNil(data.badges[id])
+    }
+
+    func testRatingMilestonesRequireAttendanceAndPersistAfterRegression() throws {
+        var skills = SkillsEvaluation()
+        for axis in [DrillAttribute.footwork, .gameIQ, .ballHandling] { skills.setRating(10, for: axis) }
+        let sessions = (0..<100).map { session(-$0) }
+        for (count, expected) in [(0, BadgeTier.bronze), (9, .bronze), (10, .silver), (29, .silver),
+                                  (30, .gold), (99, .gold), (100, .legendary)] {
+            let rack = try shelf(Array(sessions.prefix(count)) + Array(sessions.prefix(count)), skills)
+            for badge in [RackBadge.footwork, .vision, .pointGuard] {
+                XCTAssertEqual(rack.tier(for: badge), expected)
+            }
+        }
+        skills.setRating(9, for: .footwork)
+        let gold = try shelf(sessions, skills)
+        XCTAssertEqual(gold.tier(for: .footwork), .gold)
+        skills.badgeStamps = gold.stamps
+        skills.setRating(1, for: .footwork)
+        let saved = try JSONDecoder().decode(SkillsEvaluation.self, from: JSONEncoder().encode(skills))
+        XCTAssertEqual(try shelf([], saved).tier(for: .footwork), .gold)
+    }
+
+    func testGameMilestonesCountDistinctQualifyingGames() throws {
+        var s = session()
+        let mate = UUID(), team = UUID()
+        for n in 1...50 {
+            var game = SessionGame(sessionId: s.id, status: .completed)
+            game.playerStats = [.init(playerId: id, gameId: game.id, teamId: team, steals: 3)]
+            for _ in 0..<2 {
+                game.baskets.append(GameBasket(scorerId: mate, assisterId: id, points: 2, teamId: team))
+                game.baskets.append(GameBasket(scorerId: id, assisterId: mate, points: 2, teamId: team))
+            }
+            s.games.append(game)
+            if [4, 5, 14, 15, 49, 50].contains(n) {
+                let rack = try shelf([s, s])
+                let expected: BadgeTier = n < 5 ? .bronze : n < 15 ? .silver : n < 50 ? .gold : .legendary
+                for badge in [RackBadge.pickpocket, .defender, .chemistry] {
+                    XCTAssertEqual(rack.tier(for: badge), expected)
+                }
+                XCTAssertEqual(rack.stamps["pickpocket"]?.gameID, s.games.first?.id)
+            }
+        }
+    }
+
+    func testAllRounderNeedsSixLegendaryRoles() throws {
+        var skills = SkillsEvaluation()
+        let roles = PlayerArchetype.allCases.filter { $0 != .allRounder }
+        skills.earnedBadges = Set(roles)
+        for (index, role) in roles.enumerated() {
+            let badge = try XCTUnwrap(RackBadge(rawValue: role.rawValue))
+            for level in BadgeTier.allCases { skills.badgeStamps[level.key(badge)] = BadgeStamp(date: day) }
+            let expected: BadgeTier = index < 3 ? .bronze : index == 3 ? .silver : index == 4 ? .gold : .legendary
+            XCTAssertEqual(try shelf([], skills).tier(for: .allRounder), expected)
+        }
+    }
+
+    func testQualifyingGameBoundaries() {
+        var line = GameLedger.Line(playerId: id, teamId: UUID(), gameId: UUID(), sessionId: UUID(),
+                                   programId: program, date: day)
+        line.attempts = 4
+        line.made = 4
+        XCTAssertFalse(RackBadge.shooter.qualifies(line))
+        line.attempts = 20
+        line.made = 10
+        line.assists = 2
+        line.baskets = 3.5
+        line.rebounds = 3
+        line.blocks = 1
+        let badges: [RackBadge] = [.shooter, .playmaker, .finisher, .rebounder, .defender]
+        for badge in badges { XCTAssertFalse(badge.qualifies(line)) }
+        line.made = 11
+        line.assists = 3
+        line.baskets = 4
+        line.rebounds = 4
+        line.steals = 1
+        for badge in badges { XCTAssertTrue(badge.qualifies(line)) }
     }
 }

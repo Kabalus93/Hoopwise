@@ -61,7 +61,7 @@ nonisolated enum FilmFiles {
 
     /// The file's URL on this device: iCloud Drive first, then local storage.
     static func url(for media: VaultPhoto) -> URL? {
-        guard let path = media.file else { return nil }
+        guard let path = media.file, !path.hasPrefix("external:") else { return nil }
         if let cloud = cloudRoot() {
             let url = cloud.appendingPathComponent(path)
             if FileManager.default.fileExists(atPath: url.path) || isUbiquitous(url) { return url }
@@ -84,9 +84,10 @@ nonisolated enum FilmFiles {
     }
 
     enum FileError: LocalizedError {
-        case unreadable, notAVideo
+        case unreadable, notAVideo, durationMismatch
         var errorDescription: String? {
             switch self {
+            case .durationMismatch: "Choose the original recording. The duration does not match."
             case .unreadable: "The file could not be read"
             case .notAVideo: "That file isn't a video"
             }
@@ -188,6 +189,11 @@ nonisolated enum FilmFiles {
     @MainActor
     private static func loadFile(_ media: VaultPhoto,
                                  progress: @escaping @Sendable (Double) -> Void) async -> Result<AVAsset, VideoPost.LoadProblem> {
+        if linked(media) {
+            if let asset = await Task.detached(operation: { localAsset(media) }).value { return .success(asset) }
+            return .failure(VideoPost.LoadProblem(message: "Connect the external drive on your Mac or relink the recording.",
+                                                  inCloud: false, cancelled: false, notHere: true))
+        }
         guard let url = await Task.detached(operation: { url(for: media) }).value else {
             return .failure(VideoPost.LoadProblem(message: "Not in iCloud Drive › Hoopsidian on this device",
                                                   inCloud: true, cancelled: false, notHere: true))
@@ -231,8 +237,11 @@ nonisolated enum FilmFiles {
     /// never pulls a whole game down from iCloud).
     static func thumbnail(_ media: VaultPhoto, side: CGFloat, local: URL? = nil) async -> CGImage? {
         await Task.detached(priority: .utility) { () -> CGImage? in
-            guard let url = local ?? url(for: media), isDownloaded(url) else { return nil }
-            let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+            let asset: AVURLAsset
+            if let local, isDownloaded(local) { asset = AVURLAsset(url: local) }
+            else if local == nil, let original = localAsset(media) { asset = original }
+            else { return nil }
+            let generator = AVAssetImageGenerator(asset: asset)
             generator.appliesPreferredTrackTransform = true
             generator.maximumSize = CGSize(width: side * 2, height: side * 2)
             return try? await generator.image(at: local == nil ? CMTime(seconds: 1, preferredTimescale: 600) : .zero).image
@@ -318,6 +327,9 @@ extension FilmFiles {
         var audio: AVMutableCompositionTrack?
         var size: CGSize?
         var cursor = CMTime.zero
+        #if os(macOS)
+        var linkedSources: [AVAsset] = []
+        #endif
         for (index, part) in parts.enumerated() {
             try Task.checkCancellation()
             guard part.media.parts == nil, part.duration.isFinite, part.duration > 0 else { throw FileError.unreadable }
@@ -330,6 +342,9 @@ extension FilmFiles {
                 guard case .success(let loaded) = result else { throw FileError.unreadable }
                 asset = loaded
             }
+            #if os(macOS)
+            if linked(part.media) { linkedSources.append(asset) }
+            #endif
             guard let source = try await asset.loadTracks(withMediaType: .video).first else { throw FileError.notAVideo }
             let transform = try await source.load(.preferredTransform)
             let dimensions = try await source.load(.naturalSize)
@@ -354,6 +369,9 @@ extension FilmFiles {
             cursor = cursor + length
             progress(Double(index + 1) / Double(parts.count))
         }
+        #if os(macOS)
+        retainAccess(from: linkedSources, on: composition)
+        #endif
         return composition
     }
 
@@ -642,6 +660,7 @@ enum FilmPreviews {
                   case .success(let av) = await FilmFiles.load(media, progress: progress) else { return nil }
             asset = av
         }
+        defer { withExtendedLifetime(asset) {} }
         let fm = FileManager.default
         let duration = cut.end - cut.start
         // Passthrough preserves the recorded samples, including HDR and audio.
@@ -674,4 +693,105 @@ enum FilmPreviews {
             return nil
         }
     }
+}
+
+// Synced film metadata contains only an opaque identifier. A Mac grants access
+// to the original independently. Never interpret the marker as a relative path.
+nonisolated extension FilmFiles {
+    static func linked(_ media: VaultPhoto) -> Bool {
+        media.file == "external:\(media.id.uuidString)"
+    }
+
+    static func hasLinkedSource(_ media: VaultPhoto) -> Bool {
+        linked(media) || media.parts?.contains(where: { linked($0.media) }) == true
+    }
+
+    static func localAsset(_ media: VaultPhoto) -> AVURLAsset? {
+        #if os(macOS)
+        if linked(media) { return linkedAsset(media) }
+        #endif
+        guard let url = url(for: media), isDownloaded(url) else { return nil }
+        return AVURLAsset(url: url)
+    }
+
+    #if os(macOS)
+    private static func bookmarkKey(_ id: UUID) -> String { "film.external.v1." + id.uuidString }
+
+    private static func bookmark(_ url: URL) throws -> Data {
+        try url.bookmarkData(options: [.withSecurityScope, .securityScopeAllowOnlyReadAccess],
+                             includingResourceValuesForKeys: nil, relativeTo: nil)
+    }
+
+    /// Replacing a bookmark leaves all film, angle, cut and iCloud clip IDs intact.
+    static func link(_ picked: URL, sessionId: UUID?, replacing: VaultPhoto? = nil,
+                     expectedDuration: Double? = nil) async throws -> Filed {
+        let scoped = picked.startAccessingSecurityScopedResource()
+        defer { if scoped { picked.stopAccessingSecurityScopedResource() } }
+        guard picked.isFileURL else { throw FileError.unreadable }
+        let asset = AVURLAsset(url: picked)
+        guard let duration = try? await asset.load(.duration).seconds, duration.isFinite, duration > 0,
+              let tracks = try? await asset.loadTracks(withMediaType: .video), !tracks.isEmpty else {
+            throw FileError.notAVideo
+        }
+        if let expectedDuration, expectedDuration > 0, abs(duration - expectedDuration) > 0.25 {
+            throw FileError.durationMismatch
+        }
+        let shot = await shotDate(asset, url: picked)
+        let id = replacing?.id ?? UUID()
+        let marker = "external:" + id.uuidString
+        let media = replacing ?? VaultPhoto(id: id, localId: idPrefix + marker, addedAt: Date(),
+                                            takenAt: shot, sessionId: sessionId, file: marker)
+        guard linked(media) else { throw FileError.unreadable }
+        let bytes = try bookmark(picked)
+        // Check that the bookmark can actually be reopened before replacing a working link.
+        guard resolve(bytes) != nil else { throw FileError.unreadable }
+        try Task.checkCancellation()
+        lock.withLock { UserDefaults.standard.set(bytes, forKey: bookmarkKey(id)) }
+        return Filed(media: media, duration: duration, shot: shot, inCloud: false)
+    }
+
+    /// AVFoundation reads lazily, including after the picker or desk has closed.
+    /// Each open has its own balanced lease, retained for the asset's lifetime.
+    private final class Access {
+        let url: URL
+        init?(_ url: URL) {
+            guard url.startAccessingSecurityScopedResource() else { return nil }
+            self.url = url
+        }
+        deinit { url.stopAccessingSecurityScopedResource() }
+    }
+
+    private static func resolve(_ bytes: Data) -> (access: Access, stale: Bool)? {
+        var stale = false
+        guard let url = try? URL(resolvingBookmarkData: bytes,
+                                 options: [.withSecurityScope, .withoutUI, .withoutMounting],
+                                 relativeTo: nil, bookmarkDataIsStale: &stale),
+              let access = Access(url), FileManager.default.isReadableFile(atPath: url.path) else { return nil }
+        return (access, stale)
+    }
+
+    nonisolated(unsafe) private static var accessKey: UInt8 = 0
+
+    private static func linkedAsset(_ media: VaultPhoto) -> AVURLAsset? {
+        let key = bookmarkKey(media.id)
+        let defaults = UserDefaults.standard
+        guard let bytes = defaults.data(forKey: key), let result = resolve(bytes) else { return nil }
+        if result.stale, let fresh = try? bookmark(result.access.url) {
+            lock.withLock {
+                if defaults.data(forKey: key) == bytes { defaults.set(fresh, forKey: key) }
+            }
+        }
+        let asset = AVURLAsset(url: result.access.url)
+        objc_setAssociatedObject(asset, &accessKey, [result.access], .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        return asset
+    }
+
+    /// Composition tracks store URLs, so keep the source leases on the composition too.
+    static func retainAccess(from sources: [AVAsset], on composition: AVMutableComposition) {
+        let leases = sources.flatMap { objc_getAssociatedObject($0, &accessKey) as? [Access] ?? [] }
+        if !leases.isEmpty {
+            objc_setAssociatedObject(composition, &accessKey, leases, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
+        }
+    }
+    #endif
 }

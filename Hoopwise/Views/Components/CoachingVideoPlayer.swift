@@ -47,6 +47,34 @@ struct PlayerSurface: UIViewRepresentable {
     }
 }
 
+@Observable
+final class CoachingFraming {
+    var zoom: CGFloat = 1
+    var pan: CGSize = .zero
+}
+
+/// A pinch must never start a scrub or move the zoomed frame with its second finger.
+private struct HighlightDrag: UIGestureRecognizerRepresentable {
+    let changed: (CGSize) -> Void
+    let ended: () -> Void
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let gesture = UIPanGestureRecognizer()
+        gesture.maximumNumberOfTouches = 1
+        return gesture
+    }
+
+    func handleUIGestureRecognizerAction(_ gesture: UIPanGestureRecognizer, context: Context) {
+        switch gesture.state {
+        case .began, .changed:
+            let point = gesture.translation(in: gesture.view)
+            changed(CGSize(width: point.x, height: point.y))
+        case .ended, .failed, .cancelled: ended()
+        default: break
+        }
+    }
+}
+
 /// The picture with its controls under it. `identifier` prefixes the
 /// accessibility ids ("<identifier>.play", ".scrub", ".back", ".forward",
 /// ".speed.<n>", ".time"). `playback` belongs to whoever shows the player
@@ -62,61 +90,117 @@ struct CoachingVideoPlayer: View {
     var managesPlayback = true
     var condensed = false
     var sourceOffset: Double = 0
+    var expanded = false
+    var toggleFullscreen: (() -> Void)?
+    var highlights: HighlightNavigation?
+    var sharedFraming: CoachingFraming?
+    @State private var localFraming = CoachingFraming()
     @State private var dragStart: Double?
-    /// The picture's zoom (pinch) and where it has been moved to.
-    @State private var zoom: CGFloat = 1
-    @State private var zoomBase: CGFloat = 1
-    @State private var pan: CGSize = .zero
-    @State private var panBase: CGSize = .zero
+    @State private var zoomBase: CGFloat?
+    @State private var panBase: CGSize?
+    @State private var controlsVisible = true
+    private var framing: CoachingFraming { sharedFraming ?? localFraming }
+    private var zoom: CGFloat { framing.zoom }
+
+    private func toggleZoom() {
+        withAnimation(.easeOut(duration: 0.2)) {
+            framing.zoom = zoom > 1 ? 1 : 2.5
+            framing.pan = .zero
+        }
+        zoomBase = nil
+        panBase = nil
+    }
 
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     var body: some View {
         VStack(spacing: 10) {
-            GeometryReader { geo in
-                PlayerSurface(player: playback.player)
-                    .scaleEffect(zoom)
-                    .offset(pan)
-                    .frame(width: geo.size.width, height: geo.size.height)
-                    .clipped()
-                    .background(Color.black)
-                    .contentShape(Rectangle())
-                    // Two taps: back to the whole picture (or in, to 2.5×).
-                    .onTapGesture(count: 2) {
-                        withAnimation(.easeOut(duration: 0.2)) {
-                            zoom = zoom > 1 ? 1 : 2.5
-                            pan = .zero
-                        }
-                        zoomBase = zoom; panBase = pan
+            picture
+                .overlay(alignment: .bottom) {
+                    if expanded && controlsVisible {
+                        controls.padding(.horizontal, 12).padding(.bottom, 6)
+                            .background(LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .top, endPoint: .bottom))
                     }
-                    .onTapGesture { playback.toggle() }
-                    // A drag across the picture moves through the clip slowly,
-                    // either way; it stops on the frame under the finger.
-                    // Zoomed in, the drag moves the picture instead.
-                    .gesture(
-                        DragGesture(minimumDistance: 8)
-                            .onChanged { value in
-                                if zoom > 1 {
-                                    pan = ClipPlayback.panned(CGSize(width: panBase.width + value.translation.width,
-                                                                     height: panBase.height + value.translation.height),
-                                                              zoom: zoom, in: geo.size)
-                                    return
-                                }
-                                if dragStart == nil { dragStart = playback.time; playback.pause() }
-                                playback.seek(to: ClipPlayback.dragged(from: dragStart ?? 0, translation: value.translation.width,
-                                                                       width: geo.size.width, duration: playback.duration))
-                            }
-                            .onEnded { _ in dragStart = nil; panBase = pan }
-                    )
-                    .simultaneousGesture(
-                        MagnifyGesture()
-                            .onChanged { value in
-                                zoom = ClipPlayback.zoomed(zoomBase, by: value.magnification)
-                                pan = ClipPlayback.panned(panBase, zoom: zoom, in: geo.size)
-                            }
-                            .onEnded { _ in zoomBase = zoom; panBase = pan }
-                    )
-                    .overlay(alignment: .topLeading) {
+                }
+            if !expanded { controls }
+        }
+        .task(id: ObjectIdentifier(asset)) { if managesPlayback { await playback.load(asset, trim: trim, sourceOffset: sourceOffset) } }
+        .onChange(of: trim) { _, new in playback.setTrim(new) }
+        .onDisappear { if managesPlayback { playback.stop() } }
+    }
+
+    private func bounded(_ offset: CGSize, in size: CGSize) -> CGSize {
+        guard condensed, let dimensions = playback.player.currentItem?.presentationSize,
+              dimensions.width > 0, dimensions.height > 0 else {
+            return ClipPlayback.panned(offset, zoom: zoom, in: size)
+        }
+        // Letterboxing changes on rotation. Clamp against the actual picture.
+        let visible = AVMakeRect(aspectRatio: dimensions, insideRect: CGRect(origin: .zero, size: size)).size
+        let x = max(0, (visible.width * zoom - size.width) / 2)
+        let y = max(0, (visible.height * zoom - size.height) / 2)
+        return CGSize(width: min(x, max(-x, offset.width)), height: min(y, max(-y, offset.height)))
+    }
+
+    private func drag(_ delta: CGSize, in size: CGSize) {
+        guard zoomBase == nil else { return }
+        if zoom > 1 {
+            let start = panBase ?? framing.pan
+            panBase = start
+            framing.pan = bounded(CGSize(width: start.width + delta.width, height: start.height + delta.height), in: size)
+        } else {
+            if dragStart == nil { dragStart = playback.time; playback.pause() }
+            playback.seek(to: ClipPlayback.dragged(from: dragStart ?? 0, translation: delta.width,
+                                                   width: size.width, duration: playback.duration))
+        }
+    }
+
+    private func endDrag() {
+        dragStart = nil
+        panBase = nil
+    }
+
+    @ViewBuilder
+    private func surface(_ size: CGSize) -> some View {
+        let video = PlayerSurface(player: playback.player)
+            .scaleEffect(zoom)
+            .offset(framing.pan)
+            .frame(width: size.width, height: size.height)
+            .clipped()
+            .background(Color.black)
+            .contentShape(Rectangle())
+        if condensed {
+            video.gesture(HighlightDrag(changed: { drag($0, in: size) }, ended: endDrag))
+        } else {
+            video.gesture(DragGesture(minimumDistance: 8)
+                .onChanged { drag($0.translation, in: size) }
+                .onEnded { _ in endDrag() })
+        }
+    }
+
+    private var picture: some View {
+        GeometryReader { geo in
+            surface(geo.size)
+                .gesture(TapGesture(count: 2).exclusively(before: TapGesture()).onEnded { tap in
+                    switch tap {
+                    case .first: toggleZoom()
+                    case .second:
+                        if expanded { controlsVisible.toggle() } else { playback.toggle() }
+                    }
+                })
+                .simultaneousGesture(MagnifyGesture().onChanged { value in
+                    if zoomBase == nil { zoomBase = zoom }
+                    framing.zoom = ClipPlayback.zoomed(zoomBase ?? 1, by: value.magnification)
+                    framing.pan = bounded(framing.pan, in: geo.size)
+                }.onEnded { _ in zoomBase = nil; endDrag() })
+                .onChange(of: geo.size, initial: true) { _, size in
+                    framing.pan = bounded(framing.pan, in: size)
+                    zoomBase = nil
+                    endDrag()
+                }
+                .overlay(alignment: .topLeading) {
+                    if let highlights, highlights.count > 1, controlsVisible {
+                        highlights.tint(.white).background(.black.opacity(0.55), in: Capsule()).padding(8)
+                    } else if controlsVisible {
                         HStack(spacing: 6) {
                             if playback.speed != 1 { badge(ClipPlayback.speedLabel(playback.speed)) }
                             if playback.loop != nil { badge(isChinese ? "循环" : "LOOP", symbol: "repeat") }
@@ -124,32 +208,55 @@ struct CoachingVideoPlayer: View {
                                 badge(ClipPlayback.label(playback.window.lowerBound) + "–" + ClipPlayback.label(playback.window.upperBound),
                                       symbol: "scissors")
                             }
-                            if zoom > 1.01 { badge(String(format: "%.1f×", Double(zoom)), symbol: "plus.magnifyingglass") }
+                            if !condensed && zoom > 1.01 { badge(String(format: "%.1f×", Double(zoom)), symbol: "plus.magnifyingglass") }
                         }
                         .padding(10)
                         .allowsHitTesting(false)
                     }
-                    // Sound: off until asked for.
-                    .overlay(alignment: .topTrailing) {
-                        Button { playback.setMuted(!playback.isMuted) } label: {
-                            Image(systemName: playback.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
-                                .font(.body.weight(.semibold))
-                                .foregroundStyle(.white)
-                                .frame(width: 44, height: 44)
-                                .background(Circle().fill(.black.opacity(playback.isMuted ? 0.55 : 0.35)))
-                        }
-                        .buttonStyle(.plain)
-                        .keyboardShortcut("m", modifiers: [])
-                        .padding(8)
-                        .accessibilityLabel(playback.isMuted ? (isChinese ? "打开声音" : "Unmute") : (isChinese ? "静音" : "Mute"))
-                        .accessibilityIdentifier("\(identifier).mute")
-                    }
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-            // (A container: its identifier must not replace the sound button's.)
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("\(identifier).picture")
+                }
+                .overlay(alignment: .topTrailing) {
+                    if controlsVisible { pictureButtons }
+                }
+        }
+        .clipShape(RoundedRectangle(cornerRadius: expanded ? 0 : 14, style: .continuous))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("\(identifier).picture")
+    }
 
+    private var pictureButtons: some View {
+        HStack(spacing: 4) {
+            if let toggleFullscreen {
+                Button(action: toggleZoom) {
+                    Text(String(format: "%.2g×", Double(zoom)))
+                        .font(.subheadline.bold().monospacedDigit())
+                        .frame(minWidth: 50, minHeight: 44)
+                        .background(.black.opacity(0.55), in: Capsule())
+                }
+                .accessibilityLabel(zoom > 1 ? (isChinese ? "恢复原大小" : "Reset zoom") : (isChinese ? "放大至 2.5 倍" : "Zoom to 2.5 times"))
+                .accessibilityIdentifier("\(identifier).zoom")
+                Button(action: toggleFullscreen) {
+                    Image(systemName: expanded ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
+                        .frame(width: 44, height: 44).background(.black.opacity(0.55), in: Circle())
+                }
+                .accessibilityLabel(expanded ? (isChinese ? "退出全屏" : "Exit fullscreen") : (isChinese ? "全屏" : "Fullscreen"))
+                .accessibilityIdentifier("\(identifier).fullscreen")
+            }
+            Button { playback.setMuted(!playback.isMuted) } label: {
+                Image(systemName: playback.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                    .font(.body.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
+                    .background(Circle().fill(.black.opacity(playback.isMuted ? 0.55 : 0.35)))
+            }
+            .buttonStyle(.plain)
+            .keyboardShortcut("m", modifiers: [])
+            .accessibilityLabel(playback.isMuted ? (isChinese ? "打开声音" : "Unmute") : (isChinese ? "静音" : "Mute"))
+            .accessibilityIdentifier("\(identifier).mute")
+        }.buttonStyle(.plain).foregroundStyle(.white).padding(8)
+    }
+
+    private var controls: some View {
+        VStack(spacing: expanded ? 0 : 10) {
             ClipScrubBar(time: playback.time, duration: playback.duration,
                         loopStart: playback.loopStart, loopEnd: playback.loopEnd,
                         window: playback.window, ticks: marks) { seconds in
@@ -200,9 +307,6 @@ struct CoachingVideoPlayer: View {
                 }
             }
         }
-        .task(id: ObjectIdentifier(asset)) { if managesPlayback { await playback.load(asset, trim: trim, sourceOffset: sourceOffset) } }
-        .onChange(of: trim) { _, new in playback.setTrim(new) }
-        .onDisappear { if managesPlayback { playback.stop() } }
     }
 
     private var timeLabel: some View {

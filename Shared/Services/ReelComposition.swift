@@ -72,6 +72,9 @@ enum ReelComposition {
                       voice: URL? = nil, sourceRanges: [ClosedRange<Double>]? = nil) async throws -> Built {
         let timeline = ReelTimeline(reel)
         let composition = AVMutableComposition()
+        #if os(macOS)
+        FilmFiles.retainAccess(from: Array(assets.values), on: composition)
+        #endif
         guard let video = composition.addMutableTrack(withMediaType: .video, preferredTrackID: kCMPersistentTrackID_Invalid) else {
             throw NSError(domain: "Reel", code: 1)
         }

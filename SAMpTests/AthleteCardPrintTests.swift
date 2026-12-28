@@ -352,11 +352,13 @@ final class AthleteCardPrintTests: XCTestCase {
         for point in [(320.0, 19.0), (320.0, 40.0), (180.0, 60.0), (180.0, 310.0), (60.0, 380.0), (300.0, 460.0), (180.0, 150.0)] {
             XCTAssertTrue(near(printed(b + point.0, b + point.1), shown(point.0, point.1), 6), "\(point) is where it is on screen")
         }
-        // …and where it always was: the corner number's ring starts 18 points
-        // down, 18 in from the right (the header once slid down the card
-        // when its background moved out from under it).
-        let ring = shown(320, 18)
-        XCTAssertTrue(ring.r > 225 && ring.g > 225 && ring.b > 225, "the corner ring's top is at the card's top right: \(ring)")
+        // The header still starts at the card's top (it once slid down when
+        // its background moved out from under it). The month-number ring
+        // left the top right with the new front; that corner is header colour.
+        let corner = shown(320, 18)
+        XCTAssertEqual(corner.a, 255)
+        XCTAssertFalse(corner.r > 225 && corner.g > 225 && corner.b > 225,
+                       "the top right is the header, not stock or a white ring: \(corner)")
         // THE SCREEN CARD IS THE PRINTED ONE without the bleed: square (its
         // very corner is the card's colour, not clear) and unframed (its edge
         // is the same colour as a few points in), front and back.

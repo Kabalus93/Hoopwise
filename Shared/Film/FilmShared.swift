@@ -741,6 +741,7 @@ struct ScoreFilmSetup: View {
     @State private var error: String?
     @State private var picked: [PhotosPickerItem] = []
     @State private var files = false
+    @State private var linkInPlace = false
     @State private var linked: StudyFilm?
     #if os(macOS)
     @Environment(\.openWindow) private var openWindow
@@ -852,7 +853,7 @@ struct ScoreFilmSetup: View {
             Task { await importSources(items, []) }
         }
         .fileImporter(isPresented: $files, allowedContentTypes: FilmFiles.types, allowsMultipleSelection: true) { result in
-            if case .success(let urls) = result { Task { await importSources([], urls) } }
+            if case .success(let urls) = result { Task { await importSources([], urls, link: linkInPlace) } }
         }
         #if os(macOS)
         .frame(width: 590, height: 610)
@@ -867,7 +868,12 @@ struct ScoreFilmSetup: View {
                 Text(zh ? "录像" : "Recordings").font(.headline)
                 Spacer()
                 PhotosPicker(selection: $picked, matching: .videos, photoLibrary: .shared()) { Text(zh ? "照片" : "Photos") }
-                Button(zh ? "文件" : "Files") { files = true }.accessibilityIdentifier("filmScore.pickFile")
+                Button(zh ? "文件" : "Files") { linkInPlace = false; files = true }.accessibilityIdentifier("filmScore.pickFile")
+                #if os(macOS)
+                Button(zh ? "关联原文件…" : "Link in Place…") { linkInPlace = true; files = true }
+                    .help(zh ? "原录像留在硬盘上，仅同步剪出的片段。" : "Leave originals on the drive and sync only the clips.")
+                    .accessibilityIdentifier("filmScore.link")
+                #endif
             }
             Text(zh ? "按拍摄时间拼接，自动跳过停录时段。请选择同一机位的连续录像。" : "Select successive recordings from one camera. Breaks are skipped.").font(.callout).foregroundStyle(.secondary)
             let all = Set(films.map(\.id))
@@ -950,7 +956,7 @@ struct ScoreFilmSetup: View {
         return name + " · " + score + " · " + (g.film == nil ? g.status.displayName : (zh ? "录像记分" : "Film score"))
     }
 
-    private func importSources(_ items: [PhotosPickerItem], _ urls: [URL]) async {
+    private func importSources(_ items: [PhotosPickerItem], _ urls: [URL], link: Bool = false) async {
         preparing = true
         defer { preparing = false }
         do {
@@ -963,6 +969,13 @@ struct ScoreFilmSetup: View {
             }
             for url in urls {
                 guard !cancelled else { return }
+                #if os(macOS)
+                if link {
+                    let filed = try await FilmFiles.link(url, sessionId: session.id)
+                    include(filed.media, filed.shot, filed.duration)
+                    continue
+                }
+                #endif
                 let filed = try await FilmFiles.file(url, sessionId: session.id)
                 include(filed.media, filed.shot, filed.duration)
             }

@@ -540,27 +540,71 @@ struct GameFilmScreen: View {
     }
 }
 
-/// One highlight, played from the film (nothing copied) — from its angle,
-/// with the others a tap away.
+/// Snapshot the filtered list so sync changes can't shift a player's position.
+struct HighlightSelection: Identifiable {
+    let id = UUID()
+    let items: [GamePlay]
+    let index: Int
+}
+
+struct HighlightNavigation: View {
+    let index: Int
+    let count: Int
+    let select: (Int) -> Void
+
+    var body: some View {
+        if count > 1 {
+            HStack(spacing: 0) {
+                Button { select(index - 1) } label: {
+                    Image(systemName: "chevron.left").frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel(isChinese ? "上一段精彩片段" : "Previous highlight")
+                .accessibilityIdentifier("gameClip.previous")
+                .disabled(index == 0)
+                Text("\(index + 1) / \(count)").font(.subheadline.monospacedDigit()).lineLimit(1)
+                    .accessibilityIdentifier("gameClip.position")
+                Button { select(index + 1) } label: {
+                    Image(systemName: "chevron.right").frame(width: 44, height: 44).contentShape(Rectangle())
+                }
+                .accessibilityLabel(isChinese ? "下一段精彩片段" : "Next highlight")
+                .accessibilityIdentifier("gameClip.next")
+                .disabled(index + 1 >= count)
+            }.buttonStyle(.borderless)
+        }
+    }
+}
+
 struct GameClipSheet: View {
-    let play: GamePlay
-    let films: [StudyFilm]
+    let selection: HighlightSelection
     @EnvironmentObject var dataManager: DataManager
     @Environment(\.dismiss) private var dismiss
+    @State private var selectedIndex: Int?
     @State private var movie: AVAsset?
     @State private var failed = false
     @State private var attempt = 0
     @State private var playback = ClipPlayback()
     @State private var angle: UUID?
+    @State private var fullscreen = false
+    @State private var framing = CoachingFraming()
 
+    private var index: Int { selectedIndex ?? selection.index }
+    private var play: GamePlay { selection.items[index] }
     private var shown: GamePlay.Angle { play.angles.first { $0.filmId == angle } ?? play.chosen }
-    private var film: StudyFilm? { films.first { $0.id == shown.filmId } }
+    private var film: StudyFilm? { dataManager.studyFilm(shown.filmId) }
+    private var navigation: HighlightNavigation {
+        HighlightNavigation(index: index, count: selection.items.count) { next in
+            guard selection.items.indices.contains(next) else { return }
+            reset()
+            angle = nil
+            selectedIndex = next
+        }
+    }
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 12) {
+            VStack(spacing: 6) {
                 if play.angles.count > 1 {
-                    Picker(isChinese ? "角度" : "Angle", selection: Binding(get: { shown.filmId }, set: { angle = $0 })) {
+                    Picker(isChinese ? "角度" : "Angle", selection: Binding(get: { shown.filmId }, set: { reset(); angle = $0 })) {
                         ForEach(play.angles, id: \.filmId) { a in
                             Text(a.angle.label(chinese: isChinese)).tag(a.filmId)
                         }
@@ -568,31 +612,76 @@ struct GameClipSheet: View {
                     .pickerStyle(.segmented)
                     .accessibilityIdentifier("gameClip.angle")
                 }
-                if let asset = movie {
-                    CoachingVideoPlayer(asset: asset, identifier: "gameClip.player", playback: playback,
-                                        condensed: true)
-                } else if failed {
-                    Button(isChinese ? "重新加载片段" : "Retry loading clip") { attempt += 1 }
-                } else {
-                    ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
-                }
-                Spacer(minLength: 0)
+                if !fullscreen { viewer(expanded: false) }
             }
-            .padding()
+            .padding(.horizontal, 12)
+            .padding(.bottom, 8)
             .navigationTitle(film.map { GameHighlights.title(of: shown.cut, in: $0, games: dataManager.games(of: $0), chinese: isChinese,
                                                              name: dataManager.shortName) } ?? "")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button(isChinese ? "完成" : "Done") { dismiss() } }
+                ToolbarItem(placement: .topBarLeading) { navigation }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(isChinese ? "完成" : "Done") { playback.stop(); dismiss() }
+                }
             }
-            .task(id: "\(shown.filmId)-\(attempt)") {
-                movie = nil
-                failed = false
-                guard let film, let file = await FilmPreviews.prepare(FilmEvidence(film: film, cut: shown.cut))
-                else { if !Task.isCancelled { failed = true }; return }
-                if !Task.isCancelled { movie = AVURLAsset(url: file) }
+        }
+        .interactiveDismissDisabled()
+        .fullScreenCover(isPresented: $fullscreen) {
+            viewer(expanded: true)
+                .background(Color.black.ignoresSafeArea())
+                .preferredColorScheme(.dark)
+                .statusBarHidden()
+                .persistentSystemOverlays(.hidden)
+                .interactiveDismissDisabled()
+        }
+        .onDisappear { if !fullscreen { playback.stop() } }
+    }
+
+    private func reset() {
+        playback.stop()
+        movie = nil
+        failed = false
+        framing = CoachingFraming()
+    }
+
+    private func viewer(expanded: Bool) -> some View {
+        Group {
+            if let movie {
+                CoachingVideoPlayer(asset: movie, identifier: "gameClip.player", playback: playback,
+                                    managesPlayback: false, condensed: true, expanded: expanded,
+                                    toggleFullscreen: { fullscreen.toggle() }, highlights: expanded ? navigation : nil,
+                                    sharedFraming: framing)
+            } else {
+                VStack {
+                    if expanded {
+                        HStack {
+                            navigation
+                            Spacer()
+                            Button(isChinese ? "退出全屏" : "Exit fullscreen") { fullscreen = false }.frame(minHeight: 44)
+                        }.padding(.horizontal)
+                    }
+                    Spacer()
+                    if failed {
+                        Button(isChinese ? "重新加载片段" : "Retry loading clip") { failed = false; attempt += 1 }
+                    } else { ProgressView() }
+                    Spacer()
+                }.frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-            .onDisappear { playback.stop() }
+        }
+        .task(id: "\(index)-\(shown.cut.id)-\(attempt)") {
+            // Changing presentation only moves the AVPlayerLayer. Keep time, speed, loop and zoom.
+            guard movie == nil else { return }
+            let cut = shown.cut
+            guard let film, let file = await FilmPreviews.prepare(FilmEvidence(film: film, cut: cut)) else {
+                if !Task.isCancelled { failed = true }
+                return
+            }
+            guard !Task.isCancelled else { return }
+            let asset = AVURLAsset(url: file)
+            await playback.load(asset)
+            guard !Task.isCancelled else { return }
+            movie = asset
         }
     }
 }

@@ -15,8 +15,14 @@ import ImageIO
 struct AthleteCardFacts: Equatable {
     var emblems: [PlayerArchetype] = []
     var achievements: [RackBadge] = []
+    var badgeTiers: [RackBadge: BadgeTier] = [:]
+    var awardDates: [String: Date] = [:]
+    // Stable sort preserves the shelf order for tied or undated awards.
     var rackEmblems: [RackBadge] {
-        emblems.compactMap { RackBadge(rawValue: $0.rawValue) } + achievements
+        let badges = emblems.compactMap { RackBadge(rawValue: $0.rawValue) } + achievements
+        return badges.sorted {
+            (awardDates[$0.rawValue] ?? .distantPast) > (awardDates[$1.rawValue] ?? .distantPast)
+        }
     }
     let studentId: UUID
     /// The big name (Chinese first in Chinese) and the small one.
@@ -25,7 +31,7 @@ struct AthleteCardFacts: Equatable {
     let photo: Data?
     let program: String?
     let ageGroup: String?
-    /// The program's age group ("U8"), for the card's diamond.
+    /// The program's age group ("U8"), for the card header.
     let ageBadge: String?
     /// Only when one was given.
     let jersey: Int?

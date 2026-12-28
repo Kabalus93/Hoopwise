@@ -50,6 +50,10 @@ extension DataManager {
             blend: cached, now: now, period: period, back: back)
         if let shelf = badgeShelves[student.id] {
             facts.emblems = shelf.ordered
+            for badge in shelf.collection {
+                facts.badgeTiers[badge] = shelf.tier(for: badge)
+                facts.awardDates[badge.rawValue] = shelf.stamps[badge.rawValue]?.date
+            }
             facts.achievements = shelf.collection.filter { $0.role == nil }
         }
         facts.organizationId = organization

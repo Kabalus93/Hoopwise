@@ -1,7 +1,7 @@
 import SwiftUI
 
 // Stable role IDs are used in team balancing and in previously synced evaluations.
-// Medals and one-off achievements live in RackBadge and never enter a team split.
+// Specialties live in RackBadge and never enter a team split.
 enum PlayerArchetype: String, CaseIterable, Identifiable, Codable, Sendable {
     case pointGuard, shooter, playmaker, finisher, rebounder, defender, allRounder
     var id: String { rawValue }
@@ -204,6 +204,7 @@ struct ArchetypeBadge: View {
 struct BadgeShelf: Equatable {
     var earned: Set<PlayerArchetype> = []
     var progress: [PlayerArchetype: Double] = [:]
+    var milestoneProgress: [String: Double] = [:]
     var stamps: [String: BadgeStamp] = [:]
     var ordered: [PlayerArchetype] {
         PlayerArchetype.allCases.filter { earned.contains($0) }.sorted {
@@ -276,11 +277,16 @@ struct BadgeShelf: Equatable {
             // Legacy membership has no date. Only stamp first-time unlocks.
             for role in shelf.earned.subtracting(previous) { stamps[role.rawValue] = BadgeStamp(date: now) }
             let skills = groups[id].flatMap { blends[$0]?.athletes[id] }
-            for (axis, badge) in [(DrillAttribute.footwork, RackBadge.footwork), (.gameIQ, .vision)] {
-                let rating = skills?[axis]?.value ?? record?.rating(axis).map(Double.init)
-                if (rating ?? 0) >= 8, stamps[badge.rawValue] == nil { stamps[badge.rawValue] = BadgeStamp(date: now) }
+            var ratings: [RackBadge: Double] = [:]
+            for (axis, badge) in [(DrillAttribute.ballHandling, RackBadge.pointGuard), (.footwork, .footwork), (.gameIQ, .vision)] {
+                let rating = skills?[axis]?.value ?? record?.rating(axis).map(Double.init) ?? 0
+                ratings[badge] = rating
+                if badge.group == .specialty, rating >= Double(BadgeTier.bronze.rating), stamps[badge.rawValue] == nil {
+                    stamps[badge.rawValue] = BadgeStamp(date: now)
+                }
             }
             shelf.stamps = stamps
+            shelf.promote(history: history, id: id, group: groups[id], ratings: ratings, now: now)
             output[id] = shelf
         }
     }

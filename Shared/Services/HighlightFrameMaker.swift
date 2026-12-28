@@ -18,8 +18,7 @@ enum HighlightFrameMaker {
         if let parts = media.parts { return try? await FilmFiles.joined(parts, localOnly: true, progress: { _ in }) }
         if media.file != nil {
             return await Task.detached(priority: .utility) { () -> AVAsset? in
-                guard let url = FilmFiles.url(for: media), FilmFiles.isDownloaded(url) else { return nil }
-                return AVURLAsset(url: url)
+                FilmFiles.localAsset(media)
             }.value
         }
         // Never asks for access from here (a background job).

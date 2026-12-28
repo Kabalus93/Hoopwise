@@ -163,6 +163,14 @@ struct FilmWindow: View {
             .onGeometryChange(for: Bool.self) { $0.size.width >= 1120 } action: { sideDock = $0 }
             .environment(\.filmDeskWideCards, FilmDeskPlatform.touch && (upright || compactDesk))
             .modifier(FilmDeskStatusBar())
+            #if os(macOS)
+            .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didUnmountNotification)) { _ in
+                Task { await checkExternalDrive() }
+            }
+            .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didMountNotification)) { _ in
+                if let film, state == .missing, FilmFiles.hasLinkedSource(film.media) { retryExternal() }
+            }
+            #endif
     }
 
     @ViewBuilder
@@ -340,7 +348,7 @@ struct FilmWindow: View {
         .confirmationDialog(tr("Remove this film from Film?", "从录像中移除这段录像？"), isPresented: $confirmingRemoveFilm, titleVisibility: .visible) {
             Button(tr("Remove", "移除"), role: .destructive) { removeThisFilm() }
         } message: {
-            Text(tr("The video stays in Photos. Undo puts it back with its clips.", "视频仍留在照片中。撤销可连同片段一起恢复。"))
+            Text(tr("The original video is kept. Undo restores the film and its clips.", "原录像会保留。撤销可连同片段一起恢复。"))
         }
         .sheet(item: $reviewDraft) { draft in
             FilmReviewEditor(draft: draft, players: reviewRoster, timing: rangeLabel, save: saveReview)
@@ -477,6 +485,74 @@ struct FilmWindow: View {
                              holdToSweep: FilmDeskPlatform.touch)
     }
 
+    #if os(macOS)
+    @State private var relinkSource: FilmSourcePart?
+    @State private var pickingLink = false
+    @State private var relinkError: String?
+
+    private func externalMessage(_ film: StudyFilm) -> some View {
+        let sources = film.media.parts?.filter { FilmFiles.linked($0.media) }
+            ?? [FilmSourcePart(source: film.id, media: film.media, duration: film.duration)]
+        return VStack(spacing: 16) {
+            FilmDeskMessage(title: tr("Connect external drive", "请连接外接硬盘"),
+                            detail: relinkError ?? tr("Reconnect the drive or locate the original recording on this Mac. Your cuts are saved.",
+                                                       "请重新连接硬盘，或在这台 Mac 上重新选择原录像。已剪辑的片段会保留。"),
+                            symbol: "externaldrive.badge.exclamationmark")
+            HStack {
+                Button(tr("Retry", "重试")) { retryExternal() }
+                if sources.count == 1, let source = sources.first {
+                    Button(tr("Relink…", "重新关联…")) { relinkSource = source; pickingLink = true }
+                } else {
+                    Menu(tr("Relink…", "重新关联…")) {
+                        ForEach(sources, id: \.source) { source in
+                            Button(data.studyFilm(source.source)?.title ?? FilmStudy.length(source.duration)) {
+                                relinkSource = source
+                                pickingLink = true
+                            }
+                        }
+                    }.fixedSize()
+                }
+            }.buttonStyle(.bordered)
+        }
+        .environment(\.colorScheme, .dark)
+        .fileImporter(isPresented: $pickingLink, allowedContentTypes: FilmFiles.types) { result in
+            guard case let .success(url) = result, let source = relinkSource else { return }
+            Task {
+                do {
+                    _ = try await FilmFiles.link(url, sessionId: source.media.sessionId,
+                                                 replacing: source.media, expectedDuration: source.duration)
+                    FilmPreviews.schedule(data)
+                    if film.id == filmId { retryExternal() }
+                } catch {
+                    if film.id == filmId { relinkError = error.localizedDescription }
+                }
+            }
+        }
+    }
+
+    private func retryExternal() {
+        relinkError = nil
+        state = .opening
+        Task { await load() }
+    }
+
+    private func checkExternalDrive() async {
+        guard let film, FilmFiles.hasLinkedSource(film.media), state == .ready else { return }
+        let media = film.media
+        let unavailable = await Task.detached {
+            let sources = media.parts?.map(\.media) ?? [media]
+            return sources.contains { FilmFiles.linked($0) && FilmFiles.localAsset($0) == nil }
+        }.value
+        guard unavailable, filmId == film.id, state == .ready else { return }
+        pendingTime = playback.time
+        playback.stop()
+        sync.stop()
+        video = nil
+        footage = AngleFootage()
+        state = .missing
+    }
+    #endif
+
     // MARK: - Picture
 
     @ViewBuilder
@@ -488,12 +564,22 @@ struct FilmWindow: View {
             case .opening:
                 FilmDeskMessage(title: tr("Opening the Film…", "正在打开录像…"), busy: true)
             case .missing:
-                FilmDeskMessage(title: FilmDeskPlatform.touch ? tr("Not on This iPad Yet", "这台 iPad 上还没有它")
-                                                                 : tr("Not in Photos on This Mac", "这台 Mac 的照片中没有它"),
-                                detail: angles.count > 1
-                                    ? tr("iCloud may still be bringing it. Try another camera from the camera menu.", "iCloud 可能还在同步。可以从机位菜单换一个机位。")
-                                    : tr("iCloud may still be bringing it.", "iCloud 可能还在同步。"),
-                                symbol: "icloud.and.arrow.down")
+                if let film, FilmFiles.hasLinkedSource(film.media) {
+                    #if os(macOS)
+                    externalMessage(film)
+                    #else
+                    FilmDeskMessage(title: tr("Original on external drive", "原录像在外接硬盘上"),
+                                    detail: tr("Open the full recording on your Mac. Synced highlights are available separately.",
+                                               "请在 Mac 上打开完整录像。已同步的精彩片段可单独播放。"), symbol: "externaldrive")
+                    #endif
+                } else {
+                    FilmDeskMessage(title: FilmDeskPlatform.touch ? tr("Not on This iPad Yet", "这台 iPad 上还没有它")
+                                                                     : tr("Not in Photos on This Mac", "这台 Mac 的照片中没有它"),
+                                    detail: angles.count > 1
+                                        ? tr("iCloud may still be bringing it. Try another camera from the camera menu.", "iCloud 可能还在同步。可以从机位菜单换一个机位。")
+                                        : tr("iCloud may still be bringing it.", "iCloud 可能还在同步。"),
+                                    symbol: "icloud.and.arrow.down")
+                }
             case .ready:
                 PlayerSurface(player: playback.player)
                     .contentShape(Rectangle())
@@ -919,7 +1005,7 @@ struct FilmWindow: View {
     private func removeThisFilm() {
         let store = data
         guard let removed = store.removeFilm(filmId) else { return }
-        MediaUndoCenter.shared.offer(tr("Film removed — the video stays in Photos", "已移除录像，视频仍在照片中")) {
+        MediaUndoCenter.shared.offer(tr("Film removed — original video kept", "已移除录像，原文件已保留")) {
             store.restoreFilm(removed)
         }
         dismiss()
@@ -1473,7 +1559,9 @@ struct FilmWindow: View {
         guard let film else { return }
         // Photos (or, in DEBUG, a demo film made as a file); every camera of
         // a game through the same loader.
-        guard let av = await footage.load(film) else {
+        let loaded = await footage.load(film)
+        guard !Task.isCancelled, film.id == filmId else { return }
+        guard let av = loaded else {
             state = .missing
             return
         }

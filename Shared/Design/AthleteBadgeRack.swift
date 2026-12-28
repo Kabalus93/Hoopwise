@@ -1,12 +1,12 @@
 import SwiftUI
 
-extension RackBadge {
+extension BadgeTier {
     var metal: Color {
-        if self == .allRounder || group == .signature { return Color(red: 1, green: 0.78, blue: 0.3) }
-        switch group {
-        case .rare: return Color(red: 0.8, green: 0.73, blue: 1)
-        case .uncommon: return Color(red: 0.58, green: 0.86, blue: 0.86)
-        default: return .white
+        switch self {
+        case .bronze: Color(red: 0.87, green: 0.56, blue: 0.35)
+        case .silver: Color(red: 0.81, green: 0.86, blue: 0.92)
+        case .gold: Color(red: 1, green: 0.78, blue: 0.3)
+        case .legendary: Color(red: 0.78, green: 0.61, blue: 1)
         }
     }
 }
@@ -15,16 +15,9 @@ struct BadgeGlyph: View {
     let badge: RackBadge
 
     var body: some View {
-        Group {
-            if let asset = badge.artName {
-                Image(asset).renderingMode(.template).resizable().scaledToFit()
-            } else {
-                Image(systemName: badge.symbol).resizable().scaledToFit()
-                    .padding(3)
-            }
-        }
-        .foregroundStyle(Color(white: 0.08))
-        .accessibilityHidden(true)
+        Image(badge.artName).renderingMode(.template).resizable().scaledToFit()
+            .foregroundStyle(Color(white: 0.08))
+            .accessibilityHidden(true)
     }
 }
 
@@ -32,12 +25,13 @@ struct BadgeGlyph: View {
 struct RackDisc: View {
     let badge: RackBadge
     let size: CGFloat
+    let tier: BadgeTier?
     var body: some View {
         BadgeGlyph(badge: badge)
-            .padding(size * (badge.artName == nil ? 0.19 : 0.12))
+            .padding(size * 0.12)
             .frame(width: size, height: size)
-            .background(badge.metal, in: Circle())
-            .overlay(Circle().strokeBorder(Color.black.opacity(0.2), lineWidth: 0.6))
+            .background(tier?.metal ?? .gray, in: Circle())
+            .overlay(Circle().strokeBorder(tier == .legendary ? BadgeTier.gold.metal : Color.black.opacity(0.2), lineWidth: tier == .legendary ? size * 0.045 : 0.6))
     }
 }
 
@@ -53,7 +47,8 @@ struct EarnedBadgeRow: View {
     @State private var presented: Presentation?
 
     var body: some View {
-        let collection = data.badgeShelves[studentId]?.collection ?? []
+        let shelf = data.badgeShelves[studentId] ?? BadgeShelf()
+        let collection = shelf.collection
         VStack(spacing: 6) {
             Button { presented = Presentation() } label: {
                 HStack {
@@ -74,11 +69,12 @@ struct EarnedBadgeRow: View {
                         ForEach(collection) { badge in
                             Button { presented = Presentation(selection: badge) } label: {
                                 VStack(spacing: 5) {
-                                    RackDisc(badge: badge, size: 52)
+                                    RackDisc(badge: badge, size: 52, tier: shelf.tier(for: badge))
                                     Text(badge.title(zh)).font(.caption.weight(.semibold))
                                 }
                             }
                             .accessibilityLabel(badge.title(zh))
+                            .accessibilityValue(shelf.tier(for: badge)?.title(zh) ?? "")
                         }
                     }
                     .padding(.horizontal, 16)
@@ -123,7 +119,7 @@ struct AthleteBadgeRack: View {
                         Text(zh ? "已获得 \(count) / \(total) 枚" : "\(count) of \(total) earned")
                             .font(.subheadline.weight(.medium)).foregroundStyle(.secondary)
                         ProgressView(value: Double(count), total: Double(total))
-                            .tint(RackBadge.allRounder.metal)
+                            .tint(BadgeTier.gold.metal)
                     }
                     ForEach(BadgeGroup.allCases) { group in
                         BadgeSection(group: group, shelf: shelf, zh: zh)
@@ -141,10 +137,11 @@ struct AthleteBadgeRack: View {
             #endif
             .toolbar { done }
             .navigationDestination(for: RackBadge.self) { badge in
-                let stamp = shelf.stamps[badge.rawValue]
-                BadgeDetail(badge: badge, unlocked: shelf.has(badge), stamp: stamp,
+                let tier = shelf.tier(for: badge)
+                let stamp = shelf.stamps[(tier ?? .bronze).key(badge)]
+                BadgeDetail(badge: badge, tier: tier, stamp: stamp,
                             partner: stamp?.partnerID.flatMap { id in data.students.first { $0.id == id }?.displayName },
-                            progress: badge.role.flatMap { shelf.progress[$0] }, zh: zh)
+                            progress: shelf.milestoneProgress, zh: zh)
                     .toolbar { done }
             }
         }
@@ -193,10 +190,11 @@ struct BadgeSection: View {
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: min(column, 180)), spacing: 8)], alignment: .leading, spacing: 20) {
                 ForEach(items) { badge in
-                    let unlocked = shelf.has(badge)
+                    let tier = shelf.tier(for: badge)
+                    let unlocked = tier != nil
                     NavigationLink(value: badge) {
                         VStack(spacing: 8) {
-                            RackDisc(badge: badge, size: 78)
+                            RackDisc(badge: badge, size: 78, tier: tier)
                                 .saturation(unlocked ? 1 : 0)
                                 .opacity(unlocked ? 1 : 0.4)
                                 .overlay(alignment: .bottomTrailing) {
@@ -211,13 +209,16 @@ struct BadgeSection: View {
                                 .multilineTextAlignment(.center)
                                 .fixedSize(horizontal: false, vertical: true)
                                 .foregroundStyle(unlocked ? Color.white : Color(white: 0.74))
+                            if let tier {
+                                Text(tier.title(zh)).font(.caption2.bold()).foregroundStyle(tier.metal)
+                            }
                         }
                         .frame(maxWidth: .infinity, alignment: .top)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(badge.title(zh))
-                    .accessibilityValue(unlocked ? (zh ? "已获得" : "Earned") : (zh ? "未解锁" : "Locked"))
+                    .accessibilityValue(tier?.title(zh) ?? (zh ? "未解锁" : "Locked"))
                     .accessibilityIdentifier("rack.\(badge.rawValue)")
                 }
             }

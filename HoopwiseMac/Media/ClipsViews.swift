@@ -30,7 +30,10 @@ struct ClipsList: View {
         let clips = clips
         let available = Set(PhotoVault.assets(for: clips.map(\.media)).map(\.entry))
         // A clip of a film kept as a file (FilmFiles.swift) is here when its file is.
-        let missing = clips.filter { FilmPreviews.local($0) == nil && !available.contains($0.media) && !($0.media.file != nil && FilmFiles.url(for: $0.media) != nil) }.count
+        let missing = clips.filter { clip in
+            FilmPreviews.local(clip) == nil && !available.contains(clip.media)
+                && !FilmFiles.hasLinkedSource(clip.media) && FilmFiles.url(for: clip.media) == nil
+        }.count
         VStack(alignment: .leading, spacing: 6) {
             ForEach(Array(clips.enumerated()), id: \.element.id) { index, clip in
                 ClipRow(clip: clip, number: index + 1)
