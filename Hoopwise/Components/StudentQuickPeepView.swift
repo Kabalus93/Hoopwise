@@ -447,6 +447,8 @@ struct StudentQuickPeepView: View {
     @ViewBuilder private var peepCard: some View {
             VStack(spacing: 10) {
                 AthleteCardFlip(student: student)
+                EarnedBadgeRow(studentId: student.id)
+                    .frame(maxWidth: 420)
                 // Their level in the group, for the coach — beside the card, not on it.
                 HStack(spacing: 8) {
                     SkillLevelMark(studentId: student.id)

@@ -94,7 +94,22 @@ struct AthleteCardFront: View {
             middle
             HStack(spacing: 4) {
                 monthPill
-                ForEach(card.emblems) { role in ArchetypeBadge(archetype: role, size: 25) }
+                if !card.rackEmblems.isEmpty {
+                    HStack(spacing: 4) {
+                        ForEach(card.rackEmblems.prefix(4)) { role in
+                            RackDisc(badge: role, size: 26)
+                        }
+                        if card.rackEmblems.count > 4 {
+                            Text("+\(card.rackEmblems.count - 4)")
+                                .font(.system(size: 12, weight: .bold, design: .rounded))
+                                .foregroundStyle(AthleteCardStyle.label)
+                                .frame(width: 26, height: 26)
+                                .background(.black.opacity(0.06), in: Circle())
+                        }
+                    }
+                    .fixedSize()
+                    .padding(.leading, 4)
+                }
             }
             statsGrid
         }
@@ -254,8 +269,9 @@ struct AthleteCardFront: View {
     private var monthPill: some View {
         Text(w.month(card.month).uppercased())
             .font(.system(size: 12, weight: .bold))
+            .lineLimit(1).minimumScaleFactor(0.8)
             .foregroundStyle(.white)
-            .padding(.horizontal, 20)
+            .padding(.horizontal, card.rackEmblems.isEmpty ? 20 : 12)
             .padding(.vertical, 6)
             .background(Capsule().fill(accent))
             .frame(height: 44)

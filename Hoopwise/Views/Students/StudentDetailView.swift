@@ -48,6 +48,8 @@ struct StudentDetailView: View {
                     .frame(maxWidth: 420)
                     .padding(.horizontal, 16)
                     .padding(.top, 12)
+                EarnedBadgeRow(studentId: student.id)
+                    .frame(maxWidth: 420)
                 // Their level in the group, for the coach — beside the card, not on it.
                 HStack(spacing: 8) {
                     SkillLevelMark(studentId: student.id)

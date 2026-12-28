@@ -187,10 +187,12 @@ enum RollCallPhotos {
     static func upgradeStoredPhotos(_ dataManager: SwiftDataManager) async {
         guard PhotoVault.status == .authorized || PhotoVault.status == .limited else { return }
         var updates: [UUID: String] = [:]
+        var originals: [UUID: String] = [:]
         var moved: [String] = []
         for session in dataManager.sessionEvents {
             guard let stored = session.attendancePhotoPath, !stored.isEmpty,
                   !stored.hasPrefix("http") else { continue }
+            originals[session.id] = stored
             if var ref = RollCallPhotoRef(stored: stored) {
                 guard ref.cloudId == nil else { continue }
                 if let cloud = cloudId(for: ref.localId) {
@@ -209,7 +211,7 @@ enum RollCallPhotos {
         }
         if !moved.isEmpty { PhotoVault.file(localIds: moved, inAlbumNamed: albumName) }
         if !updates.isEmpty {
-            dataManager.setAttendancePhotoReferences(updates)
+            dataManager.setAttendancePhotoReferences(updates, replacing: originals)
             debugLog("📷 roll call: \(moved.count) photos moved to Photos, \(updates.count - moved.count) references completed")
         }
     }

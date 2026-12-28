@@ -362,7 +362,8 @@ struct LiveTeamPanel: View {
             let spacing: CGFloat = short ? 4 : 8
             let prompts = pendingSubs
             let asking = stealAsk != nil && !opposingFloor.isEmpty
-            let benchHeight: CGFloat = (bench.isEmpty ? 0 : 84) + (prompts.isEmpty ? 0 : 60) + (asking ? 62 : 0)
+            let inlineBench = court == nil && !bench.isEmpty
+            let benchHeight: CGFloat = (inlineBench ? 84 : 0) + (prompts.isEmpty ? 0 : 60) + (asking ? 62 : 0)
             // Tall enough for a thumb, never a slab (an iPad's height / 5).
             let cap: CGFloat = court != nil ? 190 : 150
             let rowHeight = min(cap, max(short ? 1 : 56, (proxy.size.height - benchHeight - spacing * CGFloat(count - 1)) / CGFloat(count)))
@@ -377,7 +378,7 @@ struct LiveTeamPanel: View {
                 if !short { Spacer(minLength: 0) }
                 if asking { stealAskStrip }
                 if !prompts.isEmpty { plannedStrip(prompts) }
-                if !bench.isEmpty { benchStrip }
+                if inlineBench { benchStrip }
             }
             .overlay { assistLine }
             .overlay { subGhost }
@@ -622,7 +623,7 @@ struct LiveTeamPanel: View {
     /// The short name under a bench photo: the given name for a pinyin name
     /// (family name first — two "Wú" on one bench told nobody apart), the
     /// first word otherwise.
-    private func benchName(_ student: Student) -> String {
+    static func benchName(_ student: Student) -> String {
         let name = student.primaryDisplayName
         let parts = name.split(separator: " ").map(String.init)
         guard parts.count > 1 else { return name }
@@ -650,7 +651,7 @@ struct LiveTeamPanel: View {
                             .accessibilityLabel("\(benchPoints) points")
                     }
                 }
-            Text(benchName(student))
+            Text(Self.benchName(student))
                 .font(.system(size: 11, weight: .semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -1169,3 +1170,162 @@ struct LiveTeamPanel: View {
     }
 }
 
+
+/// The floor and stat island share one height. Benches occupy a separate
+/// row so both teams can use a common substitute without duplicating them.
+struct CourtBenches: View {
+    @Binding var game: SessionGame
+    let teams: [GameTeam]
+    let students: [Student]
+    let court: CourtBoard
+    let plannedSubs: [PlannedSub]
+    let period: Int
+    let short: Bool
+    @State private var choosing: Student?
+    @State private var drag: (player: Student, point: CGPoint)?
+    @Environment(\.colorScheme) private var colorScheme
+    private var zh: Bool { LocalizationManager.shared.currentLanguage == .chinese }
+
+    private func players(_ ids: [UUID]) -> [Student] {
+        ids.compactMap { id in students.first { $0.id == id } }
+    }
+
+    private func bench(_ team: GameTeam) -> [UUID] {
+        Array(team.playerIds.dropFirst(game.onCourtCount(of: team)))
+    }
+
+    var body: some View {
+        if game.commonBench?.isEmpty == false || (game.commonBench == nil && teams.contains { !bench($0).isEmpty }) {
+            HStack(spacing: 8) {
+                if let ids = game.commonBench {
+                    strip(ids, team: nil)
+                } else {
+                    ForEach(teams) { team in
+                        if bench(team).isEmpty {
+                            Color.clear.frame(maxWidth: .infinity)
+                        } else {
+                            strip(bench(team), team: team)
+                        }
+                    }
+                }
+            }
+            .frame(height: short ? 54 : 72)
+            .overlay {
+                GeometryReader { proxy in
+                    if let drag {
+                        let origin = proxy.frame(in: .global).origin
+                        StudentAvatarView(student: drag.player, size: 46)
+                            .shadow(radius: 5)
+                            .position(x: drag.point.x - origin.x, y: drag.point.y - origin.y)
+                            .allowsHitTesting(false)
+                    }
+                }
+            }
+            .popover(item: $choosing) { incoming in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text(zh ? "\(incoming.primaryDisplayName) 换下谁？" : "\(incoming.primaryDisplayName) in for…")
+                            .font(.headline)
+                        ForEach(teams) { team in
+                            if game.commonBench != nil || bench(team).contains(incoming.id) {
+                                Text(GameTeam.localizedColorName(team.name))
+                                    .font(.caption.bold()).foregroundStyle(.secondary)
+                                ForEach(players(Array(team.playerIds.prefix(game.onCourtCount(of: team))))) { out in
+                                    Button {
+                                        choosing = nil
+                                        substitute(incoming.id, for: out.id, team: team)
+                                    } label: {
+                                        HStack {
+                                            StudentAvatarView(student: out, size: 30)
+                                            Text(out.primaryDisplayName)
+                                            Spacer()
+                                            Text("\(game.stats(for: out.id)?.points ?? 0)").monospacedDigit()
+                                        }
+                                        .frame(minHeight: 40).contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .accessibilityIdentifier("live.sub.out")
+                                }
+                            }
+                        }
+                    }
+                    .padding(14)
+                }
+                .frame(width: 272, height: short ? 226 : 420)
+                .presentationCompactAdaptation(.popover)
+            }
+        }
+    }
+
+    private func strip(_ ids: [UUID], team: GameTeam?) -> some View {
+        let color = team?.displayColor(for: colorScheme) ?? Color.secondary
+        return HStack(spacing: 6) {
+            VStack(spacing: 2) {
+                Image(systemName: "arrow.left.arrow.right")
+                Text(zh ? "替补" : "BENCH").font(.system(size: 10, weight: .heavy))
+            }
+            .foregroundStyle(color)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(players(ids)) { student in
+                        Button { choosing = student } label: {
+                            VStack(spacing: 2) {
+                                StudentAvatarView(student: student, size: short ? 30 : 42)
+                                    .overlay(alignment: .topTrailing) {
+                                        if let points = game.stats(for: student.id)?.points, points > 0 {
+                                            Text("\(points)").font(.system(size: 10, weight: .bold))
+                                                .foregroundStyle(.white).padding(3)
+                                                .background(.black.opacity(0.8), in: Capsule()).offset(x: 6)
+                                        }
+                                    }
+                                Text(LiveTeamPanel.benchName(student))
+                                    .font(.system(size: 11, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                            }
+                            .frame(width: 56, height: short ? 50 : 66)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(game.status == .completed)
+                        .accessibilityIdentifier("live.bench.player")
+                        .simultaneousGesture(subDrag(student))
+                    }
+                }
+            }
+            .scrollDisabled(drag != nil)
+        }
+        .padding(.horizontal, 10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(RoundedRectangle(cornerRadius: 14).strokeBorder(color.opacity(0.35), style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("live.bench")
+    }
+
+    private func subDrag(_ student: Student) -> some Gesture {
+        DragGesture(minimumDistance: 8, coordinateSpace: .global)
+            .onChanged { value in
+                guard game.status != .completed,
+                      drag != nil || -value.translation.height > abs(value.translation.width) else { return }
+                drag = (student, value.location)
+            }
+            .onEnded { value in
+                defer { drag = nil }
+                guard drag?.player.id == student.id, let hit = court.card(at: value.location),
+                      let team = teams.first(where: { $0.id == hit.team }) else { return }
+                substitute(student.id, for: hit.player, team: team)
+            }
+    }
+
+    private func substitute(_ incoming: UUID, for outgoing: UUID, team: GameTeam) {
+        let count = game.onCourtCount(of: team)
+        guard game.status != .completed,
+              team.playerIds.prefix(count).contains(outgoing),
+              (game.commonBench ?? bench(team)).contains(incoming),
+              game.canSubstitute(in: incoming, out: outgoing, team: team.id) else { return }
+        let answered = plannedSubs.filter { $0.playerIn == incoming && $0.shows(inPeriod: period) }.map(\.id)
+        court.closeRebound()
+        withAnimation(.snappy) {
+            game.substitute(in: incoming, out: outgoing, team: team.id, onCourt: count, answering: answered)
+        }
+        CourtHaptics.play(.medium)
+    }
+}

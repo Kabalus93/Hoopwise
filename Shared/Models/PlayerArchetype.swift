@@ -1,35 +1,14 @@
 import SwiftUI
 
-// PLAYER BADGES (8 Dec 2026, Luther: "a small in app badge for each player —
-// shooter, passer, rebounder, playmaker, point guard (can handle the ball) …
-// when splitting teams, I want each team to have one of those … assigning an
-// animal to each archetype to keep it fun and engaging, but also let the
-// psychology of each animal correspond to the archetype").
-//
-// SEVEN, each an animal from the sheet he chose (Assets.xcassets/Badges —
-// cut from that sheet; see CLAUDE.md for the art's source). All seven are
-// POSITIVE, so players may see them — unlike the level names.
-//
-//   Point guard   Seal          keeps the ball balanced and under control
-//   Shooter       Hummingbird   holds still, then hits a tiny target exactly
-//   Playmaker     Orca          hunts as a team: reads the play, sets others up
-//   Finisher      Ram           charges straight in, never shy of contact
-//   Rebounder     Gorilla       long arms and strength: the space is theirs
-//   Defender      Bear          guards its ground; nobody gets past
-//   All-rounder   Octopus       eight arms, a hand in everything, adapts
-//
-// (Passer and Playmaker are ONE badge — the Orca — so a team split has one
-// "sets others up" role to spread, not two that overlap.)
-//
-// BadgeShelf tracks achievements. PlayerBadges retains the single split role.
-
+// Stable role IDs are used in team balancing and in previously synced evaluations.
+// Medals and one-off achievements live in RackBadge and never enter a team split.
 enum PlayerArchetype: String, CaseIterable, Identifiable, Codable, Sendable {
     case pointGuard, shooter, playmaker, finisher, rebounder, defender, allRounder
     var id: String { rawValue }
 
     func title(chinese zh: Bool) -> String {
         switch self {
-        case .pointGuard: zh ? "控球手" : "Point guard"
+        case .pointGuard: zh ? "控球手" : "Handles"
         case .shooter: zh ? "射手" : "Shooter"
         case .playmaker: zh ? "组织者" : "Playmaker"
         case .finisher: zh ? "终结者" : "Finisher"
@@ -41,12 +20,12 @@ enum PlayerArchetype: String, CaseIterable, Identifiable, Codable, Sendable {
 
     func animal(chinese zh: Bool) -> String {
         switch self {
-        case .pointGuard: zh ? "海豹" : "Seal"
-        case .shooter: zh ? "蜂鸟" : "Hummingbird"
+        case .pointGuard: zh ? "狐狸" : "Fox"
+        case .shooter: zh ? "游隼" : "Peregrine"
         case .playmaker: zh ? "虎鲸" : "Orca"
-        case .finisher: zh ? "公羊" : "Ram"
-        case .rebounder: zh ? "大猩猩" : "Gorilla"
-        case .defender: zh ? "熊" : "Bear"
+        case .finisher: zh ? "美洲豹" : "Jaguar"
+        case .rebounder: zh ? "狞猫" : "Caracal"
+        case .defender: zh ? "灰熊" : "Grizzly"
         case .allRounder: zh ? "章鱼" : "Octopus"
         }
     }
@@ -54,13 +33,13 @@ enum PlayerArchetype: String, CaseIterable, Identifiable, Codable, Sendable {
     /// Why this animal — said to the player.
     func why(chinese zh: Bool) -> String {
         switch self {
-        case .pointGuard: zh ? "海豹能把球稳稳顶在鼻尖上：球在手里，一切尽在掌控。" : "A seal keeps the ball balanced on its nose: the ball is safe with them, and under control."
-        case .shooter: zh ? "蜂鸟悬停不动，然后精准命中最小的目标。" : "A hummingbird holds perfectly still, then hits the smallest target exactly."
-        case .playmaker: zh ? "虎鲸成群合作捕猎：读懂局面，为同伴创造机会。" : "Orcas hunt as a team: they read the play and set the others up."
-        case .finisher: zh ? "公羊直冲向前，从不怕对抗。" : "A ram charges straight in and is never shy of contact."
-        case .rebounder: zh ? "大猩猩臂长力大：篮下那块地方是它的。" : "A gorilla has the long arms and the strength: the space under the rim is theirs."
-        case .defender: zh ? "熊守着自己的地盘，谁也别想过去。" : "A bear guards its ground; nobody gets past."
-        case .allRounder: zh ? "章鱼有八只手，什么都能做，随时适应。" : "An octopus has eight arms: a hand in everything, and it adapts."
+        case .pointGuard: zh ? "像狐狸一样压低重心，虚晃一下，再变向突破。" : "Like a fox, stay low, sell the fake and change direction without losing control."
+        case .shooter: zh ? "游隼俯冲时紧盯目标。瞄准篮筐，稳稳出手。" : "A peregrine locks onto one target. Find your spot and trust your release."
+        case .playmaker: zh ? "虎鲸靠默契配合捕猎。读懂防守，为队友创造机会。" : "Orcas hunt together. Read the defence and create an opening for a teammate."
+        case .finisher: zh ? "像美洲豹一样抓住空当，果断完成最后一击。" : "A jaguar commits to the pounce. Take the opening and finish the play."
+        case .rebounder: zh ? "狞猫能跃起捕鸟。判断落点，在最高点双手抓牢篮板。" : "A caracal leaps to catch prey in midair. Meet the ball at its highest point with both hands."
+        case .defender: zh ? "像灰熊一样站稳脚步，封住突破路线，伺机出手。" : "Like a grizzly, hold your ground, close the lane and challenge the shot."
+        case .allRounder: zh ? "像章鱼一样多面，球队需要什么，你就能补上什么。" : "An octopus can reach in many directions. You give your team several ways to win."
         }
     }
 
@@ -73,18 +52,18 @@ enum PlayerArchetype: String, CaseIterable, Identifiable, Codable, Sendable {
         case .finisher: zh ? "终结 8 分或场均进 4 球" : "Finishing 8/10 or 4 basket equivalents per game"
         case .rebounder: zh ? "场均 4 个篮板" : "4 rebounds per game"
         case .defender: zh ? "防守 8 分或场均抢断和盖帽合计 2 次" : "Defense 8/10 or 2 steals and blocks combined per game"
-        case .allRounder: zh ? "获得其他任意 3 枚徽章" : "Earn three other badges"
+        case .allRounder: zh ? "获得其他 6 枚核心徽章中的任意 3 枚" : "Earn three of the six other core badges"
         }
     }
 
     var artName: String {
         switch self {
-        case .pointGuard: "badge-seal"
-        case .shooter: "badge-hummingbird"
+        case .pointGuard: "badge-fox"
+        case .shooter: "badge-peregrine"
         case .playmaker: "badge-orca"
-        case .finisher: "badge-ram"
-        case .rebounder: "badge-gorilla"
-        case .defender: "badge-bear"
+        case .finisher: "badge-jaguar"
+        case .rebounder: "badge-caracal"
+        case .defender: "badge-grizzly"
         case .allRounder: "badge-octopus"
         }
     }
@@ -225,6 +204,7 @@ struct ArchetypeBadge: View {
 struct BadgeShelf: Equatable {
     var earned: Set<PlayerArchetype> = []
     var progress: [PlayerArchetype: Double] = [:]
+    var stamps: [String: BadgeStamp] = [:]
     var ordered: [PlayerArchetype] {
         PlayerArchetype.allCases.filter { earned.contains($0) }.sorted {
             if $0 == .allRounder || $1 == .allRounder { return $0 == .allRounder && $1 != .allRounder }
@@ -239,7 +219,10 @@ struct BadgeShelf: Equatable {
             let values = axes.compactMap { axis in
                 skills[axis]?.value ?? evaluation?.rating(axis).map(Double.init)
             }
-            if !values.isEmpty { result[role] = values.reduce(0,+) / Double(values.count) / 8 }
+            // A single Vision rating must not also award Playmaker.
+            if values.count == axes.count, !values.isEmpty {
+                result[role] = values.reduce(0,+) / Double(values.count) / 8
+            }
         }
         guard lines.count >= 3 else { return result }
         let n = Double(lines.count)
@@ -270,15 +253,14 @@ struct BadgeShelf: Equatable {
 
     static func build(students: [Student], programs: [Program], evaluations: [UUID: SkillsEvaluation],
                       blends: [UUID: SkillBlend.ClassBlend], sessions: [SessionEvent], now: Date) -> [UUID: Self] {
-        let completed = Set(sessions.flatMap { $0.games.filter { $0.status == .completed }.map(\.id) })
-        let games = GameLedger.lines(sessions: sessions, now: now)
+        let history = BadgeHistory(sessions: sessions, now: now)
         var groups: [UUID: UUID] = [:]
         var values: [UUID: [PlayerArchetype: Double]] = [:]
         for student in students {
             let id = student.id
             let group = AthleteCardFacts.comparisonClass(of: student, in: programs)?.id
             groups[id] = group
-            let lines = (games[id] ?? []).filter { completed.contains($0.gameId) && (group == nil || $0.programId == group) }
+            let lines = (history.games[id] ?? []).filter { group == nil || $0.programId == group }
             values[id] = scores(group.flatMap { blends[$0]?.athletes[id] } ?? [:], evaluation: evaluations[id], lines: lines)
         }
         return values.reduce(into: [:]) { output, entry in
@@ -286,7 +268,20 @@ struct BadgeShelf: Equatable {
             let peers = groups[id].map { group in
                 groups.compactMap { other, g in g == group && other != id ? values[other] : nil }
             } ?? []
-            output[id] = award(scores: entry.value, peers: peers, previous: evaluations[id]?.earnedBadges ?? [])
+            let record = evaluations[id]
+            var stamps = record?.badgeStamps ?? [:]
+            stamps.merge(history.awards[id] ?? [:], uniquingKeysWith: BadgeStamp.earliest)
+            let previous = (record?.earnedBadges ?? []).union(stamps.keys.compactMap(PlayerArchetype.init(rawValue:)))
+            var shelf = award(scores: entry.value, peers: peers, previous: previous)
+            // Legacy membership has no date. Only stamp first-time unlocks.
+            for role in shelf.earned.subtracting(previous) { stamps[role.rawValue] = BadgeStamp(date: now) }
+            let skills = groups[id].flatMap { blends[$0]?.athletes[id] }
+            for (axis, badge) in [(DrillAttribute.footwork, RackBadge.footwork), (.gameIQ, .vision)] {
+                let rating = skills?[axis]?.value ?? record?.rating(axis).map(Double.init)
+                if (rating ?? 0) >= 8, stamps[badge.rawValue] == nil { stamps[badge.rawValue] = BadgeStamp(date: now) }
+            }
+            shelf.stamps = stamps
+            output[id] = shelf
         }
     }
 }

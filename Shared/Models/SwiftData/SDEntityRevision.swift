@@ -13,6 +13,8 @@ enum RevisionEntityType: String, Codable, CaseIterable {
     /// attendance photo — with revisions in place that situation is at
     /// least recoverable from the version history.
     case session
+    /// Per-key sync records, independent of restore history.
+    case sessionLive
 }
 
 /// Reason a revision was created. Used to render the version-history list.

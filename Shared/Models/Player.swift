@@ -848,6 +848,9 @@ struct SkillsEvaluation: Codable, Hashable, Sendable {
     /// (PlayerBadges). In the same JSON, written only when set.
     var badge: String?
     var earnedBadges: Set<PlayerArchetype> = []
+    // String keys preserve awards introduced by a newer client. Old core
+    // unlocks may have no stamp because the old format kept no date.
+    var badgeStamps: [String: BadgeStamp] = [:]
     /// True once this evaluation holds only ratings the coach set skill by
     /// skill (26 Nov 2026). Until then Edit filled every unrated skill with
     /// a 5 and Save stored all eight; `sweepUnsetRatings` clears those once
@@ -999,6 +1002,7 @@ struct SkillsEvaluation: Codable, Hashable, Sendable {
         axes = try container.decodeIfPresent([String: Int].self, forKey: .axes) ?? [:]
         history = (try? container.decodeIfPresent([EvaluationSnapshot].self, forKey: .history)) ?? []
         focus = (try? container.decodeIfPresent([String].self, forKey: .focus)) ?? []
+        badgeStamps = (try? container.decode([String: BadgeStamp].self, forKey: .badgeStamps)) ?? [:]
         earnedBadges = (try? container.decode(Set<PlayerArchetype>.self, forKey: .earnedBadges)) ?? []
         badge = try? container.decodeIfPresent(String.self, forKey: .badge)
         swept = (try? container.decodeIfPresent(Bool.self, forKey: .swept)) ?? false
@@ -1016,7 +1020,7 @@ struct SkillsEvaluation: Codable, Hashable, Sendable {
         // Every evaluation as it stood (25 Nov 2026)
         case history
         case focus
-        case badge, earnedBadges
+        case badge, earnedBadges, badgeStamps
         case swept
     }
     
@@ -1032,6 +1036,7 @@ struct SkillsEvaluation: Codable, Hashable, Sendable {
         if !axes.isEmpty { try container.encode(axes, forKey: .axes) }
         if !history.isEmpty { try container.encode(history, forKey: .history) }
         if !focus.isEmpty { try container.encode(focus, forKey: .focus) }
+        if !badgeStamps.isEmpty { try container.encode(badgeStamps, forKey: .badgeStamps) }
         if !earnedBadges.isEmpty { try container.encode(earnedBadges.sorted { $0.rawValue < $1.rawValue }, forKey: .earnedBadges) }
         if let badge { try container.encode(badge, forKey: .badge) }
         if swept { try container.encode(true, forKey: .swept) }

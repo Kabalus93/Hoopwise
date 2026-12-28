@@ -491,9 +491,21 @@ struct CourtCard: View {
         let lines = CourtFigures.lines(stats: stats, shooting: shooting, threes: threes, freeThrows: freeThrows, chinese: zh)
         return ViewThatFits(in: .vertical) {
             if height < 68 {
-                HStack(spacing: 5) {
-                    names(secondName: false)
-                    statRow(lines.main + lines.more, size: 12, scales: true)
+                GeometryReader { geo in
+                    let nameWidth = min(110, geo.size.width * 0.35)
+                    HStack(spacing: 8) {
+                        names(secondName: false)
+                            .frame(width: nameWidth, alignment: photoLeading ? .leading : .trailing)
+                            .clipped()
+                        ViewThatFits(in: .horizontal) {
+                            statRow(lines.main + lines.more, size: 12, scales: false).fixedSize()
+                            statRow(lines.main + lines.more.filter { $0.value != "0" }, size: 11, scales: false).fixedSize()
+                            statRow(lines.main, size: 12, scales: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: photoLeading ? .trailing : .leading)
+                        .clipped()
+                    }
+                    .frame(height: geo.size.height)
                 }
             }
             card(lines, secondName: true)
@@ -1261,7 +1273,7 @@ struct CourtClock: View {
         } label: {
             VStack(spacing: short ? 0 : 4) {
                 Text(digits)
-                    .font(.system(size: short ? 25 : 42, weight: .heavy, design: .rounded))
+                    .font(.system(size: short ? 23 : 42, weight: .heavy, design: .rounded))
                     .monospacedDigit()
                     .lineLimit(1)
                     .foregroundStyle(running ? digitTint : Color.primary.opacity(0.55))

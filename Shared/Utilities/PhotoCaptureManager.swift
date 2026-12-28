@@ -35,10 +35,10 @@ class PhotoCaptureManager {
         return folder
     }
 
-    /// Canonical *relative* path stored on the model
-    /// (`AttendancePhotos/attendance_<id>.jpg`).
+    /// A unique relative path per capture lets a late Photos callback
+    /// distinguish the original file from a subsequent retake.
     private func relativePath(forSession sessionId: UUID) -> String {
-        "\(Self.attendanceFolder)/attendance_\(sessionId.uuidString).jpg"
+        "\(Self.attendanceFolder)/attendance_\(sessionId.uuidString)_\(UUID().uuidString).jpg"
     }
 
     // MARK: - Save Compressed Photo
@@ -68,10 +68,10 @@ class PhotoCaptureManager {
         let finalData = compressToTargetSize(imageData, targetSizeKB: 900, image: resizedImage)
 
         let relative = relativePath(forSession: sessionId)
-        let filePath = attendancePhotosDirectory.appendingPathComponent("attendance_\(sessionId.uuidString).jpg")
+        let filePath = attendancePhotosDirectory.appendingPathComponent((relative as NSString).lastPathComponent)
 
         do {
-            try finalData.write(to: filePath)
+            try finalData.write(to: filePath, options: .atomic)
             let sizeKB = Double(finalData.count) / 1024.0
             debugLog("✅ Saved attendance photo: \(relative) (\(String(format: "%.1f", sizeKB))KB)")
             // Return the *relative* path so the stored value survives container
@@ -142,9 +142,9 @@ class PhotoCaptureManager {
             if let smaller = resized.jpegData(compressionQuality: quality) { data = smaller }
         }
         let relative = relativePath(forSession: sessionId)
-        let filePath = attendancePhotosDirectory.appendingPathComponent("attendance_\(sessionId.uuidString).jpg")
+        let filePath = attendancePhotosDirectory.appendingPathComponent((relative as NSString).lastPathComponent)
         do {
-            try data.write(to: filePath)
+            try data.write(to: filePath, options: .atomic)
             return relative
         } catch {
             debugLog("❌ Failed to save photo: \(error)")

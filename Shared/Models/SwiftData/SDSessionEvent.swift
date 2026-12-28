@@ -330,6 +330,7 @@ enum StoredJSON {
         "startedAt", "endedAt", "winningTeamId", "playersPerSide", "plannedSubsDone", "tracksShots",
         "commonBench", "benchTeams", "secondsOnCourt", "plusMinus", "stealLog",
         "role", "starters", "misses", "turnovers", "assisterId", "more",
+        "events", "periods", "clockSeconds", "quarterEnds", "floorOrder", "film",
     ]
 
     static func readsWhole<T: Codable>(_ data: Data, as type: T.Type) -> Bool {

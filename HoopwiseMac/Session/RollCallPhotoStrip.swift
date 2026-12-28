@@ -115,7 +115,7 @@ struct RollCallPhotoStrip: View {
         data.setSessionAttendancePhoto(sessionId: session.id, path: path)
         #if !HOOPWISE_MACDEV
         if let reference = await RollCallPhotos.save(image, for: session.id) {
-            data.setAttendancePhotoReferences([session.id: reference])
+            data.setAttendancePhotoReferences([session.id: reference], replacing: [session.id: path])
         }
         #endif
     }

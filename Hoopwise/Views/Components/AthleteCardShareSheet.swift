@@ -25,7 +25,10 @@ struct AthleteCardShareSheet: View {
         var result = dataManager.athleteCard(for: student, coachLine: coachLine, backdrop: backdrop,
                                 period: month.map { .month($0) } ?? .live, shared: true,
                                 back: back, highlightId: highlight)
-        if showBadges { result.emblems = dataManager.badgeShelves[student.id]?.ordered ?? [] }
+        if !showBadges {
+            result.emblems = []
+            result.achievements = []
+        }
         return result
     }
     /// Only a cut-out photo has a background to choose.
@@ -36,7 +39,7 @@ struct AthleteCardShareSheet: View {
             ScrollView {
                 VStack(spacing: 20) {
                     preview
-                    if dataManager.badgeShelves[student.id]?.earned.isEmpty == false {
+                    if dataManager.badgeShelves[student.id]?.collection.isEmpty == false {
                         Toggle(isChinese ? "显示已获得的徽章" : "Show earned badges", isOn: $showBadges)
                             .frame(maxWidth: 620)
                     }

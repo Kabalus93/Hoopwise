@@ -166,7 +166,10 @@ struct PlayerCardSheet: View {
         guard let student else { return nil }
         var result = data.athleteCard(for: student, coachLine: coachLine, backdrop: backdrop, period: .month(month), shared: true,
                                        back: back, highlightId: highlight)
-        if showBadges { result.emblems = data.badgeShelves[studentId]?.ordered ?? [] }
+        if !showBadges {
+            result.emblems = []
+            result.achievements = []
+        }
         return result
     }
     private var stem: String {
@@ -185,7 +188,7 @@ struct PlayerCardSheet: View {
                         ForEach(AthleteCardFacts.monthChoices(), id: \.self) { Text(AthleteCardMonth.label($0, chinese: zh)).tag($0) }
                     }
                     .accessibilityIdentifier("cardPrint.month")
-                    if data.badgeShelves[studentId]?.earned.isEmpty == false {
+                    if data.badgeShelves[studentId]?.collection.isEmpty == false {
                         Toggle(tr("Show earned badges", "显示已获得的徽章"), isOn: $showBadges)
                     }
                     CardBackPicker(back: $back, chinese: zh)
@@ -223,7 +226,7 @@ struct PlayerCardSheet: View {
                 month = choices.first { Calendar.current.isDate($0, equalTo: shown, toGranularity: .month) } ?? choices.first ?? month
             }
         }
-        .task(id: "\(showBadges)|\(data.badgeShelves[studentId]?.ordered.map(\.rawValue).joined() ?? "")|\(coachLine)|\(month.timeIntervalSince1970)|\(String(describing: backdrop))|\(back.rawValue)|\(highlight ?? "")") { makeImage() }
+        .task(id: "\(showBadges)|\(data.badgeShelves[studentId]?.collection.map(\.rawValue).joined() ?? "")|\(coachLine)|\(month.timeIntervalSince1970)|\(String(describing: backdrop))|\(back.rawValue)|\(highlight ?? "")") { makeImage() }
         .fileExporter(isPresented: Binding(get: { exporting != nil }, set: { if !$0 { exporting = nil } }),
                       document: DataDocument(data: exporting?.data ?? Data()),
                       contentType: exporting?.type ?? .png, defaultFilename: exporting?.name) { result in

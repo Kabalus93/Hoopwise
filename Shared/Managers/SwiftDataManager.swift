@@ -19,7 +19,7 @@ typealias DataManager = SwiftDataManager
 /// unexcused absence consumes a bundle session under agreement clause 4, while
 /// a student whose attendance has not been taken yet must consume nothing.
 /// Three stored arrays give four states — membership in one of them, or none.
-enum AttendanceTriState {
+enum AttendanceTriState: String, Codable {
     case unmarked, present, excused, absent
 }
 
@@ -347,6 +347,7 @@ class SwiftDataManager: ObservableObject {
             assertionFailure("resetAllDataForTesting called on a real store")
             return
         }
+        try? modelContext.delete(model: SDEntityRevision.self)
         try? modelContext.delete(model: SDSessionEvent.self)
         try? modelContext.delete(model: SDMicroCycle.self)
         try? modelContext.delete(model: SDProgram.self)
@@ -815,7 +816,10 @@ class SwiftDataManager: ObservableObject {
 
         // Batch new unlocks into the existing synced skills blob. Never replace
         // a fresher evaluation with a cached one, or create a record on fetch failure.
-        let additions = shelves.filter { !$0.value.earned.isSubset(of: evaluations[$0.key]?.earnedBadges ?? []) }
+        let additions = shelves.filter { id, shelf in
+            !shelf.earned.isSubset(of: evaluations[id]?.earnedBadges ?? []) ||
+            shelf.stamps != (evaluations[id]?.badgeStamps ?? [:])
+        }
         guard !additions.isEmpty, let rows = try? modelContext.fetch(FetchDescriptor<SDPlayer>()) else { return }
         var changed = false
         for (id, shelf) in additions {
@@ -828,7 +832,9 @@ class SwiftDataManager: ObservableObject {
                 modelContext.insert(row)
             }
             var skills = row.getSkills()
-            guard !shelf.earned.isSubset(of: skills.earnedBadges) else { continue }
+            let merged = skills.badgeStamps.merging(shelf.stamps, uniquingKeysWith: BadgeStamp.earliest)
+            guard merged != skills.badgeStamps || !shelf.earned.isSubset(of: skills.earnedBadges) else { continue }
+            skills.badgeStamps = merged
             skills.earnedBadges.formUnion(shelf.earned)
             row.setSkills(skills)
             row.updatedAt = now
@@ -906,6 +912,8 @@ class SwiftDataManager: ObservableObject {
             cachedMicroCycles = localizedPhases(sdMicroCycles.map { $0.toStruct() })
             
             let sdSessions = try modelContext.fetch(FetchDescriptor<SDSessionEvent>())
+            do { try mergeLiveChanges(into: sdSessions) }
+            catch { errorMessage = "Could not merge session changes: \(error.localizedDescription)" }
             cachedSessionEvents = Self.withDerivedNames(
                 sdSessions.map { $0.toStruct() },
                 programs: cachedPrograms, phases: cachedMicroCycles)
@@ -1540,7 +1548,9 @@ class SwiftDataManager: ObservableObject {
                 sdPlayer.setSecondaryParentInfo(player.secondaryParentInfo)
                 sdPlayer.setContractInfo(player.contractInfo)
                 var updatedSkills = player.skills
-                updatedSkills.earnedBadges.formUnion(sdPlayer.getSkills().earnedBadges)
+                let stored = sdPlayer.getSkills()
+                updatedSkills.earnedBadges.formUnion(stored.earnedBadges)
+                updatedSkills.badgeStamps.merge(stored.badgeStamps, uniquingKeysWith: BadgeStamp.earliest)
                 sdPlayer.setSkills(updatedSkills)
                 sdPlayer.coachNotes = player.coachNotes
                 sdPlayer.medicalNotes = player.medicalNotes
@@ -2240,6 +2250,7 @@ class SwiftDataManager: ObservableObject {
         let event = normalized
         let sdSession = SDSessionEvent.from(event)
         modelContext.insert(sdSession)
+        recordLiveChanges(from: .init(), to: sdSession)
         
         // Save to local storage immediately
         do {
@@ -2280,6 +2291,7 @@ class SwiftDataManager: ObservableObject {
         do {
             let descriptor = FetchDescriptor<SDSessionEvent>(predicate: #Predicate { $0.id == event.id })
             if let sdSession = try modelContext.fetch(descriptor).first {
+                if !keepLiveFields { SessionLiveEdit.merge(try liveRows(for: event.id), into: sdSession) }
                 // Debug: Log games before save
                 debugLog("🎮 [DEBUG] updateSessionEvent: \(event.title)")
                 debugLog("   - Input games count: \(event.games.count)")
@@ -2322,7 +2334,9 @@ class SwiftDataManager: ObservableObject {
                 incoming.updatedAt = Date()
                 // Never burn a derived name into the stored column.
                 incoming.title = titleToPersist(for: event)
+                let liveBefore = keepLiveFields ? nil : SessionLiveEdit.State(sdSession)
                 sdSession.apply(incoming)
+                if let liveBefore { recordLiveChanges(from: liveBefore, to: sdSession) }
 
                 // Debug: Verify games were set
                 debugLog("   - Saved games count: \(sdSession.games.count)")
@@ -2363,6 +2377,7 @@ class SwiftDataManager: ObservableObject {
     func appendSessionGame(toSessionId sessionId: UUID, game: SessionGame) {
         mutateSession(id: sessionId, reason: .manualEdit) { sd in
             var games = sd.games
+            guard !games.contains(where: { $0.id == game.id }) else { return }
             games.append(game)
             sd.games = games
         }
@@ -2546,14 +2561,18 @@ class SwiftDataManager: ObservableObject {
     /// Roll-call photos moved into Photos (RollCallPhotos.upgradeStoredPhotos):
     /// the same photo, now named by reference — one save, no revisions (the
     /// photo did not change, only where it lives).
-    func setAttendancePhotoReferences(_ references: [UUID: String]) {
+    func setAttendancePhotoReferences(_ references: [UUID: String], replacing originals: [UUID: String]) {
         guard !references.isEmpty else { return }
         do {
             let ids = Array(references.keys)
             let descriptor = FetchDescriptor<SDSessionEvent>(predicate: #Predicate { ids.contains($0.id) })
             for sd in try modelContext.fetch(descriptor) {
-                guard let stored = references[sd.id], sd.attendancePhotoPath != stored else { continue }
+                SessionLiveEdit.merge(try liveRows(for: sd.id), into: sd)
+                guard let stored = references[sd.id], let original = originals[sd.id],
+                      sd.attendancePhotoPath == original, original != stored else { continue }
+                let before = SessionLiveEdit.State(sd)
                 sd.attendancePhotoPath = stored
+                recordLiveChanges(from: before, to: sd)
                 sd.updatedAt = Date()
             }
             saveAndRefresh()
@@ -2676,7 +2695,8 @@ class SwiftDataManager: ObservableObject {
             guard !due.isEmpty else { continue }
             mutateSession(id: session.id, reason: .manualEdit) { sd in
                 if storesNoRoster, sd.attendeeIds.isEmpty, sd.programId != nil { sd.attendeeIds = expected }
-                sd.unexcusedAbsences = Array(Set(sd.unexcusedAbsences).union(due))
+                let stillDue = Set(due).subtracting(sd.actualAttendeeIds).subtracting(sd.excusedAbsences)
+                sd.unexcusedAbsences = Array(Set(sd.unexcusedAbsences).union(stillDue))
             }
             if let fresh = sessionEvents.first(where: { $0.id == session.id }) {
                 updateContractsForAttendance(sessionEvent: fresh)
@@ -2699,13 +2719,18 @@ class SwiftDataManager: ObservableObject {
                 debugLog("⚠️ mutateSession: no SDSessionEvent for id \(sessionId)")
                 return
             }
+            let rows = try liveRows(for: sessionId)
+            if !rows.isEmpty { SessionLiveEdit.merge(rows, into: sd) }
+            let before = SessionLiveEdit.State(sd)
             if minimumGap <= 0 || !hasSessionRevision(sessionId, since: Date().addingTimeInterval(-minimumGap)) {
                 recordSessionRevision(sd, reason: reason)
             }
             apply(sd)
+            recordLiveChanges(from: before, to: sd)
             sd.updatedAt = Date()
             saveAndRefresh()
         } catch {
+            errorMessage = "Could not save session: \(error.localizedDescription)"
             debugLog("❌ mutateSession failed: \(error)")
         }
     }
@@ -2757,8 +2782,11 @@ class SwiftDataManager: ObservableObject {
             let sessionId = snapshot.event.id
             let sessionDescriptor = FetchDescriptor<SDSessionEvent>(predicate: #Predicate { $0.id == sessionId })
             guard let sd = try modelContext.fetch(sessionDescriptor).first else { return false }
+            SessionLiveEdit.merge(try liveRows(for: sessionId), into: sd)
             recordSessionRevision(sd, reason: .beforeRestore)
+            let before = SessionLiveEdit.State(sd)
             snapshot.apply(to: sd)
+            recordLiveChanges(from: before, to: sd)
             saveAndRefresh()
             return true
         } catch {
@@ -2836,6 +2864,7 @@ class SwiftDataManager: ObservableObject {
                     contract.bundleSessionIds.removeAll { $0 == event.id }
                     updateContract(contract)
                 }
+                for row in try liveRows(for: event.id) { modelContext.delete(row) }
                 modelContext.delete(sdSession)
                 saveAndRefresh()
             }
@@ -5990,7 +6019,8 @@ extension SwiftDataManager {
     static func erasesLiveData(stored: SDSessionEvent, incoming: SessionEvent) -> Bool {
         let storedStats = stored.games.reduce(0) { $0 + $1.playerStats.count }
         let incomingStats = incoming.games.reduce(0) { $0 + $1.playerStats.count }
-        return incoming.games.count < stored.games.count
+        return (stored.attendancePhotoPath != nil && incoming.attendancePhotoPath != stored.attendancePhotoPath)
+            || incoming.games.count < stored.games.count
             || incomingStats < storedStats
             || !Set(stored.actualAttendeeIds).isSubset(of: incoming.actualAttendeeIds)
             || !Set(stored.excusedAbsences).isSubset(of: incoming.excusedAbsences)

@@ -27,6 +27,14 @@ final class LiveGameWrites {
         }
     }
 
+    /// A refresh during the debounce window must not roll back the next tap.
+    func overlay(on games: [SessionGame], sessionId: UUID) -> [SessionGame] {
+        games.map { game in
+            guard let write = pending[game.id], write.sessionId == sessionId else { return game }
+            return write.game
+        }
+    }
+
     /// A game about to be deleted: its waiting write is dropped.
     func discard(_ id: UUID) {
         pending[id] = nil

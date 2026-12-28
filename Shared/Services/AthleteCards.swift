@@ -48,6 +48,10 @@ extension DataManager {
             categoryHex: ageCategory(for: student)?.colorHex ?? "#007AFF",
             coach: coach.name, academy: academy, coachLine: coachLine, backdropHex: backdropHex,
             blend: cached, now: now, period: period, back: back)
+        if let shelf = badgeShelves[student.id] {
+            facts.emblems = shelf.ordered
+            facts.achievements = shelf.collection.filter { $0.role == nil }
+        }
         facts.organizationId = organization
         facts.highlightId = highlightId
         // The whole card in that colour: the header, the month pill, the graph.
@@ -61,8 +65,8 @@ extension DataManager {
     /// they are enrolled in" — the class's own colour was the default blue on
     /// every class). No level yet = the slate.
     func automaticBackdropHex(for student: Student, back: CardBackStyle = .current, program: UUID? = nil) -> String {
-        let inClass = program ?? AthleteCardFacts.comparisonClass(of: student, in: programs)?.id
-        return photoBackdropHex(for: student.id, program: inClass)
+        // With no explicit class, use the same ranked fallback as the level indicator.
+        photoBackdropHex(for: student.id, program: program)
     }
 
     /// The organization's card back (one for both organizations).

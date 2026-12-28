@@ -28,6 +28,7 @@ struct AthleteCard: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
                         AthleteHeader(student: student, sheet: $sheet)
+                        EarnedBadgeRow(studentId: student.id)
                         if let note = data.medicalNote(for: student.id) {
                             Label(note, systemImage: "cross.case.fill")
                                 .foregroundStyle(.red)
@@ -224,8 +225,8 @@ struct AthleteHeader: View {
         let picked = data.player(for: student.id)?.skills.badge != nil
         return Menu {
             Section(tr("Earned badges", "已获得的徽章")) {
-                ForEach(data.badgeShelves[student.id]?.ordered ?? []) { role in
-                    Text(role.animal(chinese: zh) + " · " + role.title(chinese: zh))
+                ForEach(data.badgeShelves[student.id]?.collection ?? []) { badge in
+                    Text(badge.title(zh))
                 }
             }
             Section(tr("Team split role", "分队角色")) {

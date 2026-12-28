@@ -341,7 +341,7 @@ struct CreateGameSheet: View {
                 .pickerStyle(.segmented)
             }
 
-            HStack(spacing: 8) {
+            SetupRows {
                 if !isBattleRoyal {
                     settingChip(isChinese ? "人数" : "Format", value: "\(playersPerSide)v\(playersPerSide)", id: "setup.format") {
                         Picker("", selection: $playersPerSide) {
@@ -350,13 +350,13 @@ struct CreateGameSheet: View {
                     }
                 }
                 if isBattleRoyal || periodsMode.isEmpty {
-                settingChip(isChinese ? "时长" : "Time", value: isChinese ? "\(durationMinutes) 分钟" : "\(durationMinutes) min", id: "setup.duration") {
-                    Picker("", selection: Binding(get: { durationMinutes }, set: { durationMinutes = $0; durationManuallyEdited = true })) {
-                        ForEach(durationChoices, id: \.self) { m in
-                            Text(isChinese ? "\(m) 分钟" : "\(m) min").tag(m)
+                    settingChip(isChinese ? "时长" : "Time", value: isChinese ? "\(durationMinutes) 分钟" : "\(durationMinutes) min", id: "setup.duration") {
+                        Picker("", selection: Binding(get: { durationMinutes }, set: { durationMinutes = $0; durationManuallyEdited = true })) {
+                            ForEach(durationChoices, id: \.self) { m in
+                                Text(isChinese ? "\(m) 分钟" : "\(m) min").tag(m)
+                            }
                         }
                     }
-                }
                 }
                 settingChip(isChinese ? "每球" : "Basket", value: isChinese ? "\(basketValue) 分" : "\(basketValue) pt\(basketValue == 1 ? "" : "s")", id: "setup.basket") {
                     Picker("", selection: $basketValue) {
@@ -372,10 +372,7 @@ struct CreateGameSheet: View {
                         Text(isChinese ? "全部 (\(totalCount))" : "All (\(totalCount))").tag(false)
                     }
                 }
-            }
-
-            if !isBattleRoyal {
-                HStack(spacing: 8) {
+                if !isBattleRoyal {
                     settingChip(isChinese ? "投篮" : "Shots",
                                 value: tracksShots ? (isChinese ? "记命中率" : "Makes + misses") : (isChinese ? "只记进球" : "Makes only"),
                                 id: "setup.shots") {
@@ -385,14 +382,14 @@ struct CreateGameSheet: View {
                         }
                     }
                     if !againstOpponent {
-                    settingChip(isChinese ? "替补席" : "Bench",
-                                value: commonBench ? (isChinese ? "公共" : "Common") : (isChinese ? "各队" : "Each team's"),
-                                id: "setup.bench") {
-                        Picker("", selection: $commonBenchSetting) {
-                            Text(isChinese ? "各队自己的替补" : "Each team's own bench").tag(false)
-                            Text(isChinese ? "公共替补（可上任何一队）" : "Common bench (subs for any team)").tag(true)
+                        settingChip(isChinese ? "替补席" : "Bench",
+                                    value: commonBench ? (isChinese ? "公共" : "Common") : (isChinese ? "各队" : "Each team's"),
+                                    id: "setup.bench") {
+                            Picker("", selection: $commonBenchSetting) {
+                                Text(isChinese ? "各队自己的替补" : "Each team's own bench").tag(false)
+                                Text(isChinese ? "公共替补（可上任何一队）" : "Common bench (subs for any team)").tag(true)
+                            }
                         }
-                    }
                     }
                     settingChip(isChinese ? "球员顺序" : "Player order",
                                 value: floorOrder.title(chinese: isChinese), id: "setup.floorOrder") {
@@ -431,6 +428,7 @@ struct CreateGameSheet: View {
         } label: {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title.uppercased())
+                    .lineLimit(1)
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(.secondary)
                 HStack(spacing: 4) {
@@ -483,7 +481,8 @@ struct CreateGameSheet: View {
                 .font(.subheadline.weight(on ? .semibold : .regular))
                 .foregroundStyle(on ? Color.white : Color.primary)
                 .lineLimit(1)
-                .minimumScaleFactor(0.75)
+                .minimumScaleFactor(0.85)
+                .padding(.horizontal, 12)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
                 .background(Capsule().fill(on ? Color.accentColor : Color(.secondarySystemFill)))
@@ -525,7 +524,7 @@ struct CreateGameSheet: View {
             Text((isChinese ? "分节" : "Quarters").uppercased())
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.secondary)
-            HStack(spacing: 6) {
+            SetupRows(spacing: 6) {
                 quarterOption(isChinese ? "一场到底" : "One game", tag: "", id: "one")
                 quarterOption(isChinese ? "4 节 · 按时间" : "4 quarters · time", tag: GamePeriods.Mode.time.rawValue, id: "time")
                 quarterOption(isChinese ? "4 节 · 按分数" : "4 quarters · points", tag: GamePeriods.Mode.points.rawValue, id: "points")
@@ -587,7 +586,8 @@ struct CreateGameSheet: View {
                 .font(.subheadline.weight(on ? .semibold : .regular))
                 .foregroundStyle(on ? Color.white : Color.primary)
                 .lineLimit(1)
-                .minimumScaleFactor(0.75)
+                .minimumScaleFactor(0.85)
+                .padding(.horizontal, 12)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)
                 .background(Capsule().fill(on ? Color.accentColor : Color(.secondarySystemFill)))
@@ -2134,5 +2134,52 @@ private extension View {
     func carryable(_ pid: UUID, in sheet: CreateGameSheet) -> some View {
         opacity(sheet.isCarrying(pid) ? 0.0 : 1)
             .dropTarget("p.\(pid)")
+    }
+}
+
+/// Measure complete menu labels before wrapping. Distribute leftover space
+/// within each line so even the last row aligns with the card edges.
+private struct SetupRows: Layout {
+    var spacing: CGFloat = 8
+
+    private func frames(_ views: Subviews, width: CGFloat) -> [CGRect] {
+        let sizes = views.map { $0.sizeThatFits(.unspecified) }
+        var result: [CGRect] = []
+        var y: CGFloat = 0
+        while result.count < sizes.count {
+            let start = result.count
+            var end = start
+            var used: CGFloat = 0
+            var height: CGFloat = 0
+            while end < sizes.count {
+                let next = sizes[end].width + (end == start ? 0 : spacing)
+                if end > start && used + next > width { break }
+                used += next
+                height = max(height, sizes[end].height)
+                end += 1
+            }
+            let extra = (width - used) / CGFloat(end - start)
+            var x: CGFloat = 0
+            for i in start..<end {
+                let w = max(0, sizes[i].width + extra)
+                result.append(CGRect(x: x, y: y, width: w, height: height))
+                x += w + spacing
+            }
+            y += height + spacing
+        }
+        return result
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 360
+        let available = width.isFinite ? width : 360
+        return CGSize(width: available, height: frames(subviews, width: available).last?.maxY ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for (view, rect) in zip(subviews, frames(subviews, width: bounds.width)) {
+            view.place(at: CGPoint(x: bounds.minX + rect.minX, y: bounds.minY + rect.minY),
+                       anchor: .topLeading, proposal: ProposedViewSize(rect.size))
+        }
     }
 }

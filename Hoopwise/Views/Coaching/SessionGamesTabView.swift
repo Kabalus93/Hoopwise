@@ -41,7 +41,7 @@ struct SessionGamesTabView: View {
     /// tap's animation could draw. The screen updates at once; the store is
     /// written 0.6 s after the last stat, and at once when the game closes,
     /// the next game starts or the app leaves the front.
-    @State private var gameWrites = LiveGameWrites()
+    let gameWrites: LiveGameWrites
     @State private var deleteAfterClose: SessionGame?
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedRecapGame: SessionGame?
@@ -136,9 +136,10 @@ struct SessionGamesTabView: View {
                     // entry — siblings (other games, photo, attendance)
                     // stay intact even if our local snapshot is stale.
                     game: Binding(
-                        get: { session.games[index] },
+                        get: { session.games.first { $0.id == game.id } ?? game },
                         set: { updated in
-                            session.games[index] = updated
+                            guard let current = session.games.firstIndex(where: { $0.id == game.id }) else { return }
+                            session.games[current] = updated
                             gameWrites.schedule(updated, sessionId: session.id, dataManager: dataManager)
                         }
                     ),
@@ -161,7 +162,7 @@ struct SessionGamesTabView: View {
                         selectedGame = next
                     },
                     onDeleteGame: {
-                        let gone = session.games[index]
+                        guard let gone = session.games.first(where: { $0.id == game.id }) else { return }
                         gameWrites.discard(gone.id)
                         deleteAfterClose = gone
                         selectedGame = nil

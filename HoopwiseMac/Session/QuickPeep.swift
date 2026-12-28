@@ -43,6 +43,7 @@ struct QuickPeepPanel: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     header(student)
+                    EarnedBadgeRow(studentId: student.id)
                     if let note = data.medicalNote(for: student.id) {
                         Label(note, systemImage: "cross.case.fill")
                             .foregroundStyle(.red)

@@ -20,7 +20,7 @@ struct FlightySessionRootView: View {
                 // Compact header with title, count, and picker
                 compactHeader
 
-                // Content - Programs OR Calendar, same as iPhone (no dual-pane)
+                // Both lists follow the global organization selection.
                 if selectedSegment == 0 {
                     FlightyProgramsListView()
                 } else {
@@ -42,33 +42,6 @@ struct FlightySessionRootView: View {
     private var phoneHeader: some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         return VStack(spacing: 0) {
-            if OrganizationStore.hasSeveral || selectedSegment == 0 {
-                HStack {
-                    if OrganizationStore.hasSeveral {
-                        OrganizationSwitcher(compact: true).lineLimit(1).padding(.leading, 12)
-                    }
-                    Spacer(minLength: 8)
-                    if selectedSegment == 0 {
-                        Button {
-                            showingAddProgram = true
-                        } label: {
-                            Image(systemName: "plus")
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundColor(.white)
-                                .frame(width: 32, height: 32)
-                                .background(
-                                    Circle()
-                                        .fill(AppTheme.accentColor)
-                                )
-                                .accessibilityLabel(isChinese ? "新建训练班" : "New Class")
-                        }
-                        .buttonStyle(.plain)
-                        .sensoryFeedback(.selection, trigger: showingAddProgram)
-                        .padding(.trailing, 12)
-                        .transition(.opacity.combined(with: .scale))
-                    }
-                }
-            }
             HStack(spacing: 16) {
                 // Programs tab
                 Button {
@@ -146,7 +119,29 @@ struct FlightySessionRootView: View {
             }
             .frame(maxWidth: .infinity)
 
-            .padding(.vertical, 8)
+            .padding(.trailing, selectedSegment == 0 ? 44 : 0)
+            .overlay(alignment: .trailing) {
+                if selectedSegment == 0 {
+                    Button {
+                        showingAddProgram = true
+                    } label: {
+                        Image(systemName: "plus")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundColor(.white)
+                            .frame(width: 32, height: 32)
+                            .background(
+                                Circle()
+                                    .fill(AppTheme.accentColor)
+                            )
+                            .accessibilityLabel(isChinese ? "新建训练班" : "New Class")
+                    }
+                    .buttonStyle(.plain)
+                    .sensoryFeedback(.selection, trigger: showingAddProgram)
+                    .padding(.trailing, 12)
+                    .transition(.opacity.combined(with: .scale))
+                }
+            }
+            .padding(.vertical, 6)
             .background(AnyShapeStyle(.filmMaterial))
             .sensoryFeedback(.selection, trigger: selectedSegment)
 
@@ -333,8 +328,6 @@ struct FlightyProgramsListView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                         .lineLimit(1)
-                    // Which organization — only with two, while Both show.
-                    OrganizationRowTag(organization: dataManager.scoped.scope.of(program))
 
                     if !otherDays.isEmpty {
                         multiDayChip(otherDays: otherDays)
@@ -563,14 +556,29 @@ struct FlightySessionsCalendarView: View {
     }
 
     private var calendarMaster: some View {
-        Group {
-        VStack(spacing: 0) {
-            calendarHeader
-            weekStrip
-            Divider()
-                .padding(.top, 4)
-            sessionsListView
-        }
+        GeometryReader { geo in
+            if geo.size.width > geo.size.height && geo.size.width >= 540 {
+                HStack(spacing: 0) {
+                    VStack(spacing: 3) {
+                        calendarHeader(split: true)
+                        weekdayHeaderRow
+                        GeometryReader { grid in
+                            monthGrid(cellHeight: min(60, grid.size.height / 6))
+                        }
+                    }
+                    .frame(width: geo.size.width / 2)
+                    .overlay(alignment: .trailing) { Divider() }
+                    sessionsListView
+                        .frame(width: geo.size.width / 2)
+                }
+            } else {
+                VStack(spacing: 0) {
+                    calendarHeader(split: false)
+                    weekStrip
+                    Divider().padding(.top, 4)
+                    sessionsListView
+                }
+            }
         }
         .filmRoomPage()
         .sheet(isPresented: $showingCreateSession) {
@@ -580,32 +588,35 @@ struct FlightySessionsCalendarView: View {
 
     // MARK: - Header (Apple Calendar style: bold month title + nav + Today)
 
-    private var calendarHeader: some View {
+    private func calendarHeader(split: Bool) -> some View {
         let isChinese = LocalizationManager.shared.currentLanguage == .chinese
         let locale = isChinese ? Locale(identifier: "zh_CN") : Locale(identifier: "en_US")
         let monthLabel = selectedDate.formatted(.dateTime.month(.wide).year().locale(locale))
 
         return HStack(alignment: .firstTextBaseline) {
-            Button {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                    isCalendarExpanded.toggle()
+            if split {
+                Text(monthLabel).font(.headline).lineLimit(1).minimumScaleFactor(0.75)
+            } else {
+                Button {
+                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                        isCalendarExpanded.toggle()
+                    }
+                    HapticFeedback.impact(.light)
+                } label: {
+                    HStack(spacing: 6) {
+                        Text(monthLabel)
+                            .font(.title2.weight(.bold))
+                            .foregroundStyle(.primary)
+                        Image(systemName: isCalendarExpanded ? "chevron.down" : "chevron.right")
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Color.accentColor)
+                                .animation(.easeInOut(duration: 0.2), value: isCalendarExpanded)
+                    }
                 }
-                HapticFeedback.impact(.light)
-            } label: {
-                HStack(spacing: 6) {
-                    Text(monthLabel)
-                        .font(.title2.weight(.bold))
-                        .foregroundStyle(.primary)
-                    Image(systemName: isCalendarExpanded ? "chevron.down" : "chevron.right")
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.accentColor)
-                        .rotationEffect(.degrees(isCalendarExpanded ? 0 : 0))
-                        .animation(.easeInOut(duration: 0.2), value: isCalendarExpanded)
-                }
+                .buttonStyle(.plain)
             }
-            .buttonStyle(.plain)
 
-            Spacer()
+            Spacer(minLength: 4)
 
             // Shown whenever another day is selected (27 Nov 2026, Luther: it
             // hid for the whole current month, so a day earlier in the month
@@ -622,12 +633,12 @@ struct FlightySessionsCalendarView: View {
             }
 
             HStack(spacing: 18) {
-                Button { navigateWeek(by: -1) } label: {
+                Button { navigate(by: -1, month: split || isCalendarExpanded) } label: {
                     Image(systemName: "chevron.left")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color.accentColor)
                 }
-                Button { navigateWeek(by: 1) } label: {
+                Button { navigate(by: 1, month: split || isCalendarExpanded) } label: {
                     Image(systemName: "chevron.right")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color.accentColor)
@@ -636,8 +647,8 @@ struct FlightySessionsCalendarView: View {
             .padding(.leading, 12)
         }
         .padding(.horizontal, 16)
-        .padding(.top, 12)
-        .padding(.bottom, 8)
+        .padding(.top, split ? 4 : 12)
+        .padding(.bottom, split ? 4 : 8)
     }
 
     // MARK: - Sessions list (native List so .swipeActions actually work)
@@ -805,7 +816,7 @@ struct FlightySessionsCalendarView: View {
             weekdayHeaderRow
 
             if isCalendarExpanded {
-                monthlyCalendarGrid
+                monthGrid(cellHeight: 50)
             } else {
                 // Weeks SCROLL sideways, page by page, the strip looking as
                 // before (27 Nov 2026, Luther: "make it scrollable, horizontal
@@ -871,7 +882,8 @@ struct FlightySessionsCalendarView: View {
     /// Apple-style day cell: plain number, today is filled accent circle,
     /// selection (when not today) is an accent ring. Below the number sits a
     /// row of small format-tinted dots to indicate session activity.
-    private func appleDayCell(date: Date, dimWhenOutOfMonth: Bool) -> some View {
+    private func appleDayCell(date: Date, dimWhenOutOfMonth: Bool, height: CGFloat = 50) -> some View {
+        let diameter = min(32, max(14, height - 8))
         let isSelected = calendar.isDate(date, inSameDayAs: selectedDate)
         let isToday = calendar.isDateInToday(date)
         let isInSelectedMonth = calendar.isDate(date, equalTo: selectedDate, toGranularity: .month)
@@ -886,20 +898,20 @@ struct FlightySessionsCalendarView: View {
             }
             HapticFeedback.impact(.light)
         } label: {
-            VStack(spacing: 4) {
+            VStack(spacing: height < 44 ? 0 : 4) {
                 ZStack {
                     if isToday {
                         Circle()
                             .fill(Color.accentColor)
-                            .frame(width: 32, height: 32)
+                            .frame(width: diameter, height: diameter)
                     } else if isSelected {
                         Circle()
                             .strokeBorder(Color.accentColor, lineWidth: 1.5)
-                            .frame(width: 32, height: 32)
+                            .frame(width: diameter, height: diameter)
                     }
 
                     Text("\(calendar.component(.day, from: date))")
-                        .font(.system(size: 17, weight: isToday || isSelected ? .semibold : .regular))
+                        .font(.system(size: min(17, diameter * 0.65), weight: isToday || isSelected ? .semibold : .regular))
                         .monospacedDigit()
                         .foregroundStyle(dayNumberStyle(isToday: isToday,
                                                         isSelected: isSelected,
@@ -925,7 +937,7 @@ struct FlightySessionsCalendarView: View {
                 .frame(height: 6)
             }
             .frame(maxWidth: .infinity)
-            .frame(height: 50)
+            .frame(height: height)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -939,12 +951,12 @@ struct FlightySessionsCalendarView: View {
     }
     
     // MARK: - Monthly Calendar Grid (Apple-style)
-    private var monthlyCalendarGrid: some View {
+    private func monthGrid(cellHeight: CGFloat) -> some View {
         let daysInMonth = calendarDaysForFullGrid()
         return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 7), spacing: 0) {
             ForEach(Array(daysInMonth.enumerated()), id: \.offset) { _, date in
                 if let date = date {
-                    appleDayCell(date: date, dimWhenOutOfMonth: true)
+                    appleDayCell(date: date, dimWhenOutOfMonth: true, height: cellHeight)
                 } else {
                     Color.clear.frame(height: 50)
                 }
@@ -971,19 +983,16 @@ struct FlightySessionsCalendarView: View {
     }
     
     // MARK: - Navigation
-    private func navigateWeek(by value: Int) {
+    private func navigate(by value: Int, month: Bool) {
+        guard let date = calendar.date(byAdding: month ? .month : .weekOfYear,
+                                       value: value, to: selectedDate) else { return }
         withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-            if let newDate = calendar.date(byAdding: .weekOfYear, value: value, to: currentWeekStart) {
-                currentWeekStart = newDate
-                // Also move selected date
-                if let newSelected = calendar.date(byAdding: .weekOfYear, value: value, to: selectedDate) {
-                    selectedDate = newSelected
-                }
-            }
+            selectedDate = date
+            currentWeekStart = date
         }
         HapticFeedback.impact(.light)
     }
-    
+
     private func goToToday() {
         withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
             selectedDate = Date()
@@ -1047,7 +1056,6 @@ struct CompactSessionRow: View {
                         .foregroundStyle(isCancelled || isCompleted || isSkipped ? AnyShapeStyle(HierarchicalShapeStyle.tertiary) : AnyShapeStyle(HierarchicalShapeStyle.primary))
                         .strikethrough(isCancelled)
                         .lineLimit(2).fixedSize(horizontal: false, vertical: true)
-                    OrganizationRowTag(organization: dataManager.scoped.scope.of(session))
                     MediaIndicator(session: session)
                     if isNow {
                         Text(LocalizationManager.shared.currentLanguage == .chinese ? "进行中" : "NOW")

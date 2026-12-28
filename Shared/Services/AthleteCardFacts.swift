@@ -14,6 +14,10 @@ import ImageIO
 
 struct AthleteCardFacts: Equatable {
     var emblems: [PlayerArchetype] = []
+    var achievements: [RackBadge] = []
+    var rackEmblems: [RackBadge] {
+        emblems.compactMap { RackBadge(rawValue: $0.rawValue) } + achievements
+    }
     let studentId: UUID
     /// The big name (Chinese first in Chinese) and the small one.
     let name: String

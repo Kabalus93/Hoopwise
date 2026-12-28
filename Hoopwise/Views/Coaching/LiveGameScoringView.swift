@@ -210,7 +210,7 @@ struct LiveGameScoringView: View {
                     // a scoreboard whose clock is the play / pause button,
                     // the teams as photo cards either side of the stat island.
                     courtScoreboard
-                    continuousBar
+                    if !shortCourt { continuousBar }
                     courtEntry
                         .frame(maxWidth: 2000, maxHeight: .infinity)
                         .frame(maxWidth: .infinity)
@@ -226,19 +226,10 @@ struct LiveGameScoringView: View {
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { screenWidth = $0 }
             .navigationTitle(isBattleRoyal ? (isChinese ? "大乱斗 \(game.gameNumber)" : "Battle Royal \(game.gameNumber)") : "Game \(game.gameNumber)")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar(shortCourt ? .hidden : .automatic, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(isChinese ? "完成" : "Done") { onSave(); dismiss() }
-                }
-                ToolbarItem(placement: .topBarLeading) {
-                    if shortCourt && (game.events?.last != nil || GameCameraController.shared.remoteRecording) {
-                        Button { showLastPlay = true } label: {
-                            Label(lastActionText, systemImage: GameCameraController.shared.remoteRecording ? "record.circle" : "clock.arrow.circlepath")
-                        }
-                        .popover(isPresented: $showLastPlay) {
-                            lastActionBar.frame(width: 350).padding(6).presentationCompactAdaptation(.popover)
-                        }
-                    }
                 }
                 ToolbarItem(placement: .principal) {
                     if !isBattleRoyal && onNextGame != nil {
@@ -261,61 +252,7 @@ struct LiveGameScoringView: View {
                     }
                 }
                 ToolbarItem(placement: .primaryAction) {
-                        Menu {
-                            if usesCourt {
-                                Picker(selection: $schemeRaw) {
-                                    ForEach(GameScoringScheme.allCases) { s in
-                                        Text(s.title(chinese: isChinese)).tag(s.rawValue)
-                                    }
-                                } label: {
-                                    Label(isChinese ? "记录方式" : "Gesture scheme", systemImage: "hand.tap")
-                                }
-                                if game.status != .completed {
-                                    Button(action: resetTimer) {
-                                        Label(isChinese ? "时钟归零" : "Reset clock", systemImage: "arrow.counterclockwise")
-                                    }
-                                }
-                            }
-                            if !isBattleRoyal {
-                                Toggle(isOn: $teamBackdrop) {
-                                    Label(isChinese ? "照片背景用队伍颜色" : "Team colour behind photos",
-                                          systemImage: "paintpalette")
-                                }
-                            }
-                            if periods != nil {
-                                Divider()
-                                Button { showingQuarters = true } label: {
-                                    Label(isChinese ? "分节数据" : "Stats by quarter", systemImage: "square.grid.3x2")
-                                }
-                                .accessibilityIdentifier("live.quarters")
-                                if let p = periods, p.mode == .time, timerSeconds < totalSeconds, game.status != .completed {
-                                    // A quarter cut short (the gym's time, a coach's call):
-                                    // the clock jumps to its end and stops, as at the buzzer.
-                                    Button { endQuarterNow() } label: {
-                                        Label(isChinese ? "结束\(GamePeriods.label(quarter, chinese: true))" : "End Q\(quarter) now",
-                                              systemImage: "forward.end")
-                                    }
-                                    .accessibilityIdentifier("live.endQuarter")
-                                }
-                            }
-                            Divider()
-                            Button { showingHistory = true } label: {
-                                Label(isChinese ? "比赛记录" : "Game history", systemImage: "list.bullet.rectangle")
-                            }
-                            Button(role: .destructive) { confirmReset = true } label: {
-                                Label(isChinese ? "重置比赛" : "Reset game", systemImage: "arrow.counterclockwise.circle")
-                            }
-                            .accessibilityIdentifier("live.resetGame")
-                            if onDeleteGame != nil {
-                                Button(role: .destructive) { confirmDelete = true } label: {
-                                    Label(isChinese ? "删除比赛" : "Delete game", systemImage: "trash")
-                                }
-                                .accessibilityIdentifier("live.deleteGame")
-                            }
-                        } label: {
-                            Image(systemName: "ellipsis.circle")
-                        }
-                        .accessibilityIdentifier("live.more")
+                    gameMenu
                     }
             }
             .confirmationDialog(isChinese ? "重置这场比赛？" : "Reset this game?", isPresented: $confirmReset,
@@ -411,6 +348,7 @@ struct LiveGameScoringView: View {
                 activity = CourtOrder.activity(lines: lines, excludingGame: game.id)
             }
             .onAppear {
+                basketValue = game.basketValue
                 if usesCourt { showsCourtHint = GameScoringSettings.showsHint(gameId: game.id) }
                 if game.status == .paused, game.startedAt != nil {
                     // Paused (a quarter's buzzer, or by hand): the clock as it
@@ -733,10 +671,135 @@ struct LiveGameScoringView: View {
     /// THE COURT BOARD'S SCOREBOARD: each team's name and score either side;
     /// in the middle the clock — tap it to start or pause — and the basket
     /// value. Team fouls show under a team's name once fouls are counted.
+    private var gameMenu: some View {
+        Menu {
+            if shortCourt {
+                if game.status != .completed {
+                    Button(role: .destructive, action: endGame) {
+                        Label(isChinese ? "结束" : "End Game", systemImage: "stop.circle")
+                    }
+                }
+                if game.gameType == .continuousFullCourt, game.continuousOrder.count == 3 {
+                    let waiting = game.continuousOrder[2]
+                    Text((isChinese ? "候场 " : "Waiting ") + GameTeam.localizedColorName(waiting.name) + " · \(game.score(for: waiting.id))")
+                    if game.status != .completed {
+                        Button(action: previousPossession) {
+                            Label(isChinese ? "退回上一回合" : "Back one possession", systemImage: "arrow.uturn.backward")
+                        }
+                        .accessibilityIdentifier("live.continuous.previous")
+                    }
+                } else if !game.waitingTeams.isEmpty {
+                    Section(isChinese ? "候场" : "Waiting") {
+                        ForEach(game.waitingTeams) { team in
+                            Text(GameTeam.localizedColorName(team.name))
+                        }
+                    }
+                }
+            }
+            if usesCourt {
+                Picker(selection: $schemeRaw) {
+                    ForEach(GameScoringScheme.allCases) { s in
+                        Text(s.title(chinese: isChinese)).tag(s.rawValue)
+                    }
+                } label: {
+                    Label(isChinese ? "记录方式" : "Gesture scheme", systemImage: "hand.tap")
+                }
+                if game.status != .completed {
+                    Button(action: resetTimer) {
+                        Label(isChinese ? "时钟归零" : "Reset clock", systemImage: "arrow.counterclockwise")
+                    }
+                }
+            }
+            if !isBattleRoyal {
+                Toggle(isOn: $teamBackdrop) {
+                    Label(isChinese ? "照片背景用队伍颜色" : "Team colour behind photos",
+                          systemImage: "paintpalette")
+                }
+            }
+            if periods != nil {
+                Divider()
+                Button { showingQuarters = true } label: {
+                    Label(isChinese ? "分节数据" : "Stats by quarter", systemImage: "square.grid.3x2")
+                }
+                .accessibilityIdentifier("live.quarters")
+                if let p = periods, p.mode == .time, timerSeconds < totalSeconds, game.status != .completed {
+                    // A quarter cut short (the gym's time, a coach's call):
+                    // the clock jumps to its end and stops, as at the buzzer.
+                    Button { endQuarterNow() } label: {
+                        Label(isChinese ? "结束\(GamePeriods.label(quarter, chinese: true))" : "End Q\(quarter) now",
+                              systemImage: "forward.end")
+                    }
+                    .accessibilityIdentifier("live.endQuarter")
+                }
+            }
+            Divider()
+            Button { showingHistory = true } label: {
+                Label(isChinese ? "比赛记录" : "Game history", systemImage: "list.bullet.rectangle")
+            }
+            Button(role: .destructive) { confirmReset = true } label: {
+                Label(isChinese ? "重置比赛" : "Reset game", systemImage: "arrow.counterclockwise.circle")
+            }
+            .accessibilityIdentifier("live.resetGame")
+            if onDeleteGame != nil {
+                Button(role: .destructive) { confirmDelete = true } label: {
+                    Label(isChinese ? "删除比赛" : "Delete game", systemImage: "trash")
+                }
+                .accessibilityIdentifier("live.deleteGame")
+            }
+        } label: {
+            Image(systemName: "ellipsis.circle")
+        }
+        .accessibilityIdentifier("live.more")
+    }
+
+    private var shortCourtLeading: some View {
+        HStack(spacing: 0) {
+            Button { onSave(); dismiss() } label: {
+                Label(isChinese ? "完成" : "Done", systemImage: "chevron.down")
+                    .frame(width: 40, height: 44)
+            }
+            if game.events?.last != nil || GameCameraController.shared.remoteRecording {
+                Button { showLastPlay = true } label: {
+                    Label(lastActionText, systemImage: GameCameraController.shared.remoteRecording ? "record.circle" : "clock.arrow.circlepath")
+                        .frame(width: 40, height: 44)
+                }
+                .popover(isPresented: $showLastPlay) {
+                    lastActionBar.frame(width: 350).padding(6).presentationCompactAdaptation(.popover)
+                }
+            }
+        }
+        .labelStyle(.iconOnly)
+        .font(.headline)
+    }
+
+    private var shortCourtTrailing: some View {
+        HStack(spacing: 0) {
+            if game.gameType == .continuousFullCourt && game.continuousOrder.count == 3 && game.status != .completed {
+                Button(action: nextPossession) {
+                    Label(isChinese ? "换攻" : "Possession over", systemImage: "arrow.triangle.2.circlepath")
+                        .labelStyle(.iconOnly)
+                        .frame(width: 40, height: 44)
+                }
+                .accessibilityIdentifier("live.continuous.next")
+            }
+            if onNextGame != nil {
+                Button(action: nextGameTapped) {
+                    Label(isChinese ? "下一场" : "Next Game", systemImage: "forward.end.fill")
+                        .labelStyle(.iconOnly)
+                        .frame(width: 40, height: 44)
+                }
+                .accessibilityIdentifier("live.nextGame")
+            }
+            gameMenu.frame(width: 40, height: 44)
+        }
+        .font(.headline)
+    }
+
     private var courtScoreboard: some View {
         let teams = activeTeamsForScoring
         return VStack(spacing: 6) {
             HStack(alignment: .center, spacing: shortCourt ? 6 : 20) {
+                if shortCourt { shortCourtLeading }
                 if let a = teams.first { courtSide(a, index: 0, trailing: false) }
                 VStack(spacing: 6) {
                     if game.status == .completed {
@@ -750,7 +813,17 @@ struct LiveGameScoringView: View {
                                        periodNote: periodNote, onEndQuarter: canEndQuarter ? { endQuarterNow() } : nil,
                                        endQuarterTitle: endQuarterTitle, onQuarterStats: { showingQuarters = true },
                                        action: toggleTimer)
-                            basketValueStrip.frame(width: shortCourt ? 142 : 200)
+                            if shortCourt && screenWidth < 700 {
+                                Menu {
+                                    ForEach(1...3, id: \.self) { value in
+                                        Button("+\(value)") { court.closeRebound(); basketValue = value }
+                                    }
+                                } label: {
+                                    Text("+\(basketValue)").font(.headline).frame(width: 40, height: 40)
+                                }
+                            } else {
+                                basketValueStrip.frame(width: shortCourt ? 142 : 200)
+                            }
                         }
                     } else {
                         CourtClock(text: formattedClock, tint: clockTint, running: isTimerRunning,
@@ -763,8 +836,9 @@ struct LiveGameScoringView: View {
                     }
                 }
                 if teams.count > 1 { courtSide(teams[1], index: 1, trailing: true) }
+                if shortCourt { shortCourtTrailing }
             }
-            if !game.waitingTeams.isEmpty {
+            if !shortCourt && !game.waitingTeams.isEmpty {
                 HStack(spacing: 6) {
                     Text(isChinese ? "候场" : "Next").font(.caption2.weight(.semibold)).foregroundStyle(.secondary)
                     ForEach(game.waitingTeams) { team in
@@ -777,7 +851,10 @@ struct LiveGameScoringView: View {
             }
         }
         .padding(.horizontal, shortCourt ? 8 : 24)
-        .padding(.vertical, shortCourt ? 3 : 10)
+        .padding(.vertical, shortCourt ? 0 : 10)
+        .frame(height: shortCourt ? 48 : nil)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("live.scoreboard")
         .frame(maxWidth: 1600)
         .frame(maxWidth: .infinity)
         .background(.filmMaterial)
@@ -800,14 +877,15 @@ struct LiveGameScoringView: View {
             // Only once this team has a foul (a "0" on both sides was noise).
             if fouls > 0 {
                 let penalty = fouls >= GameScoringSettings.teamFoulPenalty
-                Text(isChinese ? "全队犯规 \(fouls)\(penalty ? " · 罚球" : "")" : "Team fouls \(fouls)\(penalty ? " · penalty" : "")")
+                Text(shortCourt ? (isChinese ? "犯规 \(fouls)" : "\(fouls) PF") : isChinese ? "全队犯规 \(fouls)\(penalty ? " · 罚球" : "")" : "Team fouls \(fouls)\(penalty ? " · penalty" : "")")
                     .font(.caption.weight(.bold)).monospacedDigit()
                     .foregroundStyle(penalty ? Color.red : (fouls == GameScoringSettings.teamFoulPenalty - 1 ? Color.orange : Color.secondary))
                     .accessibilityIdentifier("live.teamFouls")
             }
         }
         let number = Text("\(score)")
-            .font(.system(size: shortCourt ? 32 : 60, weight: .heavy, design: .rounded))
+            .font(.system(size: shortCourt ? 28 : 60, weight: .heavy, design: .rounded))
+            .lineLimit(1).minimumScaleFactor(0.72).layoutPriority(1)
             .monospacedDigit()
             .foregroundStyle(Self.readableScore(colour, hex: team.colorHex, dark: colorScheme == .dark))
             .contentTransition(.numericText(value: Double(score)))
@@ -845,11 +923,13 @@ struct LiveGameScoringView: View {
     @ViewBuilder
     private func teamScoreSwitchLabel(team: GameTeam, index: Int) -> some View {
         let label = HStack(spacing: shortCourt ? 4 : 10) {
-            TeamMark(team: team, size: shortCourt ? 32 : 68)
+            TeamMark(team: team, size: shortCourt ? 22 : 68)
 
-            Text(GameTeam.localizedColorName(team.name)).font(shortCourt ? .caption.bold() : .title3.weight(.bold))
-                .lineLimit(2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
+            if !shortCourt || screenWidth >= 750 {
+                Text(GameTeam.localizedColorName(team.name)).font(shortCourt ? .caption.bold() : .title3.weight(.bold))
+                    .lineLimit(shortCourt ? 1 : 2).minimumScaleFactor(0.8).multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             if lineupEditable { Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold)).foregroundStyle(.secondary) }
         }
         if lineupEditable {
@@ -1056,7 +1136,7 @@ struct LiveGameScoringView: View {
         let teams = activeTeamsForScoring
         return GeometryReader { geo in
             let narrow = geo.size.width < 900
-            VStack(spacing: 10) {
+            VStack(spacing: shortCourt ? 4 : 10) {
                 HStack(alignment: .center, spacing: narrow ? 10 : 14) {
                     if let a = teams.first { courtPanel(a, leading: true) }
                     if game.status != .completed {
@@ -1070,6 +1150,8 @@ struct LiveGameScoringView: View {
                 .frame(maxHeight: .infinity)
                 .overlay { CourtDragOverlay(board: court) }
                 .onChange(of: teams.map(\.id), initial: true) { _, ids in court.onCourt = Set(ids) }
+                CourtBenches(game: $game, teams: teams, students: students, court: court,
+                             plannedSubs: plannedSubs, period: period, short: shortCourt)
                 if !shortCourt && game.status != .completed {
                     CourtFooterLine(board: court, scheme: scheme, showsHint: showsCourtHint)
                 }
@@ -1142,7 +1224,6 @@ struct LiveGameScoringView: View {
             }
         }
         .sensoryFeedback(.selection, trigger: basketValue)
-        .onAppear { basketValue = game.basketValue }
     }
 
     private var lastActionBar: some View {
@@ -1461,28 +1542,14 @@ struct LiveGameScoringView: View {
                 }
                 Spacer(minLength: 4)
                 if game.status != .completed {
-                    Button {
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
-                            game.previousContinuousPossession()
-                            selectedTeamIndex = 0
-                        }
-                        onSave()
-                    } label: {
+                    Button(action: previousPossession) {
                         Image(systemName: "arrow.uturn.backward").font(.subheadline.weight(.semibold))
                             .frame(width: 36, height: 36)
                     }
                     .buttonStyle(.bordered).buttonBorderShape(.circle)
                     .accessibilityLabel(isChinese ? "退回上一回合" : "Back one possession")
                     .accessibilityIdentifier("live.continuous.previous")
-                    Button {
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
-                            game.nextContinuousPossession()
-                            selectedTeamIndex = 0
-                        }
-                        court.closeRebound()
-                        HapticFeedback.impact(.medium)
-                        onSave()
-                    } label: {
+                    Button(action: nextPossession) {
                         VStack(spacing: 1) {
                             Label(isChinese ? "换攻" : "Possession over", systemImage: "arrow.triangle.2.circlepath")
                                 .font(.subheadline.weight(.bold))
@@ -1506,6 +1573,24 @@ struct LiveGameScoringView: View {
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("live.continuous")
         }
+    }
+
+    private func previousPossession() {
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+            game.previousContinuousPossession()
+            selectedTeamIndex = 0
+        }
+        onSave()
+    }
+
+    private func nextPossession() {
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
+            game.nextContinuousPossession()
+            selectedTeamIndex = 0
+        }
+        court.closeRebound()
+        HapticFeedback.impact(.medium)
+        onSave()
     }
 
     private func possessionTeam(_ team: GameTeam, caption: String, score: Bool = false) -> some View {

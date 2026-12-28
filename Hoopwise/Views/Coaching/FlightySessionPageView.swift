@@ -53,7 +53,7 @@ struct FlightySessionPageView: View {
     @State private var newGameForFilm: UUID?
     @State private var gamesBeforeNewGame: Set<UUID> = []
     @State private var filmScoring: FilmScoringTarget?
-    @State private var filmGameWrites = LiveGameWrites()
+    @State private var gameWrites = LiveGameWrites()
     @State private var lastFilmForNewGame: UUID?
     /// This device films the session (the game camera, 17 Dec 2026).
     @State private var showingGameCamera = false
@@ -422,176 +422,187 @@ struct FlightySessionPageView: View {
         .padding(.horizontal, 14).padding(.vertical, 10)
     }
 
+    private var compactSessionHeading: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(session.title).font(.headline).strikethrough(session.status == .cancelled)
+            HStack(spacing: 6) {
+                if selectedTab == 1 {
+                    Label("\(session.actualAttendeeIds.count)/\(enrolledStudents.count)", systemImage: "person.2.fill")
+                }
+                Text(session.startTime, style: .time)
+                Text(session.status.title)
+            }
+            .font(.caption)
+        }
+        .lineLimit(1)
+        .foregroundStyle(.white)
+        .frame(minWidth: 76, maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func sessionControls(compact: Bool) -> some View {
+        HStack {
+            if !embeddedInSplit {
+                Button { dismiss() } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 40, height: 40)
+                        .background {
+                            Circle().fill(.black.opacity(0.35))
+                        }
+                        .filmGlass(.regular.interactive(), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .sensoryFeedback(.impact(weight: .light), trigger: embeddedInSplit)
+            }
+
+            if compact {
+                compactSessionHeading
+                tabSelector
+                    .frame(maxWidth: 380)
+                heroCompleteButton
+            } else {
+                Spacer()
+            }
+
+            Menu {
+                if accessMode.canEdit {
+                    Button(action: { showingEditSheet = true }) {
+                        Label(LocalizationManager.shared.currentLanguage == .chinese ? "编辑详情" : "Edit Details", systemImage: "pencil")
+                    }
+
+                    Button(action: { showingManageStudents = true }) {
+                        Label(LocalizationManager.shared.currentLanguage == .chinese ? "管理学员" : "Manage Students", systemImage: "person.2.badge.gearshape")
+                    }
+                    .accessibilityIdentifier("session.manageStudents")
+                }
+
+                allPresentMenuItem
+
+                // Not with nobody on the roster (4 Dec 2026).
+                if !enrolledStudents.isEmpty {
+                    Button(action: { choosingCardBackdrop = true }) {
+                        Label(
+                            LocalizationManager.shared.currentLanguage == .chinese ? "打印球员卡（A4）" : "Print Player Cards (A4)",
+                            systemImage: "rectangle.stack.badge.person.crop"
+                        )
+                    }
+                    .disabled(isExportingCards)
+                }
+
+                if session.status == .scheduled {
+                    // No "Start Session": sessions start on their own at
+                    // the scheduled time (SessionStatusMonitor). A past
+                    // session that never ran can be marked completed.
+                    if session.endTime < Date() {
+                        Button(action: completeSession) {
+                            Label(LocalizationManager.shared.currentLanguage == .chinese ? "标记已完成" : "Mark Completed", systemImage: "checkmark.circle.fill")
+                        }
+                    }
+
+                }
+
+                if session.status == .inProgress {
+                    Button(action: completeSession) {
+                        Label(LocalizationManager.shared.currentLanguage == .chinese ? "完成课程" : "Complete Session", systemImage: "checkmark.circle.fill")
+                    }
+                }
+
+                // ONE entry for "it did not happen" (4 Dec 2026):
+                // Skip and Cancel were two items with the same effect.
+                // A session marked completed (or auto-closed) that
+                // never took place can be put right here too — it
+                // could only be deleted before.
+                if accessMode.canEdit, SessionLifecycle.isAllowed(.skip(.other), from: session.status) {
+                    Button(action: { showingSkipSheet = true }) {
+                        Label(session.status == .completed
+                              ? (LocalizationManager.shared.currentLanguage == .chinese ? "其实没上（跳过）" : "Didn't Happen — Skip")
+                              : (LocalizationManager.shared.currentLanguage == .chinese ? "跳过课程" : "Skip Session"),
+                              systemImage: "forward.fill")
+                    }
+                    .accessibilityIdentifier("session.skip")
+                }
+
+                // Reset to scheduled — escape hatch for sessions that
+                // were marked complete/in-progress/skipped/cancelled by
+                // mistake (or by older auto-status logic). Only shown
+                // when the session isn't already scheduled.
+                // Not on a completed session that is over: it would be
+                // closed again by itself 12 hours after its end. On a
+                // past skipped session it says what it means.
+                if session.status != .scheduled && accessMode.canEdit && !reopenWouldBeUndone {
+                    Divider()
+                    Button(action: resetToScheduled) {
+                        Label(
+                            SessionLifecycle.didNotHappen(session) && session.endTime < Date()
+                                ? (LocalizationManager.shared.currentLanguage == .chinese ? "其实上了（恢复）" : "It Did Happen — Reopen")
+                                : (LocalizationManager.shared.currentLanguage == .chinese ? "标记为已安排" : "Mark Scheduled"),
+                            systemImage: "calendar.badge.clock"
+                        )
+                    }
+                }
+
+                // The session's photos and the game camera live on
+                // the Media tab now (18 Dec 2026).
+
+                // Recovery: every attendance mark, game change and
+                // overwrite keeps a copy (SessionVersionsSheet).
+                Button(action: { showingSessionVersions = true }) {
+                    Label(LocalizationManager.shared.currentLanguage == .chinese ? "恢复早前版本" : "Restore Earlier Version",
+                          systemImage: "clock.arrow.circlepath")
+                }
+
+                if accessMode.canDelete {
+                    Divider()
+                    Button(role: .destructive, action: { showingDeleteConfirmation = true }) {
+                        Label(LocalizationManager.shared.currentLanguage == .chinese ? "删除课程" : "Delete Session", systemImage: "trash")
+                    }
+                }
+            } label: {
+                Image(systemName: "ellipsis")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(Color.white)
+                    .frame(width: 40, height: 40)
+                    .background {
+                        Circle().fill(.black.opacity(0.35))
+                    }
+                    .filmGlass(.regular.interactive(), in: Circle())
+            }
+            .accessibilityIdentifier("session.more")
+        }
+        .padding(.horizontal, compact ? 8 : 16)
+        .padding(.top, compact ? 0 : floatingButtonsTop)
+    }
+
     /// The page; its photos show skill levels in this group (SkillTier).
     @ViewBuilder
     private var page: some View {
-        GeometryReader { _ in
-            ZStack(alignment: .top) {
-                #if os(iOS)
-                Group {
-                    if isWorkspace {
-                        macWorkspace
-                    } else if selectedTab == 1 {
-                        ScrollView(showsIndicators: false) {
-                            VStack(spacing: 0) {
-                                heroCard()
-                                primarySessionCTA
-                                tabSelector
-                                    .frame(maxWidth: .infinity)
-                                attendanceStats
-                                attendanceTab
-                            }
-                        }
-                    } else {
-                        ScrollView(showsIndicators: false) {
-                            VStack(spacing: 0) {
-                                heroCard()
-                                primarySessionCTA
-                                tabSelector
-                                    .frame(maxWidth: .infinity)
-                                tabContent
-                            }
+        GeometryReader { geo in
+            let compact = geo.size.width > geo.size.height && geo.size.width >= 540
+            if isWorkspace {
+                macWorkspace.overlay(alignment: .top) { sessionControls(compact: false) }
+            } else if compact {
+                VStack(spacing: 0) {
+                    sessionControls(compact: true)
+                        .background { heroMapBackground.overlay(.black.opacity(0.55)) }
+                    ScrollView(showsIndicators: false) {
+                        VStack(spacing: 0) {
+                            primarySessionCTA
+                            tabContent
                         }
                     }
                 }
-                #else
+            } else {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 0) {
                         heroCard()
                         primarySessionCTA
                         tabSelector
-                            .frame(maxWidth: .infinity)
+                        if selectedTab == 1 { attendanceStats }
                         tabContent
                     }
                 }
-                #endif
-                
-                // Floating navigation buttons overlay (iOS 26 glass)
-                HStack {
-                    if !embeddedInSplit {
-                        Button { dismiss() } label: {
-                            Image(systemName: "chevron.left")
-                                .font(.system(size: 16, weight: .semibold))
-                                .foregroundStyle(.white)
-                                .frame(width: 40, height: 40)
-                                .background {
-                                    Circle().fill(.black.opacity(0.35))
-                                }
-                                .filmGlass(.regular.interactive(), in: Circle())
-                        }
-                        .buttonStyle(.plain)
-                        .sensoryFeedback(.impact(weight: .light), trigger: embeddedInSplit)
-                    }
-
-                    Spacer()
-
-                    Menu {
-                        if accessMode.canEdit {
-                            Button(action: { showingEditSheet = true }) {
-                                Label(LocalizationManager.shared.currentLanguage == .chinese ? "编辑详情" : "Edit Details", systemImage: "pencil")
-                            }
-
-                            Button(action: { showingManageStudents = true }) {
-                                Label(LocalizationManager.shared.currentLanguage == .chinese ? "管理学员" : "Manage Students", systemImage: "person.2.badge.gearshape")
-                            }
-                            .accessibilityIdentifier("session.manageStudents")
-                        }
-
-                        allPresentMenuItem
-
-                        // Not with nobody on the roster (4 Dec 2026).
-                        if !enrolledStudents.isEmpty {
-                            Button(action: { choosingCardBackdrop = true }) {
-                                Label(
-                                    LocalizationManager.shared.currentLanguage == .chinese ? "打印球员卡（A4）" : "Print Player Cards (A4)",
-                                    systemImage: "rectangle.stack.badge.person.crop"
-                                )
-                            }
-                            .disabled(isExportingCards)
-                        }
-
-                        if session.status == .scheduled {
-                            // No "Start Session": sessions start on their own at
-                            // the scheduled time (SessionStatusMonitor). A past
-                            // session that never ran can be marked completed.
-                            if session.endTime < Date() {
-                                Button(action: completeSession) {
-                                    Label(LocalizationManager.shared.currentLanguage == .chinese ? "标记已完成" : "Mark Completed", systemImage: "checkmark.circle.fill")
-                                }
-                            }
-
-                        }
-                        
-                        if session.status == .inProgress {
-                            Button(action: completeSession) {
-                                Label(LocalizationManager.shared.currentLanguage == .chinese ? "完成课程" : "Complete Session", systemImage: "checkmark.circle.fill")
-                            }
-                        }
-
-                        // ONE entry for "it did not happen" (4 Dec 2026):
-                        // Skip and Cancel were two items with the same effect.
-                        // A session marked completed (or auto-closed) that
-                        // never took place can be put right here too — it
-                        // could only be deleted before.
-                        if accessMode.canEdit, SessionLifecycle.isAllowed(.skip(.other), from: session.status) {
-                            Button(action: { showingSkipSheet = true }) {
-                                Label(session.status == .completed
-                                      ? (LocalizationManager.shared.currentLanguage == .chinese ? "其实没上（跳过）" : "Didn't Happen — Skip")
-                                      : (LocalizationManager.shared.currentLanguage == .chinese ? "跳过课程" : "Skip Session"),
-                                      systemImage: "forward.fill")
-                            }
-                            .accessibilityIdentifier("session.skip")
-                        }
-
-                        // Reset to scheduled — escape hatch for sessions that
-                        // were marked complete/in-progress/skipped/cancelled by
-                        // mistake (or by older auto-status logic). Only shown
-                        // when the session isn't already scheduled.
-                        // Not on a completed session that is over: it would be
-                        // closed again by itself 12 hours after its end. On a
-                        // past skipped session it says what it means.
-                        if session.status != .scheduled && accessMode.canEdit && !reopenWouldBeUndone {
-                            Divider()
-                            Button(action: resetToScheduled) {
-                                Label(
-                                    SessionLifecycle.didNotHappen(session) && session.endTime < Date()
-                                        ? (LocalizationManager.shared.currentLanguage == .chinese ? "其实上了（恢复）" : "It Did Happen — Reopen")
-                                        : (LocalizationManager.shared.currentLanguage == .chinese ? "标记为已安排" : "Mark Scheduled"),
-                                    systemImage: "calendar.badge.clock"
-                                )
-                            }
-                        }
-
-                        // The session's photos and the game camera live on
-                        // the Media tab now (18 Dec 2026).
-
-                        // Recovery: every attendance mark, game change and
-                        // overwrite keeps a copy (SessionVersionsSheet).
-                        Button(action: { showingSessionVersions = true }) {
-                            Label(LocalizationManager.shared.currentLanguage == .chinese ? "恢复早前版本" : "Restore Earlier Version",
-                                  systemImage: "clock.arrow.circlepath")
-                        }
-
-                        if accessMode.canDelete {
-                            Divider()
-                            Button(role: .destructive, action: { showingDeleteConfirmation = true }) {
-                                Label(LocalizationManager.shared.currentLanguage == .chinese ? "删除课程" : "Delete Session", systemImage: "trash")
-                            }
-                        }
-                    } label: {
-                        Image(systemName: "ellipsis")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(Color.white)
-                            .frame(width: 40, height: 40)
-                            .background {
-                                Circle().fill(.black.opacity(0.35))
-                            }
-                            .filmGlass(.regular.interactive(), in: Circle())
-                    }
-                    .accessibilityIdentifier("session.more")
-                }
-                .padding(.horizontal, 16)
-                .padding(.top, floatingButtonsTop)
+                .overlay(alignment: .top) { sessionControls(compact: false) }
             }
         }
         .clipped()
@@ -606,6 +617,7 @@ struct FlightySessionPageView: View {
         // interactive edge-swipe back gesture. The modern equivalent hides
         // the bar visually while keeping the swipe-to-pop gesture alive.
         .toolbar(.hidden, for: .navigationBar)
+        .toolbar(.hidden, for: .tabBar)
         // Belt-and-braces: even with `.toolbar(.hidden, for: .navigationBar)`
         // SwiftUI sometimes leaves the pop gesture's delegate in a state
         // that blocks the edge swipe. This UIKit-side helper resets it.
@@ -652,7 +664,7 @@ struct FlightySessionPageView: View {
                             programColor: programColor, onSave: saveSession)
                 .onAppear { lastFilmForNewGame = newGameForFilm }
         }
-        .fullScreenCover(item: $filmScoring, onDismiss: { filmGameWrites.flush() }) { target in
+        .fullScreenCover(item: $filmScoring, onDismiss: { gameWrites.flush() }) { target in
             filmScoringScreen(target)
         }
         .sheet(isPresented: $showingSessionVersions) {
@@ -778,9 +790,9 @@ struct FlightySessionPageView: View {
         .onChange(of: dataManager.sessionEvents) { _, _ in
             refreshSessionFromStore()
         }
-        .onDisappear { flushAttendanceMarks(); flushNotes() }
+        .onDisappear { flushAttendanceMarks(); flushNotes(); gameWrites.flush() }
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active { flushAttendanceMarks(); flushNotes() }
+            if phase != .active { flushAttendanceMarks(); flushNotes(); gameWrites.flush() }
         }
         .onChange(of: session.notes) { _, _ in notesEdited() }
         .onChange(of: session.coachNotes) { _, _ in notesEdited() }
@@ -824,11 +836,11 @@ struct FlightySessionPageView: View {
         // Marks tapped but not yet written must not be undone by a refresh
         // arriving in the meantime.
         defer { for (id, mark) in pendingMarks { applyMarkLocally(mark, to: id) } }
-        // Live fields ALWAYS follow the store: every write to them is
-        // immediate and field-level, so the store is never behind this copy.
+        // Keep unsaved scoring taps over the incoming store snapshot.
         // (Gating them on updatedAt let this copy keep showing an empty game
         // list after the store had the games.)
-        if session.games != fresh.games { session.games = fresh.games }
+        let games = gameWrites.overlay(on: fresh.games, sessionId: session.id)
+        if session.games != games { session.games = games }
         if session.actualAttendeeIds != fresh.actualAttendeeIds { session.actualAttendeeIds = fresh.actualAttendeeIds }
         if session.excusedAbsences != fresh.excusedAbsences { session.excusedAbsences = fresh.excusedAbsences }
         if session.unexcusedAbsences != fresh.unexcusedAbsences { session.unexcusedAbsences = fresh.unexcusedAbsences }
@@ -862,7 +874,6 @@ struct FlightySessionPageView: View {
         session.manOfTheMatchId = fresh.manOfTheMatchId
         session.drillsCompleted = fresh.drillsCompleted
         session.rating = fresh.rating
-        session.games = fresh.games
         session.headerImageURL = fresh.headerImageURL
 
         // Never over notes typed here and not yet written.
@@ -920,9 +931,7 @@ struct FlightySessionPageView: View {
     
     // MARK: - Hero Card (Extends under Dynamic Island)
     private func heroCard() -> some View {
-        // The content starts BELOW the floating back / ⋯ buttons (40 pt at
-        // safe area + 30) and the card grows to fit it, so nothing ever sits
-        // under them (Luther, 12 Nov 2026: the status tag ran under Back).
+        // Reserve both control lanes even as the title scrolls past them.
         VStack(alignment: .leading, spacing: 8) {
             // Title
             Text(session.title)
@@ -931,6 +940,9 @@ struct FlightySessionPageView: View {
                 .opacity(session.status == .cancelled ? 0.6 : 1)
                 .strikethrough(session.status == .cancelled)
                 .lineLimit(2)
+                .padding(.leading, embeddedInSplit ? 0 : 52)
+                .padding(.trailing, 52)
+                .frame(maxWidth: .infinity, minHeight: 40, alignment: .leading)
 
             // Location
             if let location = session.location, !location.isEmpty {
@@ -971,8 +983,8 @@ struct FlightySessionPageView: View {
         }
         .padding(.horizontal, 16)
         .padding(.bottom, 16)
-        .padding(.top, floatingButtonsTop + 52)
-        .frame(maxWidth: .infinity, minHeight: 200, alignment: .bottomLeading)
+        .padding(.top, floatingButtonsTop)
+        .frame(maxWidth: .infinity, minHeight: 168, alignment: .topLeading)
         .background {
             ZStack {
                 heroMapBackground
@@ -2597,20 +2609,16 @@ struct FlightySessionPageView: View {
         .sheet(isPresented: $showingSessionPhotoCapture, onDismiss: { rollCallReason = .manual }) {
             RollCallPhotoSheet(programColor: programColor, reason: rollCallReason) { image in
                 #if os(iOS)
-                if let path = PhotoCaptureManager.shared.saveAttendancePhoto(image, for: session.id) {
-                    // Optimistic local update + field-level write. Avoids
-                    // the whole-record `saveSession()` overwrite that
-                    // previously wiped games/attendance when the local
-                    // `@State session` had gone stale.
-                    session.attendancePhotoPath = path
-                    dataManager.setSessionAttendancePhoto(sessionId: session.id, path: path)
-                }
-                // Then into Photos, so every device sees it (RollCallPhotos).
                 let sessionId = session.id
+                guard let path = PhotoCaptureManager.shared.saveAttendancePhoto(image, for: sessionId) else {
+                    dataManager.errorMessage = isChinese ? "照片保存失败" : "Could not save roll-call photo."
+                    return
+                }
+                session.attendancePhotoPath = path
+                dataManager.setSessionAttendancePhoto(sessionId: sessionId, path: path)
                 Task { @MainActor in
                     guard let reference = await RollCallPhotos.save(image, for: sessionId) else { return }
-                    if session.id == sessionId { session.attendancePhotoPath = reference }
-                    dataManager.setAttendancePhotoReferences([sessionId: reference])
+                    dataManager.setAttendancePhotoReferences([sessionId: reference], replacing: [sessionId: path])
                 }
                 #endif
             }
@@ -3439,7 +3447,8 @@ struct FlightySessionPageView: View {
             programColor: programColor,
             onSave: saveSession,
             guestPlayers: guestCoaches,
-            openSetup: $openGameSetup
+            openSetup: $openGameSetup,
+            gameWrites: gameWrites
         )
     }
     #endif
@@ -3497,12 +3506,13 @@ struct FlightySessionPageView: View {
     /// batcher (only that game's entry changes).
     @ViewBuilder
     private func filmScoringScreen(_ target: FilmScoringTarget) -> some View {
-        if let index = session.games.firstIndex(where: { $0.id == target.gameId }),
+        if let game = session.games.first(where: { $0.id == target.gameId }),
            let film = dataManager.studyFilm(target.filmId) {
             FilmScoringScreen(
-                game: Binding(get: { session.games[index] }, set: { updated in
+                game: Binding(get: { session.games.first { $0.id == game.id } ?? game }, set: { updated in
+                    guard let index = session.games.firstIndex(where: { $0.id == game.id }) else { return }
                     session.games[index] = updated
-                    filmGameWrites.schedule(updated, sessionId: session.id, dataManager: dataManager)
+                    gameWrites.schedule(updated, sessionId: session.id, dataManager: dataManager)
                 }),
                 film: film,
                 students: enrolledStudents + guestCoaches)

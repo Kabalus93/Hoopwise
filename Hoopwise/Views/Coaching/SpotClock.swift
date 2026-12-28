@@ -100,27 +100,97 @@ struct ShootingHeaderButtons: View {
     private var isChinese: Bool { LocalizationManager.shared.currentLanguage == .chinese }
 
     var body: some View {
-        HStack(spacing: 8) {
-            if canSetUp {
-                Button(action: onSetup) {
-                    Label(isChinese ? "设置" : "Setup", systemImage: "slider.horizontal.3")
-                        .font(.subheadline.weight(.semibold))
-                }
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.capsule)
-                .tint(.orange)
-                .accessibilityIdentifier("shooting.setup")
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { actions }.fixedSize()
+            VStack(alignment: .leading, spacing: 8) { actions }
+        }
+    }
+
+    @ViewBuilder private var actions: some View {
+        if canSetUp {
+            Button(action: onSetup) {
+                Label(isChinese ? "设置" : "Setup", systemImage: "slider.horizontal.3")
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1).fixedSize()
             }
-            if canLog {
-                Button(action: onLog) {
-                    Label(logTitle, systemImage: "square.and.pencil")
-                        .font(.subheadline.weight(.semibold))
-                }
-                .buttonStyle(.borderedProminent)
-                .buttonBorderShape(.capsule)
-                .tint(.orange)
-                .accessibilityIdentifier("shooting.log")
+            .buttonStyle(.bordered)
+            .buttonBorderShape(.capsule)
+            .tint(.orange)
+            .accessibilityIdentifier("shooting.setup")
+        }
+        if canLog {
+            Button(action: onLog) {
+                Label(logTitle, systemImage: "square.and.pencil")
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(1).fixedSize()
             }
+            .buttonStyle(.borderedProminent)
+            .buttonBorderShape(.capsule)
+            .tint(.orange)
+            .accessibilityIdentifier("shooting.log")
+        }
+    }
+}
+
+/// Keep the disclosure with the drill name when the actions need another line.
+struct ShootingDrillHeader: View {
+    let symbol: String
+    let title: String
+    let summary: String
+    let station: Bool
+    @Binding var expanded: Bool
+    let buttons: ShootingHeaderButtons
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 10) {
+                heading.fixedSize(horizontal: true, vertical: false)
+                Spacer(minLength: 6)
+                buttons.fixedSize()
+                foldButton
+            }
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 8) {
+                    heading
+                    Spacer(minLength: 0)
+                    foldButton
+                }
+                if buttons.canSetUp || buttons.canLog { buttons }
+            }
+        }
+    }
+
+    private var heading: some View {
+        HStack(spacing: 10) {
+            Image(systemName: symbol)
+                .font(.title3.weight(.semibold))
+                .foregroundStyle(.orange)
+                .frame(width: 34, height: 34)
+                .background(Circle().fill(Color.orange.opacity(0.14)))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.headline)
+                Text(summary)
+                    .font(.subheadline).foregroundStyle(.secondary)
+                    .accessibilityIdentifier("shooting.summary")
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    @ViewBuilder private var foldButton: some View {
+        if !station {
+            let zh = LocalizationManager.shared.currentLanguage == .chinese
+            Button {
+                withAnimation(.snappy) { expanded.toggle() }
+            } label: {
+                Image(systemName: "chevron.down")
+                    .font(.footnote.weight(.bold))
+                    .rotationEffect(.degrees(expanded ? 0 : -90))
+                    .frame(width: 30, height: 30)
+                    .background(Circle().fill(Color(.tertiarySystemFill)))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(expanded ? (zh ? "收起" : "Fold") : (zh ? "展开" : "Unfold"))
         }
     }
 }

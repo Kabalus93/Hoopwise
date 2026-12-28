@@ -157,6 +157,27 @@ final class SkillLevelTests: XCTestCase {
                        "no program on screen: their primary program")
     }
 
+    func testTransferredAthleteUsesCurrentRosterForCardAndBadge() {
+        let k = ids(3)
+        let old = Program(name: "U10", ageGroup: .u10)
+        var current = Program(name: "U12", ageGroup: .u12)
+        current.enrolledStudentIds = k
+        var student = Student(id: k[0], name: "A")
+        student.programId = old.id
+        let programs = [old, current]
+        let evaluations = [k[0]: evaluation(7), k[1]: evaluation(6), k[2]: evaluation(5)]
+        let blends = SkillTierMap.classBlends(programs: programs, sessions: [], evaluations: evaluations)
+        let map = SkillTierMap.build(students: [student], programs: programs, blends: blends)
+        XCTAssertEqual(map.tier(for: student.id, program: nil), .better)
+        XCTAssertNil(map.tier(for: student.id, program: old.id))
+        XCTAssertEqual(AthleteCardFacts.comparisonClass(of: student, in: programs)?.id, current.id)
+        let badges = PlayerBadges.build(students: [student], programs: programs, evaluations: evaluations, blends: blends)
+        XCTAssertEqual(badges[student.id], .allRounder)
+        let card = AthleteCardFacts.make(student: student, players: [], programs: programs, sessions: [],
+                                         drills: [], categoryHex: "#000000", coach: "", academy: "")
+        XCTAssertEqual(card.ageBadge, current.ageGroup.rawValue)
+    }
+
     /// Bigger than the real store (20 Nov 2026: 17 programs, 171 athletes,
     /// 406 sessions): the rebuild runs on the main thread after data changes,
     /// so it must stay a few milliseconds.

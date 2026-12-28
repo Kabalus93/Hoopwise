@@ -119,35 +119,12 @@ struct ShotChartAddOnCard: View {
     // MARK: Header — what it is, how it is scored, Setup and Log
 
     private var header: some View {
-        HStack(alignment: .center, spacing: 12) {
-            Image(systemName: drill.symbol)
-                .font(.title3.weight(.semibold))
-                .foregroundStyle(.orange)
-                .frame(width: 38, height: 38)
-                .background(Circle().fill(Color.orange.opacity(0.14)))
-            VStack(alignment: .leading, spacing: 2) {
-                Text(drill.title(chinese: isChinese)).font(.headline)
-                Text(setup.summary(chinese: isChinese))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                    .accessibilityIdentifier("shooting.summary")
-            }
-            Spacer(minLength: 6)
-            ShootingHeaderButtons(canSetUp: canEdit && !locked, canLog: canEdit && !students.isEmpty,
-                                  logTitle: isChinese ? "记录" : "Log",
-                                  onSetup: { editingSetup = true }, onLog: openNext)
-            if !station {
-                Button {
-                    withAnimation(.snappy) { expanded.toggle() }
-                } label: {
-                    Image(systemName: "chevron.down")
-                        .font(.footnote.weight(.bold))
-                        .rotationEffect(.degrees(expanded ? 0 : -90))
-                        .frame(width: 30, height: 30)
-                        .background(Circle().fill(Color(.tertiarySystemFill)))
-                }
-                .buttonStyle(.plain)
-            }
-        }
+        ShootingDrillHeader(symbol: drill.symbol, title: drill.title(chinese: isChinese),
+                            summary: setup.summary(chinese: isChinese), station: station, expanded: $expanded,
+                            buttons: ShootingHeaderButtons(
+                                canSetUp: canEdit && !locked, canLog: canEdit && !students.isEmpty,
+                                logTitle: isChinese ? "记录" : "Log",
+                                onSetup: { editingSetup = true }, onLog: openNext))
     }
 
     // MARK: Athletes
