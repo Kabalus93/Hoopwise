@@ -86,7 +86,9 @@ struct AthleteCardFront: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-                .overlay(alignment: .bottom) { photo.offset(y: 44) }
+                .overlay(alignment: .bottom) {
+                    photo.overlay { badgeArc }.offset(y: 44)
+                }
                 .zIndex(1)
             monthRow
             statsGrid
@@ -145,25 +147,37 @@ struct AthleteCardFront: View {
                 }
             }
             .frame(height: 57)
-            let badges = card.rackEmblems
-            if !badges.isEmpty {
-                HStack(spacing: 5) {
-                    ForEach(badges) { badge in
-                        let tier = card.badgeTiers[badge] ?? .bronze
-                        RackDisc(badge: badge, size: 24, tier: tier)
-                            .accessibilityLabel(badge.title(w.zh))
-                            .accessibilityValue(tier.title(w.zh))
-                    }
-                }
-                .opacity(0.83)
-                .padding(.top, 3)
-            }
         }
         .foregroundStyle(headerInk)
         .padding(.horizontal, 20)
         .padding(.top, 18)
         .frame(width: AthleteCardLayout.size.width, height: Self.headerHeight, alignment: .top)
         .background(alignment: .bottom) { headerBackground }
+    }
+
+    /// Centre the collection above the portrait. At eleven stamps the ends
+    /// stay inside the header, so every mark uses the same contrasting ink.
+    private var badgeArc: some View {
+        let badges = card.rackEmblems
+        let radius: CGFloat = 78
+        let middle = CGFloat(badges.count - 1) / 2
+        let step = CGFloat.pi * 17.4 / 180
+        return ZStack {
+            ForEach(Array(badges.enumerated()), id: \.element.id) { index, badge in
+                let angle = (CGFloat(index) - middle) * step
+                Image(badge.artName)
+                    .renderingMode(.template)
+                    .resizable().scaledToFit()
+                    .padding(2.5)
+                    .frame(width: 22, height: 22)
+                    .overlay(Circle().strokeBorder(headerInk.opacity(0.52), lineWidth: 0.8))
+                    .foregroundStyle(headerInk)
+                    .opacity(0.82)
+                    .offset(x: radius * sin(angle), y: -radius * cos(angle))
+                    .accessibilityLabel(badge.title(w.zh))
+                    .accessibilityValue((card.badgeTiers[badge] ?? .bronze).title(w.zh))
+            }
+        }
     }
 
     @ViewBuilder

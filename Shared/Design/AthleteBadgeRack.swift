@@ -21,7 +21,7 @@ struct BadgeGlyph: View {
     }
 }
 
-/// The flat version is also used on the printable and shared cards.
+/// The rack shows tier colours. Athlete cards use monochrome stamps.
 struct RackDisc: View {
     let badge: RackBadge
     let size: CGFloat
