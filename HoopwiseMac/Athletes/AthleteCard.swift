@@ -24,57 +24,92 @@ struct AthleteCard: View {
             if editing {
                 editor(student)
             } else {
-                ScrollViewReader { proxy in
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 22) {
-                        AthleteHeader(student: student, sheet: $sheet)
-                        EarnedBadgeRow(studentId: student.id)
-                        if let note = data.medicalNote(for: student.id) {
-                            Label(note, systemImage: "cross.case.fill")
-                                .foregroundStyle(.red)
-                                .textSelection(.enabled)
-                                .padding(10)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .background(Color.red.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
-                                .accessibilityIdentifier("athlete.medical")
+                GeometryReader { bounds in
+                    ScrollViewReader { proxy in
+                        ScrollView {
+                            profile(student, sideBySide: bounds.size.width >= 1080)
                         }
-                        AthleteFigures(student: student)
-                        CoachingReviews(player: student.id)
-                        AthleteContractsSection(student: student)
-                        AthleteSkillsSection(student: student, sheet: $sheet)
-                        AthleteWhySection(student: student)
-                        AthleteShootingSection(student: student)
-                        AthleteGameShootingSection(student: student)
-                        AthleteTrackedSection(student: student)
-                        AthleteGamesSection(student: student)
-                        AthleteAttendanceSection(student: student)
-                        TeamPracticesRecordRow(memberId: student.id)
-                        AthleteGuideRatingsSection(student: student)
-                        AthleteMediaSection(student: student)
-                        AthleteTeamWorkoutSection(student: student)
-                        AthleteRemindersSection(student: student)
-                        AthleteFamilySection(student: student, sheet: $sheet)
-                        AthleteAboutSection(student: student, sheet: $sheet)
+                        #if DEBUG
+                        // HOOPWISE_MAC_ATHLETE_SCROLL=<section id> (screenshots).
+                        .task {
+                            if let to = ProcessInfo.processInfo.environment["HOOPWISE_MAC_ATHLETE_SCROLL"] {
+                                try? await Task.sleep(for: .seconds(1.5))
+                                proxy.scrollTo(to, anchor: .top)
+                            }
+                        }
+                        #endif
                     }
-                    .padding(24)
-                    .frame(maxWidth: 860, alignment: .leading)
-                    .frame(maxWidth: .infinity)
-                }
-                #if DEBUG
-                // HOOPWISE_MAC_ATHLETE_SCROLL=<section id> (screenshots).
-                .task {
-                    if let to = ProcessInfo.processInfo.environment["HOOPWISE_MAC_ATHLETE_SCROLL"] {
-                        try? await Task.sleep(for: .seconds(1.5))
-                        proxy.scrollTo(to, anchor: .top)
-                    }
-                }
-                #endif
                 }
             }
         } else {
             ContentUnavailableView(tr("No Athlete", "没有学员"), systemImage: "person.crop.circle.badge.questionmark",
                                    description: Text(tr("This athlete was deleted.", "这名学员已被删除。")))
         }
+    }
+
+    private func profile(_ student: Student, sideBySide: Bool) -> some View {
+        HStack(alignment: .top, spacing: 32) {
+            VStack(alignment: .leading, spacing: 22) {
+                AthleteHeader(student: student, sheet: $sheet)
+                if !sideBySide {
+                    DisclosureGroup {
+                        playerCard(student).padding(.top, 12)
+                            .frame(maxWidth: .infinity)
+                    } label: {
+                        Label(tr("Player card", "球员卡"), systemImage: "person.text.rectangle")
+                            .font(.headline)
+                    }
+                    .accessibilityIdentifier("athlete.playerCard.disclosure")
+                }
+                EarnedBadgeRow(studentId: student.id)
+                if let note = data.medicalNote(for: student.id) {
+                    Label(note, systemImage: "cross.case.fill")
+                        .foregroundStyle(.red)
+                        .textSelection(.enabled)
+                        .padding(10)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.red.opacity(0.08), in: RoundedRectangle(cornerRadius: 8))
+                        .accessibilityIdentifier("athlete.medical")
+                }
+                AthleteFigures(student: student)
+                CoachingReviews(player: student.id)
+                AthleteContractsSection(student: student)
+                AthleteSkillsSection(student: student, sheet: $sheet)
+                AthleteWhySection(student: student)
+                AthleteShootingSection(student: student)
+                AthleteGameShootingSection(student: student)
+                AthleteTrackedSection(student: student)
+                AthleteGamesSection(student: student)
+                AthleteAttendanceSection(student: student)
+                TeamPracticesRecordRow(memberId: student.id)
+                AthleteGuideRatingsSection(student: student)
+                AthleteMediaSection(student: student)
+                AthleteTeamWorkoutSection(student: student)
+                AthleteRemindersSection(student: student)
+                AthleteFamilySection(student: student, sheet: $sheet)
+                AthleteAboutSection(student: student, sheet: $sheet)
+            }
+            .frame(maxWidth: 812, alignment: .leading)
+
+            if sideBySide {
+                playerCard(student)
+                    .frame(width: AthleteCardLayout.size.width)
+            }
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity)
+    }
+
+    private func playerCard(_ student: Student) -> some View {
+        VStack(spacing: 12) {
+            AthleteCardFlip(student: student)
+                .id(student.id)
+                .help(tr("Click to flip the player card", "点击翻转球员卡"))
+            Label(tr("Click the card to flip", "点击卡片翻面"), systemImage: "arrow.triangle.2.circlepath")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: AthleteCardLayout.size.width)
     }
 
     private func editor(_ student: Student) -> some View {

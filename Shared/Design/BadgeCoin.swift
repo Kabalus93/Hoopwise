@@ -1,4 +1,5 @@
 import SwiftUI
+import Metal
 
 struct BadgeDetail: View {
     let badge: RackBadge
@@ -119,13 +120,6 @@ struct BadgeDetail: View {
             let degrees = reduceMotion ? rest : rest + drag + (ready ? 0 : -66)
             BadgeCoin(badge: badge, size: size, tier: tier, date: date, zh: zh, angle: degrees)
                 .shadow(color: .black.opacity(0.45), radius: 16, y: 12)
-                .overlay {
-                    if unlocked && !reduceMotion {
-                        // The rim catches the light just as a turn settles.
-                        MedalGlint(trigger: feedback, tint: (tier?.metal ?? .gray))
-                            .allowsHitTesting(false).accessibilityHidden(true)
-                    }
-                }
                 .contentShape(Circle())
                 .gesture(DragGesture(minimumDistance: 8, coordinateSpace: .global)
                     .updating($drag) { value, delta, _ in
@@ -158,8 +152,7 @@ struct BadgeDetail: View {
     }
 }
 
-/// Select the visible face from the interpolated angle on every frame.
-/// A thin, dark edge remains visible at 90° and the reverse always reads upright.
+/// SwiftUI owns the gesture and spring. The renderer only consumes its angle.
 struct BadgeCoin: View, Animatable {
     let badge: RackBadge
     let size: CGFloat
@@ -173,88 +166,114 @@ struct BadgeCoin: View, Animatable {
         set { angle = newValue }
     }
 
+    @State private var studio: CoinStudio?
+    private static let hasGPU = MTLCreateSystemDefaultDevice() != nil
+    private static let cache: NSCache<NSString, CoinDies> = {
+        let cache = NSCache<NSString, CoinDies>()
+        cache.totalCostLimit = 28 * 1024 * 1024
+        return cache
+    }()
+
+    private var key: String { "\(badge.rawValue)|\(tier?.rawValue ?? -1)|\(zh)|\(date)" }
+
     var body: some View {
-        let radians = angle * .pi / 180
-        let reverse = cos(radians) < 0
-        let shift = sin(radians)
-        let tint = tier?.metal ?? Color(white: 0.62)
-        ZStack {
-            Capsule()
-                .fill(LinearGradient(colors: [.gray, tint, .gray, .black], startPoint: .top, endPoint: .bottom))
-                .frame(width: size * 0.055 * abs(shift), height: size * 0.99)
-            ZStack {
-                Circle().fill(tint)
-                Circle().fill(LinearGradient(colors: [.white.opacity(0.35), .clear, .black.opacity(0.15)],
-                                             startPoint: .topLeading, endPoint: .bottomTrailing))
-                Circle().strokeBorder(AngularGradient(colors: [.gray, .white, .black.opacity(0.45), .white, .gray],
-                                                       center: .center, angle: .degrees(angle)), lineWidth: size * 0.022)
-                Circle().strokeBorder(.black.opacity(0.23), lineWidth: 1.1).padding(size * 0.038)
-                Circle().strokeBorder(.black.opacity(0.32),
-                                      style: StrokeStyle(lineWidth: size * 0.018, dash: [1.2, size * 0.021]))
-                    .padding(size * 0.055)
-                if reverse {
-                    reverseFace
-                } else {
-                    BadgeGlyph(badge: badge).padding(size * 0.135)
-                }
-                LinearGradient(colors: [.clear, .white.opacity(0.55), .clear],
-                               startPoint: .leading, endPoint: .trailing)
-                    .frame(width: size * 0.28, height: size * 1.6)
-                    .rotationEffect(.degrees(24))
-                    .offset(x: size * (0.64 * cos(radians) - 0.32 * shift))
-                    .opacity(0.25 + 0.75 * abs(shift))
-                    .frame(width: size, height: size).clipShape(Circle())
+        Group {
+            if let studio {
+                CoinStage(studio: studio, angle: angle)
+                    .allowsHitTesting(false)
+            } else {
+                placeholder
             }
-            .frame(width: size, height: size)
-            .rotation3DEffect(.degrees(angle + (reverse ? 180 : 0)), axis: (0, 1, 0), perspective: 0.32)
-            .offset(x: shift * size * (reverse ? -0.024 : 0.024))
         }
         .frame(width: size, height: size)
+        .task(id: key) { await prepare() }
     }
 
-    private var reverseFace: some View {
-        VStack(spacing: size * 0.033) {
-            Text("HOOPWISE").font(.system(size: size * 0.044, weight: .bold)).tracking(2)
-            Image(systemName: unlocked ? "checkmark.seal.fill" : "lock.fill")
-                .font(.system(size: size * 0.118))
-            Text(unlocked ? (zh ? "获得日期" : "EARNED") : (zh ? "未解锁" : "LOCKED"))
-                .font(.system(size: size * 0.043, weight: .bold)).tracking(1.8)
-            Text(unlocked ? date : badge.title(zh))
-                .font(.system(size: size * 0.085, weight: .bold, design: .rounded))
-                .lineLimit(1).minimumScaleFactor(0.55)
-            Capsule().frame(width: size * 0.17, height: 1)
-            Text(unlocked ? badge.title(zh) : badge.group.title(zh))
-                .font(.system(size: size * 0.054, weight: .medium)).lineLimit(1).minimumScaleFactor(0.65)
+    private func prepare() async {
+        studio = nil
+        guard Self.hasGPU else { return }
+        let cacheKey = key as NSString
+        if let dies = Self.cache.object(forKey: cacheKey) {
+            studio = CoinStudio(front: dies.front, back: dies.back, tier: tier)
+            return
         }
-        .foregroundStyle(Color(white: 0.12))
-        .frame(width: size * 0.7)
+        guard let front = mask(reverse: false), let back = mask(reverse: true) else { return }
+        let metal = tier, design = badge
+        let work = Task.detached(priority: .userInitiated) { () -> CoinDies? in
+            async let frontMaps = CoinFinish.strike(front, badge: design, tier: metal, reverse: false)
+            async let backMaps = CoinFinish.strike(back, badge: design, tier: metal, reverse: true)
+            _ = CoinFinish.environment
+            guard let obverse = await frontMaps, let reverse = await backMaps else { return nil }
+            return CoinDies(front: obverse, back: reverse)
+        }
+        let dies = await withTaskCancellationHandler { await work.value } onCancel: { work.cancel() }
+        guard let dies, !Task.isCancelled else { return }
+        Self.cache.setObject(dies, forKey: cacheKey, cost: CoinFinish.side * CoinFinish.side * 18)
+        studio = CoinStudio(front: dies.front, back: dies.back, tier: tier)
+    }
+
+    /// Render once at a fixed resolution, preserving the asset silhouettes and
+    /// the exact typography of the current language, including undated awards.
+    func mask(reverse: Bool) -> CGImage? {
+        let renderer = ImageRenderer(content: artwork(reverse: reverse, width: 256)
+            .frame(width: 256, height: 256)
+            .environment(\.colorScheme, .light))
+        renderer.scale = CGFloat(CoinFinish.side) / 256
+        return renderer.cgImage
+    }
+
+    @ViewBuilder
+    private func artwork(reverse: Bool, width size: CGFloat) -> some View {
+        if !reverse {
+            BadgeGlyph(badge: badge).padding(size * 0.113)
+        } else {
+            VStack(spacing: size * 0.033) {
+                Text("HOOPSIDIAN").font(.system(size: size * 0.044, weight: .bold)).tracking(2)
+                Image(systemName: unlocked ? "checkmark.seal.fill" : "lock.fill")
+                    .font(.system(size: size * 0.118))
+                Text(unlocked ? (zh ? "获得日期" : "EARNED") : (zh ? "未解锁" : "LOCKED"))
+                    .font(.system(size: size * 0.043, weight: .bold)).tracking(1.8)
+                Text(unlocked ? date : badge.title(zh))
+                    .font(.system(size: size * 0.085, weight: .bold, design: .rounded))
+                    .lineLimit(1).minimumScaleFactor(0.55)
+                Capsule().frame(width: size * 0.17, height: 1)
+                Text(unlocked ? badge.title(zh) : badge.group.title(zh))
+                    .font(.system(size: size * 0.054, weight: .medium)).lineLimit(1).minimumScaleFactor(0.65)
+            }
+            .foregroundStyle(Color(white: 0.12))
+            .frame(width: size * 0.74)
+        }
+    }
+
+    // Also keeps the content legible in previews without a Metal device.
+    private var placeholder: some View {
+        let radians = angle * .pi / 180
+        let reverse = cos(radians) < 0
+        let tint = tier?.metal ?? .gray
+        return ZStack {
+            Capsule().fill(tint.gradient)
+                .frame(width: size * 0.07 * abs(sin(radians)), height: size * 0.97)
+            Circle().fill(tint.gradient)
+                .overlay(Circle().strokeBorder(.white.opacity(0.4), lineWidth: size * 0.016))
+                .overlay(Circle().strokeBorder(.black.opacity(0.25), lineWidth: size * 0.009).padding(size * 0.038))
+                .overlay {
+                    artwork(reverse: reverse, width: size)
+                        .frame(width: size, height: size)
+                        .shadow(color: .white.opacity(0.8), radius: 0.5, y: 1)
+                        .opacity(0.65)
+                }
+                .rotation3DEffect(.degrees(angle + (reverse ? 180 : 0)), axis: (0, 1, 0), perspective: 0.15)
+        }
+        .scaleEffect(0.97)
     }
 }
 
-private struct MedalGlint: View {
-    let trigger: Int
-    let tint: Color
+private nonisolated final class CoinDies: Sendable {
+    let front: CoinFinish
+    let back: CoinFinish
 
-    var body: some View {
-        Color.clear
-            .keyframeAnimator(initialValue: 0.0, trigger: trigger) { view, phase in
-                view.overlay {
-                    GeometryReader { geo in
-                        let radius = geo.size.width / 2
-                        let burst = max(0, sin(Double.pi * phase))
-                        ForEach(0..<12, id: \.self) { i in
-                            Capsule().fill(tint)
-                                .frame(width: 2, height: (i.isMultiple(of: 3) ? 16 : 8) * burst)
-                                .offset(y: -radius - 2 - 21 * phase)
-                                .rotationEffect(.degrees(Double(i) * 30 + 12))
-                                .position(x: radius, y: radius)
-                        }
-                        .opacity(burst)
-                    }
-                }
-            } keyframes: { _ in
-                LinearKeyframe(0, duration: 0.4)
-                LinearKeyframe(1, duration: 0.46)
-            }
+    init(front: CoinFinish, back: CoinFinish) {
+        self.front = front
+        self.back = back
     }
 }

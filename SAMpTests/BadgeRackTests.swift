@@ -1,4 +1,5 @@
 import XCTest
+import CoreGraphics
 @testable import Hoopwise
 
 @MainActor
@@ -7,6 +8,24 @@ final class BadgeRackTests: XCTestCase {
     private let program = UUID()
     private let day = Date(timeIntervalSince1970: 1_800_000_000)
     private var id: UUID { student.id }
+
+    func testCoinPromotionPreservesReliefAndChangesAlloy() throws {
+        let coin = BadgeCoin(badge: .pointGuard, size: 275, tier: .bronze,
+                             date: "Dec 29, 2026", zh: false, angle: 180)
+        let die = try XCTUnwrap(coin.mask(reverse: true))
+        let bronze = try XCTUnwrap(CoinFinish.strike(die, badge: coin.badge, tier: .bronze, reverse: true))
+        let gold = try XCTUnwrap(CoinFinish.strike(die, badge: coin.badge, tier: .gold, reverse: true))
+        func bytes(_ image: CGImage) throws -> Data {
+            try XCTUnwrap(image.dataProvider?.data) as Data
+        }
+        XCTAssertEqual(try bytes(bronze.normal), try bytes(gold.normal))
+        XCTAssertEqual(try bytes(bronze.roughness), try bytes(gold.roughness))
+        XCTAssertNotEqual(try bytes(bronze.color), try bytes(gold.color))
+        // The polished, raised lettering must be smoother than the brushed field.
+        let roughness = try bytes(bronze.roughness)
+        XCTAssertTrue(roughness.contains { $0 > 0 && $0 < 55 })
+        XCTAssertTrue(roughness.contains { $0 > 90 })
+    }
 
     private func session(_ n: Int = 0) -> SessionEvent {
         let date = day.addingTimeInterval(Double(n * 86400))
