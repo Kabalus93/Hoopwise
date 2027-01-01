@@ -1,0 +1,18 @@
+{
+  "name": "court-slate",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "screens": "node render-screens.mjs",
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.3",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1"
+  }
+}

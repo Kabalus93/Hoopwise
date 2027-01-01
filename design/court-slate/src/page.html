@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Court Slate, a concept by Hoopsidian</title>
+<meta name="description" content="A 13.3-inch paper screen for the hour a coach spends on court. An interactive 3D mockup and the full product description.">
+<style>
+/* fonts */
+:root{
+  --page:#e2e4e2; --sheet:#eef0ee; --ink:#14171f; --soft:#555b66; --line:#b9bdbf; --blue:#1e3a8a;
+  --edge:clamp(20px,4.4vw,72px);
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font:400 18px/1.55 "Slate Sans","Slate SC",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,h3{font-stretch:118%;line-height:1.04;letter-spacing:-.018em;text-wrap:balance}
+h1{font-size:clamp(54px,7.6vw,132px);font-weight:760;line-height:.92;letter-spacing:-.035em}
+h2{font-size:clamp(34px,4vw,64px);font-weight:700}
+h3{font-size:20px;font-weight:680;font-stretch:108%;line-height:1.25;letter-spacing:-.005em}
+p{text-wrap:pretty;max-width:60ch}
+button{font:600 16px/1 "Slate Sans",sans-serif;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:9px;min-height:44px;padding:0 18px;cursor:pointer}
+button:hover{background:#14171f12}
+button[aria-pressed=true],button.main{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:28px;height:60px;padding:0 var(--edge);font-size:15px;background:color-mix(in srgb,var(--page) 88%,transparent);backdrop-filter:blur(10px)}
+header b{font-weight:700;font-stretch:112%;font-size:17px;margin-right:auto}
+header a{text-decoration:none}header a:hover{text-decoration:underline}
+header span{color:var(--soft)}
+
+.tour{position:relative}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#view{display:block;width:100%;height:100%;touch-action:pan-y}
+.chapters{position:relative;margin-top:-100svh;pointer-events:none}
+.chapter{min-height:112svh;padding:90px var(--edge) 60px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px}
+.chapter>*{max-width:min(33vw,470px);pointer-events:auto}
+.chapter:first-child{min-height:100svh}
+.chapter:first-child h1{max-width:none;pointer-events:none}
+.lead{font-size:clamp(20px,1.55vw,25px);line-height:1.42}
+.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row button{min-height:44px}
+
+#labels{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;overflow:hidden}
+#labels.on{opacity:1}
+.label{position:absolute;left:0;top:0;white-space:nowrap;font-size:15px;font-weight:600;line-height:20px}
+.label::before{content:"";position:absolute;top:0;width:34px;border-top:1.5px solid var(--ink)}
+.label.right{margin:-10px 0 0 42px}.label.right::before{left:-40px;top:10px}
+.label.left{margin:-10px 0 0;translate:calc(-100% - 42px) 0}.label.left::before{right:-40px;top:10px}
+
+.over{margin-bottom:16px}
+figure{margin:0}
+.wide img{display:block;width:100%;height:min(92svh,58vw);object-fit:cover}
+figcaption{padding:14px var(--edge) 0;color:var(--soft);font-size:16px}
+
+section.part{padding:clamp(90px,12vw,180px) var(--edge) 0}
+.head{display:grid;gap:22px;max-width:900px;margin-bottom:clamp(36px,4.5vw,68px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,90px)}
+.size{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,90px);align-items:end}
+.size svg{width:100%;height:auto;display:block;overflow:visible}
+.size img{width:100%;border-radius:4px;display:block}
+svg text{font:500 9.5px "Slate Sans",sans-serif;fill:var(--ink)}
+svg .dim{fill:var(--soft)}
+
+dl.pairs{border-top:2px solid var(--ink)}
+dl.pairs div{padding:17px 0;border-bottom:1px solid var(--line)}
+dl.pairs dt{font-weight:650}
+dl.pairs dd{color:var(--soft);margin:0}
+
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}
+th,td{text-align:left;vertical-align:top;padding:15px 24px 15px 0;border-bottom:1px solid var(--line)}
+th{font-weight:650}
+table{table-layout:fixed}thead th:first-child{width:19%}thead th:last-child{width:33%}
+td:last-child{color:var(--soft);padding-right:0}
+thead th{font-size:15px;color:var(--soft);font-weight:500;border-bottom-color:var(--ink);padding-block:10px}
+
+ol.steps{list-style:none;padding:0;counter-reset:s;border-top:2px solid var(--ink)}
+ol.steps li{counter-increment:s;padding:20px 0 20px 56px;position:relative;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:14px;font-size:30px;font-weight:700;font-stretch:112%;line-height:1.2}
+ol.steps p{color:var(--soft)}
+
+footer{margin-top:clamp(90px,12vw,180px);padding:44px var(--edge) 56px;background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;gap:14px 60px;align-items:baseline;justify-content:space-between}
+footer b{font-size:26px;font-stretch:116%;letter-spacing:-.015em}
+footer p{max-width:66ch;color:#dbe2f6;font-size:16px}
+
+.flat #view,.flat #labels,.flat .live,.flat .chapter .row{display:none}
+.flat #stage{background:url({{spine.jpg}}) right center/62% auto no-repeat}
+
+@media (max-width:860px){
+  body{font-size:17px}
+  header{gap:16px;height:54px}header a{display:none}
+  #stage{height:56svh;top:0;z-index:2;background:var(--page);border-bottom:1px solid var(--line)}
+  .chapters{margin-top:0}
+  .chapter,.chapter:first-child{min-height:74svh;padding:34px var(--edge) 48px;justify-content:flex-start;gap:16px}
+  .chapter>*{max-width:none}
+  .label{font-size:12px;line-height:16px}.label::before{width:12px}
+  .label.right{margin:-8px 0 0 16px}.label.right::before{left:-15px;top:8px}
+  .label.left{margin:-8px 0 0;translate:calc(-100% - 16px) 0}.label.left::before{right:-15px;top:8px}
+  .two,.size{grid-template-columns:minmax(0,1fr)}
+  .wide img{height:62vw;min-height:260px}
+  table,tbody,tr,th,td{display:block}thead{display:none}
+  tr{padding:14px 0;border-bottom:1px solid var(--line)}
+  th,td,td:last-child{width:auto;padding:0;border:0}
+  svg text{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#labels{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <b>Court Slate</b>
+  <a href="#size">Size</a>
+  <a href="#carries">What it carries</a>
+  <a href="#specs">Specifications</a>
+  <a href="#building">Building it</a>
+  <span>Concept, not yet built</span>
+</header>
+
+<main>
+<div class="tour" id="tour">
+  <div id="stage">
+    <canvas id="view" role="img" aria-label="A 3D model of the Court Slate: a 13.3-inch paper screen with a blue grip along one side that holds two keys and a pen. Its screen works."></canvas>
+    <div id="labels" aria-hidden="true"></div>
+  </div>
+  <div class="chapters">
+    <section class="chapter" data-pose="hero">
+      <h1>Court<br>Slate</h1>
+      <p class="lead">A 13.3-inch paper screen for the hour you spend on court. It holds roll call, today’s plan, your plays and a pen.</p>
+      <p class="soft live">The screen on this model works. Tap it, press the two keys on the grip, or drag to turn the slate around.</p>
+      <div class="row" role="group" aria-label="Show a screen">
+        <button data-screen="today">Today</button>
+        <button data-screen="roll">Roll call</button>
+        <button data-screen="plan">Plan</button>
+        <button data-screen="court">Court</button>
+        <button data-screen="note">Note</button>
+      </div>
+    </section>
+
+    <section class="chapter" data-pose="roll">
+      <h2>Turn it upright for roll call</h2>
+      <p class="lead">The grip moves to the top, like the clip on a clipboard, and all twelve names fit on one page.</p>
+      <p>Tap a name as the player walks in. Hold it for excused. Once you have started, anyone you haven’t marked reads as absent, the same rule Hoopsidian uses now.</p>
+      <div class="row"><button class="main" data-do="all">Mark the rest</button><button data-do="none">Start over</button><span id="count" class="soft" aria-live="polite"></span></div>
+    </section>
+
+    <section class="chapter" data-pose="play">
+      <h2>Show the play one step at a time</h2>
+      <p class="lead">Hold it up to the huddle and press the big key with your thumb. Every press is the next step.</p>
+      <p>Play runs the step in four pictures. Each one leaves a grey print of where the players were, so the path stays on the page after the movement stops. Paper screens are slow, and here that helps.</p>
+      <div class="row"><button class="main" id="play" data-do="play">Play it again</button></div>
+    </section>
+
+    <section class="chapter" data-pose="drill">
+      <h2>The drill, big enough to share</h2>
+      <p class="lead">Diagram, steps and the Chinese wording on one page that five players can read together.</p>
+      <p>It opens from today’s plan, so you aren’t searching a library while they wait.</p>
+    </section>
+
+    <section class="chapter" data-pose="board">
+      <h2>Draw it while they watch</h2>
+      <p class="lead">The pen comes off the grip and the court is ready. Draw on the model with your mouse or finger, or drag a player somewhere else.</p>
+      <p>Your line stays your line, with an arrowhead added at the end. Save sends the drawing to Hoopsidian at the next sync.</p>
+      <div class="row"><button data-do="wipe">Clear the court</button></div>
+    </section>
+
+    <section class="chapter" data-pose="carry">
+      <h2>One hand through the strap</h2>
+      <p class="lead">A wide strap crosses the back, so the slate rests on your forearm and the other hand keeps the whistle, the ball or the pen.</p>
+      <p>The computer and battery sit in the blue grip. That puts the weight by your hand and keeps the rest 6 mm thin.</p>
+    </section>
+
+    <section class="chapter" data-pose="inside">
+      <h2>Few parts, and it opens</h2>
+      <p class="lead">A paper panel, a pen layer, a small computer, its display driver and a battery.</p>
+      <p>The grip’s lid comes off on its own, so you can change a tired battery without touching the screen.</p>
+    </section>
+  </div>
+</div>
+
+<figure class="wide">
+  <img src="{{gym.jpg}}" alt="Render of the slate leaning on a basketball on a wooden court, showing step two of the Horns play.">
+  <figcaption>A render, not a photograph. The screen shows step two of Horns.</figcaption>
+</figure>
+
+<section class="part" id="size">
+  <div class="head">
+    <h2>A little bigger than a sheet of A4</h2>
+    <p class="lead">Thick where your hand holds it, thin everywhere else.</p>
+  </div>
+  <div class="size">
+    <svg viewBox="-4 -16 372 292" role="img" aria-label="Outlines to one scale: the slate is 322 by 222 millimetres, A4 paper 297 by 210, an iPad mini 195 by 135. From the side the slate is 14 millimetres at the grip and 6 at the sheet.">
+      <path d="M15 0H311a11 11 0 0 1 11 11V211a11 11 0 0 1-11 11H15A15 15 0 0 1 0 207V15A15 15 0 0 1 15 0Z" fill="#eef0ee" stroke="#14171f" stroke-width="1.4"/>
+      <path d="M15 0H38V222H15A15 15 0 0 1 0 207V15A15 15 0 0 1 15 0Z" fill="#1e3a8a"/>
+      <rect x="42" y="9.6" width="270.4" height="202.8" fill="#fff" stroke="#b9bdbf" stroke-width=".8"/>
+      <rect x="0" y="12" width="297" height="210" fill="none" stroke="#14171f" stroke-width="1" stroke-dasharray="5 4"/>
+      <rect x="0" y="87.2" width="195.4" height="134.8" rx="9" fill="none" stroke="#14171f" stroke-width="1"/>
+      <text x="290" y="28" text-anchor="end">A4 paper, 297 × 210</text>
+      <text x="188" y="104" text-anchor="end">iPad mini, 195 × 135</text>
+      <text x="322" y="-6" text-anchor="end">Court Slate, 322 × 222 mm</text>
+      <path d="M6 244H320a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H38V252a6 6 0 0 1-6 6H6A6 6 0 0 1 0 252V250A6 6 0 0 1 6 244Z" fill="#eef0ee" stroke="#14171f" stroke-width="1"/>
+      <path d="M6 244H38V252a6 6 0 0 1-6 6H6A6 6 0 0 1 0 252V250A6 6 0 0 1 6 244Z" fill="#1e3a8a"/>
+      <text class="dim" x="0" y="272">14 mm</text>
+      <text class="dim" x="322" y="264" text-anchor="end">6 mm</text>
+    </svg>
+    <figure>
+      <img src="{{spine.jpg}}" alt="Close render of the blue grip with its two raised keys and the pen held along its edge." loading="lazy">
+      <figcaption style="padding-inline:0">Next is the longer key, so your thumb can tell them apart without looking. Magnets hold the pen along the edge.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="part" id="carries">
+  <div class="head">
+    <h2>It carries one class, and leaves the rest at home</h2>
+    <p class="lead">Before you leave, the slate takes today’s classes from Hoopsidian. In the gym it needs no Wi-Fi. Afterwards it gives back what you marked, drew and wrote.</p>
+  </div>
+  <div class="two">
+    <div><h3 class="over">On the slate</h3><dl class="pairs">
+      <div><dt>Roll call</dt><dd>Present and excused, with absent worked out for you.</dd></div>
+      <div><dt>Today’s plan</dt><dd>In order, with start times and a Show button for each play and drill.</dd></div>
+      <div><dt>Plays</dt><dd>Your library’s drawings, step by step, with playback in four pictures.</dd></div>
+      <div><dt>Drills</dt><dd>The diagram and how it runs, in English and Chinese.</dd></div>
+      <div><dt>Court and note</dt><dd>A blank half court and a ruled page for the pen.</dd></div>
+    </dl></div>
+    <div><h3 class="over">On your other devices</h3><dl class="pairs">
+      <div><dt>Live games: iPad</dt><dd>Scoring needs a tap every few seconds and an instant answer. This screen takes about 0.3 seconds to change.</dd></div>
+      <div><dt>Film: Mac and iPad</dt><dd>A paper screen is far too slow for video.</dd></div>
+      <div><dt>Roll-call photo: phone</dt><dd>The slate has no camera.</dd></div>
+      <div><dt>Contracts and money: never on the slate</dt><dd>You hand this to players. It should never hold anything about payments or parents.</dd></div>
+    </dl></div>
+  </div>
+</section>
+
+<section class="part" id="specs">
+  <div class="head">
+    <h2>Specifications</h2>
+    <p>The last column says where each number comes from. Nothing has been measured on a finished slate, because there isn’t one yet.</p>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Part</th><th scope="col">Value</th><th scope="col">Where it comes from</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Screen</th><td>13.3-inch E Ink, 1600 × 1200, 150 pixels per inch, 16 greys</td><td>Waveshare’s 13.3-inch panel</td></tr>
+      <tr><th scope="row">Page change</th><td>Under 1 second for a full page, about 0.3 seconds for a small change</td><td>Waveshare for the full page; a reseller for the small change</td></tr>
+      <tr><th scope="row">Light</th><td>None. It needs the gym’s lights</td><td>No suitable light layer found in this size</td></tr>
+      <tr><th scope="row">Size</th><td>322 × 222 mm, 6 mm at the sheet and 14 mm at the grip</td><td>This 3D model</td></tr>
+      <tr><th scope="row">Weight</th><td>About 600 g</td><td>Estimate. To be weighed</td></tr>
+      <tr><th scope="row">Computer</th><td>Raspberry Pi Zero 2 W with 512 MB of memory</td><td>Chosen part</td></tr>
+      <tr><th scope="row">Connections</th><td>2.4 GHz Wi-Fi, Bluetooth 4.2, USB-C to charge</td><td>The Pi, plus a charging board not yet chosen</td></tr>
+      <tr><th scope="row">Battery</th><td>About 5,000 mAh in two slim cells</td><td>Estimate from the space in the grip. Running time unknown</td></tr>
+      <tr><th scope="row">Pen and touch</th><td>A pen that needs no charging, and finger taps</td><td>Design goal. The panel comes with neither</td></tr>
+      <tr><th scope="row">Keys</th><td>Next and Back, usable without looking</td><td>This 3D model</td></tr>
+      <tr><th scope="row">Temperature</th><td>0 to 50 °C</td><td>Waveshare’s panel</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="part" id="building">
+  <div class="head">
+    <h2>Building the first one</h2>
+    <p class="lead">The screen is the expensive part. Waveshare’s panel with its driver is $407.99 and the Pi is $15, before the case, battery, charging board, keys and pen layer. A finished 13.3-inch Boox sells for about $630 to $720, so the reason to build this is to get exactly your pages, not to save money.</p>
+  </div>
+  <div class="two">
+    <div>
+      <h3 class="over">In this order</h3>
+      <ol class="steps">
+        <li><h3>Coach with these screens first</h3><p>Put them on a ready-made 13.3-inch paper tablet, or print them. A few classes will show which pages you reach for.</p></li>
+        <li><h3>Panel and Pi on the table</h3><p>Load one class, mark a roll call and step through Horns with two keys. This is where the speed of the screen gets its honest test.</p></li>
+        <li><h3>A printed case</h3><p>Grip, strap and keys, with a dummy weight for the battery. Hold it through a full hour before paying for anything nicer.</p></li>
+        <li><h3>The pen</h3><p>It comes last because it is the hardest part to buy and the other three steps work without it.</p></li>
+      </ol>
+    </div>
+    <div><h3 class="over">Still open</h3><dl class="pairs">
+      <div><dt>The pen layer</dt><dd>No ready-made pen layer has turned up in this size. The choices are an open research design, or taking the pen layer from a finished tablet.</dd></div>
+      <div><dt>Falls</dt><dd>The panel is glass, and gyms have hard floors and flying balls. The corners need a drop test before a player holds it.</dd></div>
+      <div><dt>Dim gyms</dt><dd>With no light of its own, the slate is only as readable as paper would be in the same corner.</dd></div>
+      <div><dt>Sync</dt><dd>Hoopsidian has no export for the slate yet. It needs one small file out, and one file back.</dd></div>
+    </dl></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <b>Court Slate</b>
+  <p>A concept by Hoopsidian. The plays and drills come from the app. The athletes are the made-up ones from its sample season.</p>
+</footer>
+<script>/* script */</script>
+</body>
+</html>
