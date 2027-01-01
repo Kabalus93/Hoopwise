@@ -79,29 +79,27 @@ struct FlightyHubView: View {
             }
     }
 
-    // THE HUB, FROM LUTHER'S MOCKUP (11 Dec 2026; replaces the quiet list of
-    // 8 Dec). A plain large title with search, then: the COACH BOARD as the
-    // page's one hero (the drawing as it was left, Resume / New board);
-    // STUDY — Film Study, Plays and Drills as three cards, each with a
-    // picture of what is inside (the newest film with its cuts on a bar, the
-    // last play touched, a drill's diagram); CLIENTS — each running bundle
-    // as a ring round the photo, two across when wide, Statement and Log
-    // session; REFERENCE —
-    // Glossary, Guide, Teams, Staff & venues as a quiet grid.
+    // THE HUB AS A NON-SCROLLING ONE-PAGER (1 Jan 2027, Luther: "make it a
+    // none scrollable one pager. remove the need to scroll to find out what's
+    // available"). Same destinations as the landing — Coach board, Film
+    // Study, Plays, Drills, Clients, Glossary, Guide, Teams, Staff & venues —
+    // sized to the visible screen. Tapping still opens the full pages.
     private var hubColumn: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: wide ? 18 : 26) {
-                header
-                boardHero
-                studySection
-                clientsSection
-                referenceSection
-                Spacer(minLength: 100)
+        GeometryReader { geo in
+            let tight = geo.size.height < 820
+            VStack(alignment: .leading, spacing: tight ? 8 : (wide ? 12 : 10)) {
+                header(tight: tight)
+                boardHero(tight: tight)
+                studySection(tight: tight)
+                clientsSection(tight: tight, height: geo.size.height)
+                referenceSection(tight: tight)
+                Spacer(minLength: 0)
             }
-            .padding(.horizontal, wide ? 28 : 16)
-            .padding(.top, wide ? 4 : 12)
+            .padding(.horizontal, wide ? 20 : 14)
+            .padding(.top, tight ? 4 : (wide ? 4 : 8))
+            .padding(.bottom, 6)
             .frame(maxWidth: 1100, alignment: .leading)
-            .frame(maxWidth: .infinity)
+            .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
         }
         .filmRoomPage()
         .toolbar(.hidden, for: .navigationBar)
@@ -206,10 +204,10 @@ struct FlightyHubView: View {
 
     // MARK: - Header
 
-    private var header: some View {
+    private func header(tight: Bool) -> some View {
         HStack(alignment: .center, spacing: 10) {
             Text(isChinese ? "中心" : "Hub")
-                .font(.largeTitle.weight(.bold))
+                .font((tight ? Font.title : .largeTitle).weight(.bold))
                 .accessibilityAddTraits(.isHeader)
             Spacer()
             OrganizationSwitcher(compact: true)
@@ -245,50 +243,53 @@ struct FlightyHubView: View {
 
     // MARK: - Coach board
 
-    private var boardHero: some View {
+    private func boardHero(tight: Bool) -> some View {
         let waiting = boardDrawing != nil
+        let previewHeight: CGFloat = tight ? (wide ? 88 : 78) : (wide ? 112 : 96)
         let preview = VStack(spacing: 0) {
             if let drawing = boardDrawing, let step = drawing.steps.last {
                 JournalPlayDiagramView(diagram: step.diagram, court: drawing.court, compact: true)
-                    .padding(wide ? 10 : 6)
+                    .padding(tight ? 4 : (wide ? 8 : 6))
             } else {
                 JournalPlayDiagramView(diagram: JournalPlayDiagram(), court: .half, compact: true)
-                    .padding(wide ? 10 : 6)
+                    .padding(tight ? 4 : (wide ? 8 : 6))
                     .opacity(0.7)
             }
         }
         .frame(maxWidth: .infinity)
-        .frame(height: wide ? 132 : 190)
+        .frame(height: previewHeight)
         .background(JPalette.courtTile, in: .rect(cornerRadius: 14))
         .contentShape(.rect(cornerRadius: 14))
         .onTapGesture { boardOpen = true }
 
-        let words = VStack(alignment: .leading, spacing: 8) {
+        let words = VStack(alignment: .leading, spacing: tight ? 4 : 6) {
             Text(waiting ? (isChinese ? "继续 · 战术板" : "CONTINUE · COACH BOARD")
                          : (isChinese ? "战术板" : "COACH BOARD"))
-                .font(.footnote.weight(.semibold))
+                .font(.caption.weight(.semibold))
                 .tracking(0.6)
                 .foregroundStyle(Color.accentColor)
             Text(waiting ? (isChinese ? "画板进行中" : "Drawing in progress")
                          : (isChinese ? "空白球场" : "A blank court"))
-                .font(wide ? .title2.weight(.bold) : .title2.weight(.bold))
+                .font((tight ? Font.headline : .title3).weight(.bold))
                 .foregroundStyle(.primary)
-            Text(waiting ? (isChinese ? "画板停在你离开的地方。" : "Your board is saved exactly where you stopped.")
-                         : (isChinese ? "画下的内容会一直保留，直到你清空。" : "Whatever you draw stays until you clear it."))
-                .font(wide ? .subheadline : .body)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 4)
-            HStack(spacing: 12) {
+                .lineLimit(1)
+            if !tight {
+                Text(waiting ? (isChinese ? "画板停在你离开的地方。" : "Your board is saved exactly where you stopped.")
+                             : (isChinese ? "画下的内容会一直保留，直到你清空。" : "Whatever you draw stays until you clear it."))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+            HStack(spacing: 10) {
                 Button { boardOpen = true } label: {
                     Text(waiting ? (isChinese ? "继续" : "Resume") : (isChinese ? "打开战术板" : "Open board"))
-                        .heroButton(primary: true, small: wide)
+                        .heroButton(primary: true, small: true)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("hub.board")
                 if waiting {
                     Button { confirmingNewBoard = true } label: {
-                        Text(isChinese ? "新画板" : "New board").heroButton(primary: false, small: wide)
+                        Text(isChinese ? "新画板" : "New board").heroButton(primary: false, small: true)
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("hub.board.new")
@@ -297,46 +298,39 @@ struct FlightyHubView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
 
-        return Group {
-            if wide {
-                HStack(alignment: .top, spacing: 20) {
-                    preview.frame(width: 240)
-                    words.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                        .padding(.vertical, 2)
-                }
-                .fixedSize(horizontal: false, vertical: true)
-            } else {
-                VStack(alignment: .leading, spacing: 16) { preview; words }
-            }
+        return HStack(alignment: .center, spacing: tight ? 10 : 16) {
+            preview.frame(width: tight ? (wide ? 168 : 118) : (wide ? 220 : 132))
+            words.frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(wide ? 12 : 14)
-        .filmGlass(.regular, in: .rect(cornerRadius: wide ? 22 : 28))
+        .padding(tight ? 8 : 10)
+        .filmGlass(.regular, in: .rect(cornerRadius: tight ? 18 : (wide ? 22 : 24)))
     }
 
     // MARK: - Study
 
-    private var studySection: some View {
+    private func studySection(tight: Bool) -> some View {
         let films = dataManager.studyFilms
         let clips = films.reduce(0) { $0 + $1.cuts.count }
         let filmLine = isChinese ? "\(films.count) 段录像 · \(clips) 个片段"
             : "\(films.count) \(films.count == 1 ? "film" : "films") · \(clips) \(clips == 1 ? "clip" : "clips")"
         let drills = dataManager.drills.count
-        return VStack(alignment: .leading, spacing: wide ? 8 : 12) {
-            sectionTitle(isChinese ? "研究" : "Study")
-            HStack(spacing: wide ? 14 : 10) {
+        return VStack(alignment: .leading, spacing: tight ? 6 : 8) {
+            sectionTitle(isChinese ? "研究" : "Study", tight: tight)
+            HStack(spacing: wide ? 10 : 8) {
                 NavigationLink(destination: FilmStudyScreen()) {
-                    studyCard(title: isChinese ? "录像研究" : "Film Study", detail: filmLine) {
-                        FilmPreview(film: films.sorted { $0.createdAt > $1.createdAt }.first)
+                    studyCard(title: isChinese ? "录像研究" : "Film Study", detail: filmLine, tight: tight) {
+                        FilmPreview(film: films.sorted { $0.createdAt > $1.createdAt }.first, compact: tight)
                     }
                 }
                 .studyCardStyle()
                 .accessibilityIdentifier("hub.study")
                 NavigationLink(destination: JournalPlaysScreen()) {
                     studyCard(title: jp("Plays"),
-                              detail: isChinese ? "\(playCount) 个战术" : "\(playCount) \(playCount == 1 ? "play" : "plays")") {
+                              detail: isChinese ? "\(playCount) 个战术" : "\(playCount) \(playCount == 1 ? "play" : "plays")",
+                              tight: tight) {
                         JournalPlayDiagramView(diagram: previewPlay?.conceptPart?.sortedSteps.first?.diagram ?? JournalPlayDiagram(),
                                                court: previewPlay?.court ?? .half, compact: true)
-                            .padding(4)
+                            .padding(3)
                             .background(JPalette.courtTile)
                     }
                 }
@@ -344,10 +338,11 @@ struct FlightyHubView: View {
                 .accessibilityIdentifier("hub.plays")
                 NavigationLink(destination: DrillsLibraryView()) {
                     studyCard(title: isChinese ? "训练" : "Drills",
-                              detail: isChinese ? "\(drills) 个训练" : "\(drills) drills") {
+                              detail: isChinese ? "\(drills) 个训练" : "\(drills) drills",
+                              tight: tight) {
                         JournalPlayDiagramView(diagram: previewDrill?.steps.first?.diagram ?? JournalPlayDiagram(),
                                                court: previewDrill?.court ?? .half, compact: true)
-                            .padding(4)
+                            .padding(3)
                             .background(JPalette.courtTile)
                     }
                 }
@@ -357,30 +352,30 @@ struct FlightyHubView: View {
         }
     }
 
-    private func studyCard<Preview: View>(title: String, detail: String,
+    private func studyCard<Preview: View>(title: String, detail: String, tight: Bool,
                                           @ViewBuilder preview: () -> Preview) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: tight ? 4 : 6) {
             preview()
                 .frame(maxWidth: .infinity)
-                .frame(height: wide ? 104 : 92)
-                .clipShape(.rect(cornerRadius: 12))
-            VStack(alignment: .leading, spacing: 2) {
+                .frame(height: tight ? (wide ? 72 : 58) : (wide ? 88 : 72))
+                .clipShape(.rect(cornerRadius: 10))
+            VStack(alignment: .leading, spacing: 1) {
                 Text(title)
-                    .font(wide ? .headline : .subheadline.weight(.semibold))
+                    .font((wide ? Font.subheadline : .caption).weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
                 Text(detail)
-                    .font(wide ? .footnote : .caption)
+                    .font(.caption2)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
-            .padding(.horizontal, 4)
+            .padding(.horizontal, 2)
         }
-        .padding(8)
+        .padding(tight ? 6 : 8)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .contentShape(.rect(cornerRadius: 22))
+        .contentShape(.rect(cornerRadius: 18))
     }
 
     // MARK: - Clients (private lessons)
@@ -391,20 +386,22 @@ struct FlightyHubView: View {
     /// up within 30 days). 12 Dec 2026: pay-as-you-go clients joined it.
     private var clientLines: [ContractStanding.Line] { dataManager.privateClientLines() }
 
-    private static let shownClients = 5
-    /// Wide: three across, two rows (19 Dec 2026, Luther: the Hub as one
-    /// page — "a one pager is better than having to scroll").
-    private static let shownClientsWide = 6
+    /// How many clients the one screen can hold. Extra clients stay on
+    /// Revenue ("Show all"), so Glossary / Guide / Teams / Staff stay visible.
+    private func shownClientLimit(tight: Bool, height: CGFloat) -> Int {
+        if wide { return (tight || height < 900) ? 3 : 6 }
+        return height < 740 ? 1 : 2
+    }
 
-    private var clientsSection: some View {
+    private func clientsSection(tight: Bool, height: CGFloat) -> some View {
         let lines = clientLines
         let running = lines.filter { $0.kind == .privateBundle && ($0.state == .running || $0.state == .low) }.count
-        let shown = Array(lines.prefix(wide ? Self.shownClientsWide : Self.shownClients))
+        let shown = Array(lines.prefix(shownClientLimit(tight: tight, height: height)))
         let summary = isChinese ? "\(running) 个进行中的课包"
             : "\(running) active \(running == 1 ? "bundle" : "bundles")"
-        return VStack(alignment: .leading, spacing: wide ? 8 : 12) {
+        return VStack(alignment: .leading, spacing: tight ? 6 : 8) {
             HStack(alignment: .firstTextBaseline) {
-                sectionTitle(isChinese ? "私教客户" : "Clients")
+                sectionTitle(isChinese ? "私教客户" : "Clients", tight: tight)
                 Spacer()
                 // The money behind the bundles: the Revenue page.
                 Button { showingRevenueHistory = true } label: {
@@ -426,11 +423,10 @@ struct FlightyHubView: View {
                             .foregroundStyle(.secondary)
                         Spacer()
                     }
-                    .padding(.horizontal, 20)
-                    .frame(minHeight: 64)
+                    .padding(.horizontal, 16)
+                    .frame(minHeight: tight ? 40 : 48)
                 }
                 if wide {
-                    // Three across (19 Dec 2026, Luther: one page).
                     let rows = stride(from: 0, to: shown.count, by: 3).map { Array(shown[$0..<min($0 + 3, shown.count)]) }
                     ForEach(Array(rows.enumerated()), id: \.offset) { index, row in
                         if index > 0 { Divider() }
@@ -438,7 +434,7 @@ struct FlightyHubView: View {
                             ForEach(0..<3, id: \.self) { i in
                                 if i > 0 { Divider() }
                                 if i < row.count {
-                                    clientRow(row[i]).frame(maxWidth: .infinity)
+                                    clientRow(row[i], tight: tight).frame(maxWidth: .infinity)
                                 } else {
                                     Color.clear.frame(maxWidth: .infinity)
                                 }
@@ -448,33 +444,33 @@ struct FlightyHubView: View {
                     }
                 } else {
                     ForEach(shown) { line in
-                        if line.id != shown.first?.id { Divider().padding(.leading, 76) }
-                        clientRow(line)
+                        if line.id != shown.first?.id { Divider().padding(.leading, 56) }
+                        clientRow(line, tight: tight)
                     }
                 }
                 if lines.count > shown.count {
-                    Divider().padding(.leading, wide ? 0 : 76)
+                    Divider().padding(.leading, wide ? 0 : 56)
                     Button { showingRevenueHistory = true } label: {
                         HStack {
                             Text(isChinese ? "查看全部 \(lines.count) 位客户" : "Show all \(lines.count) clients")
-                                .font(.subheadline.weight(.medium))
+                                .font(.footnote.weight(.medium))
                                 .foregroundStyle(Color.accentColor)
                             Spacer()
                         }
-                        .padding(.leading, wide ? 22 : 76)
-                        .padding(.trailing, 16)
-                        .frame(minHeight: 48)
+                        .padding(.leading, wide ? 16 : 56)
+                        .padding(.trailing, 14)
+                        .frame(minHeight: tight ? 32 : 40)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
                 }
             }
-            .filmGlass(.regular, in: .rect(cornerRadius: 24))
+            .filmGlass(.regular, in: .rect(cornerRadius: 20))
         }
     }
 
     @ViewBuilder
-    private func clientRow(_ line: ContractStanding.Line) -> some View {
+    private func clientRow(_ line: ContractStanding.Line, tight: Bool) -> some View {
         let contract = line.contract ?? Contract(studentId: line.studentId)
         let student = dataManager.students.first { $0.id == line.studentId }
         let usedUp = line.isUsedUp
@@ -488,10 +484,10 @@ struct FlightyHubView: View {
         let low = line.needsRenewal && !usedUp
         // The bundle as a RING round the photo (ContractPhotoRing — Revenue
         // and the Sessions tab draw the same one).
-        let photo: CGFloat = wide ? 40 : 44
+        let photo: CGFloat = tight ? 32 : (wide ? 36 : 36)
         let ringed = ContractPhotoRing(line: line, student: student, photo: photo)
         let name = Text(student?.primaryDisplayName ?? "—")
-            .font(.headline)
+            .font(tight ? .subheadline.weight(.semibold) : .headline)
             .foregroundStyle(usedUp ? .secondary : .primary)
             .lineLimit(1)
         let detailText = Text(detail)
@@ -518,116 +514,115 @@ struct FlightyHubView: View {
         .buttonStyle(.plain)
         .accessibilityIdentifier("hub.client")
 
-        let actions = HStack(spacing: wide ? 8 : 10) {
+        let actions = HStack(spacing: 6) {
             Button { presentedClient = contract } label: {
-                Text(isChinese ? "合同" : "Contract").clientButton(primary: false, stretch: wide, small: wide)
+                Text(isChinese ? "合同" : "Contract").clientButton(primary: false, stretch: wide, small: true)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("hub.client.contract")
             if !usedUp {
                 Button { loggingClient = contract } label: {
-                    Text(isChinese ? "记录课时" : "Log session").clientButton(primary: true, stretch: wide, small: wide)
+                    Text(isChinese ? "记录课时" : "Log session").clientButton(primary: true, stretch: wide, small: true)
                 }
                 .buttonStyle(.plain)
                 .accessibilityIdentifier("hub.client.log")
             } else {
                 Text(isChinese ? "续费？" : "Renew?")
-                    .font(.footnote.weight(.semibold))
+                    .font(.caption.weight(.semibold))
                     .foregroundStyle(.secondary)
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, 8)
                     .frame(maxWidth: wide ? .infinity : nil)
             }
         }
 
-        // Wide: a cell of the two-column grid — photo and name, the two
-        // buttons sharing the cell's width under them. Phone: one column.
-        VStack(alignment: .leading, spacing: wide ? 10 : 12) {
-            identity
-            if wide { actions } else { actions.padding(.leading, 70) }
+        Group {
+            if wide {
+                VStack(alignment: .leading, spacing: 6) {
+                    identity
+                    actions
+                }
+            } else {
+                HStack(alignment: .center, spacing: 8) {
+                    identity
+                    actions
+                }
+            }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, wide ? 12 : 14)
+        .padding(.horizontal, 10)
+        .padding(.vertical, tight ? 6 : 8)
     }
 
     // MARK: - Reference
 
-    private var referenceSection: some View {
+    private func referenceSection(tight: Bool) -> some View {
         let entries = Lexicon.shared.entryCount
         let ages = dataManager.ageCategories.count
         let pathways = Guide.shared.pathways.count
         let teams = dataManager.scoped.teams.count
         let coaches = dataManager.scoped.staffCoaches.count
         let glossary = NavigationLink(destination: LexiconScreen()) {
-            referenceRow(isChinese ? "术语词典" : "Glossary", isChinese ? "\(entries) 个术语" : "\(entries) terms")
+            referenceRow(isChinese ? "术语词典" : "Glossary", isChinese ? "\(entries) 个术语" : "\(entries) terms", tight: tight)
         }
         .buttonStyle(.plain).accessibilityIdentifier("hub.lexicon")
         let guide = NavigationLink(destination: GuideLandingScreen()) {
             referenceRow(isChinese ? "训练指南" : "Guide",
-                         isChinese ? "\(ages) 个年龄组 · \(pathways) 条路径" : "\(ages) age groups · \(pathways) pathways")
+                         isChinese ? "\(ages) 个年龄组 · \(pathways) 条路径" : "\(ages) age groups · \(pathways) pathways",
+                         tight: tight)
         }
         .buttonStyle(.plain).accessibilityIdentifier("hub.ages")
         let teamsRow = NavigationLink(destination: TeamsScreen()) {
-            referenceRow(isChinese ? "球队" : "Teams", isChinese ? "\(teams) 支球队" : "\(teams) \(teams == 1 ? "team" : "teams")")
+            referenceRow(isChinese ? "球队" : "Teams", isChinese ? "\(teams) 支球队" : "\(teams) \(teams == 1 ? "team" : "teams")", tight: tight)
         }
         .buttonStyle(.plain).accessibilityIdentifier("hub.teams")
         let staff = NavigationLink(destination: OrganizationView()) {
             referenceRow(isChinese ? "教练与场馆" : "Staff & venues",
-                         isChinese ? "\(coaches) 名教练" : "\(coaches) \(coaches == 1 ? "coach" : "coaches")")
+                         isChinese ? "\(coaches) 名教练" : "\(coaches) \(coaches == 1 ? "coach" : "coaches")",
+                         tight: tight)
         }
         .buttonStyle(.plain).accessibilityIdentifier("hub.organization")
 
-        return VStack(alignment: .leading, spacing: wide ? 8 : 12) {
+        return VStack(alignment: .leading, spacing: tight ? 6 : 8) {
             Text(isChinese ? "参考" : "REFERENCE")
-                .font(.footnote.weight(.semibold))
+                .font(.caption.weight(.semibold))
                 .tracking(0.6)
                 .foregroundStyle(.secondary)
                 .padding(.leading, 6)
                 .accessibilityAddTraits(.isHeader)
-            Group {
-                if wide {
-                    VStack(spacing: 0) {
-                        HStack(spacing: 0) { glossary; Divider(); guide }
-                            .fixedSize(horizontal: false, vertical: true)
-                        Divider()
-                        HStack(spacing: 0) { teamsRow; Divider(); staff }
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                } else {
-                    VStack(spacing: 0) {
-                        glossary; Divider().padding(.leading, 20)
-                        guide; Divider().padding(.leading, 20)
-                        teamsRow; Divider().padding(.leading, 20)
-                        staff
-                    }
-                }
+            VStack(spacing: 0) {
+                HStack(spacing: 0) { glossary; Divider(); guide }
+                    .fixedSize(horizontal: false, vertical: true)
+                Divider()
+                HStack(spacing: 0) { teamsRow; Divider(); staff }
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .filmGlass(.regular, in: .rect(cornerRadius: 24))
+            .filmGlass(.regular, in: .rect(cornerRadius: 18))
         }
     }
 
-    private func referenceRow(_ title: String, _ detail: String) -> some View {
-        HStack(spacing: 12) {
+    private func referenceRow(_ title: String, _ detail: String, tight: Bool) -> some View {
+        HStack(spacing: 8) {
             Text(title)
-                .font(.body)
+                .font(tight ? .subheadline : .body)
                 .foregroundStyle(.primary)
                 .lineLimit(1)
-            Spacer(minLength: 8)
+                .minimumScaleFactor(0.75)
+            Spacer(minLength: 4)
             Text(detail)
-                .font(.subheadline)
+                .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
-                .minimumScaleFactor(0.8)
+                .minimumScaleFactor(0.65)
         }
-        .padding(.horizontal, wide ? 26 : 20)
-        .frame(maxWidth: .infinity, minHeight: wide ? 48 : 56)
+        .padding(.horizontal, wide ? 16 : 10)
+        .frame(maxWidth: .infinity, minHeight: tight ? 36 : 42)
         .contentShape(Rectangle())
     }
 
     // MARK: - Building blocks
 
-    private func sectionTitle(_ title: String) -> some View {
+    private func sectionTitle(_ title: String, tight: Bool) -> some View {
         Text(title)
-            .font(wide ? .title3.weight(.bold) : .title2.weight(.bold))
+            .font((tight ? Font.headline : (wide ? .title3 : .title3)).weight(.bold))
             .foregroundStyle(.primary)
             .padding(.leading, 6)
             .accessibilityAddTraits(.isHeader)
@@ -644,6 +639,7 @@ struct FlightyHubView: View {
 /// button, and its cut clips as blue stretches on its timeline.
 private struct FilmPreview: View {
     let film: StudyFilm?
+    var compact: Bool = false
     @State private var image: UIImage?
 
     var body: some View {
@@ -658,13 +654,13 @@ private struct FilmPreview: View {
                 .overlay(Color.black.opacity(image == nil ? 0 : 0.45))
                 .clipped()
             Image(systemName: "play.fill")
-                .font(.system(size: 18, weight: .bold))
+                .font(.system(size: compact ? 12 : 18, weight: .bold))
                 .foregroundStyle(.white)
-                .frame(width: 46, height: 46)
+                .frame(width: compact ? 28 : 46, height: compact ? 28 : 46)
                 .background(Color.white.opacity(0.18), in: Circle())
             VStack {
                 Spacer()
-                timeline.padding(.horizontal, 14).padding(.bottom, 12)
+                timeline.padding(.horizontal, compact ? 8 : 14).padding(.bottom, compact ? 6 : 12)
             }
         }
         .task(id: film?.id) {

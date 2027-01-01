@@ -3,9 +3,12 @@ import SwiftUI
 // CALENDAR (SPEC.md §4.2, Calendar.app's model; LEDGER CAL-*): Day · Week ·
 // Month in the toolbar with ‹ Today ›; a left pane with the mini-month and the
 // classes as checkboxes; sessions drawn in their class colour (a strike when
-// they did not happen). Click selects (the inspector shows it), double-click
-// opens, drag moves a session in Day and Week, its lower edge changes the
-// length; double-click an empty day or hour starts a new session there.
+// they did not happen). Click selects (the inspector shows it), ⌘-click adds,
+// ⇧-click takes a range; click and hold on empty space then drag draws a
+// marquee; double-click opens, drag moves a session in Day and Week, its
+// lower edge changes the length; double-click an empty day or hour starts a
+// new session there. Skip marks the selection as not happening; Delete
+// removes it. Both ask first, as the session page does.
 
 enum CalendarScale: String, CaseIterable, Identifiable {
     case day, week, month
@@ -29,10 +32,12 @@ struct CalendarPage: View {
     @SceneStorage("calendar.inspector") private var inspectorShown = false
     @AppStorage("mac.calendar.hiddenClasses") private var hiddenRaw = ""
     @State private var day = Calendar.current.startOfDay(for: Date())
-    @State private var selected: UUID?
+    @State private var selection = CalendarSessionSelection.State.empty
     @State private var newSessionAt: NewSessionRequest?
-    @State private var deleting: SessionEvent?
+    @State private var deleting: [SessionEvent] = []
     @State private var deletingSeries: SessionEvent?
+    @State private var skipping = false
+    @State private var leftoverNotice: String?
 
     private var scale: CalendarScale { CalendarScale(rawValue: scaleRaw) ?? .week }
     private var hidden: Set<String> { Set(hiddenRaw.split(separator: ",").map(String.init)) }
@@ -43,6 +48,35 @@ struct CalendarPage: View {
         data.scoped.sessionEvents.filter { !hidden.contains(filterKey(for: $0)) }
     }
 
+    /// Sessions on the days the current scale shows, in start-time order —
+    /// the order ⇧-click ranges and ⌘A follow.
+    private var orderedIds: [UUID] {
+        let visible: [SessionEvent]
+        switch scale {
+        case .day:
+            visible = sessions.filter { cal.isDate($0.startTime, inSameDayAs: day) }
+        case .week:
+            visible = sessions.filter { s in weekDays.contains { cal.isDate(s.startTime, inSameDayAs: $0) } }
+        case .month:
+            let month = cal.dateInterval(of: .month, for: day)
+            let first = month.flatMap { cal.dateInterval(of: .weekOfYear, for: $0.start)?.start } ?? day
+            let last = cal.date(byAdding: .day, value: 42, to: first) ?? day
+            visible = sessions.filter { $0.startTime >= first && $0.startTime < last }
+        }
+        return visible.sorted {
+            $0.startTime < $1.startTime || ($0.startTime == $1.startTime && $0.title < $1.title)
+        }.map(\.id)
+    }
+
+    private var selectedSessions: [SessionEvent] {
+        selection.ids.compactMap { id in data.sessionEvents.first { $0.id == id } }
+            .sorted { $0.startTime < $1.startTime || ($0.startTime == $1.startTime && $0.title < $1.title) }
+    }
+
+    private var skippableSelected: [SessionEvent] {
+        selectedSessions.filter { CalendarBulkSessionActions.canSkip($0) }
+    }
+
     var body: some View {
         HStack(spacing: 0) {
             CalendarSidebar(day: $day, hidden: Binding(get: { hidden }, set: { hiddenRaw = $0.sorted().joined(separator: ",") }))
@@ -51,11 +85,15 @@ struct CalendarPage: View {
             Group {
                 switch scale {
                 case .month:
-                    MonthGrid(day: $day, sessions: sessions, selected: $selected,
+                    MonthGrid(day: $day, sessions: sessions, selected: selection.ids,
+                              click: click, rightClick: adoptRightClick, clear: { selection = .empty },
+                              marquee: applyMarquee,
                               open: open, newSession: { newSessionAt = NewSessionRequest(start: defaultStart(on: $0)) },
                               menu: { AnyView(eventMenu($0)) })
                 case .week, .day:
-                    TimeGrid(days: scale == .day ? [day] : weekDays, sessions: sessions, selected: $selected,
+                    TimeGrid(days: scale == .day ? [day] : weekDays, sessions: sessions, selected: selection.ids,
+                             click: click, rightClick: adoptRightClick, clear: { selection = .empty },
+                             marquee: applyMarquee,
                              open: open, move: move, resize: resize,
                              newSession: { newSessionAt = NewSessionRequest(start: $0) },
                              menu: { AnyView(eventMenu($0)) })
@@ -65,7 +103,9 @@ struct CalendarPage: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .inspector(isPresented: $inspectorShown) {
-            SessionInspector(session: selected.flatMap { id in data.sessionEvents.first { $0.id == id } }, open: open)
+            SessionInspector(sessions: selectedSessions, open: open,
+                             skip: skippableSelected.isEmpty ? nil : { skipping = true },
+                             delete: selectedSessions.isEmpty ? nil : { deleting = selectedSessions })
                 .inspectorColumnWidth(min: 240, ideal: 280, max: 360)
         }
         .navigationTitle(title)
@@ -94,6 +134,31 @@ struct CalendarPage: View {
                 }
                 .help(tr("New Session (⌘N)", "新建课程（⌘N）"))
             }
+            if selection.ids.count > 1 {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { skipping = true } label: {
+                        Label(tr("Skip Sessions…", "跳过课程…"), systemImage: "forward")
+                    }
+                    .disabled(skippableSelected.isEmpty)
+                    .help(tr("Mark the selected sessions as not happening", "把所选课程标为没有上"))
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button(role: .destructive) { deleting = selectedSessions } label: {
+                        Label(tr("Delete Sessions…", "删除课程…"), systemImage: "trash")
+                    }
+                    .help(tr("Delete the selected sessions", "删除所选课程"))
+                }
+            }
+        }
+        .background {
+            Button("") { selection = CalendarSessionSelection.selectAll(orderedIds) }
+                .keyboardShortcut("a", modifiers: .command)
+                .opacity(0).frame(width: 0, height: 0)
+                .disabled(orderedIds.isEmpty)
+            Button("") { if !selectedSessions.isEmpty { deleting = selectedSessions } }
+                .keyboardShortcut(.delete, modifiers: .command)
+                .opacity(0).frame(width: 0, height: 0)
+                .disabled(selectedSessions.isEmpty)
         }
         .focusedSceneValue(\.calendarCommands, CalendarCommands(
             setScale: { scaleRaw = $0.rawValue },
@@ -108,14 +173,34 @@ struct CalendarPage: View {
         }
         .onChange(of: model.pendingNewSession) { _, _ in takePendingNewSession() }
         .sheet(item: $newSessionAt) { request in
-            NewSessionSheet(start: request.start) { id in selected = id }.environmentObject(data)
+            NewSessionSheet(start: request.start) { id in
+                selection = CalendarSessionSelection.State(ids: [id], anchor: id)
+            }.environmentObject(data)
         }
-        .confirmationDialog(tr("Delete this session?", "删除这节课？"), isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
-                            presenting: deleting) { s in
-            Button(tr("Delete Session", "删除课程"), role: .destructive) { data.deleteSessionEvent(s) }
-        } message: { _ in
-            Text(tr("Its attendance, games and notes go with it. Sessions it used are returned to their balances. This can't be undone.",
-                    "它的考勤、比赛和笔记会一并删除，用掉的课时会退回。此操作无法撤销。"))
+        .sheet(isPresented: $skipping) {
+            SkipSessionSheet(count: max(1, skippableSelected.count)) { reason in
+                applySkip(reason)
+            }
+        }
+        .alert(tr("Some sessions were left out", "有些课程没有处理"),
+               isPresented: Binding(get: { leftoverNotice != nil }, set: { if !$0 { leftoverNotice = nil } })) {
+            Button(tr("OK", "好"), role: .cancel) { leftoverNotice = nil }
+        } message: {
+            Text(leftoverNotice ?? "")
+        }
+        .confirmationDialog(deleting.count > 1
+                            ? tr("Delete these \(deleting.count) sessions?", "删除这 \(deleting.count) 节课？")
+                            : tr("Delete this session?", "删除这节课？"),
+                            isPresented: Binding(get: { !deleting.isEmpty }, set: { if !$0 { deleting = [] } }),
+                            titleVisibility: .visible) {
+            Button(deleting.count > 1 ? tr("Delete Sessions", "删除课程") : tr("Delete Session", "删除课程"),
+                   role: .destructive) { applyDelete() }
+        } message: {
+            Text(deleting.count > 1
+                 ? tr("Their attendance, games and notes go with them. Sessions they used are returned to their balances. This can't be undone.",
+                      "它们的考勤、比赛和笔记会一并删除，用掉的课时会退回。此操作无法撤销。")
+                 : tr("Its attendance, games and notes go with it. Sessions it used are returned to their balances. This can't be undone.",
+                      "它的考勤、比赛和笔记会一并删除，用掉的课时会退回。此操作无法撤销。"))
         }
         .confirmationDialog(deletingSeries.map { s in
                                 let n = data.upcomingInSeries(of: s).count
@@ -164,6 +249,102 @@ struct CalendarPage: View {
         if newWindow { openWindow(value: MacRoute.session(id)) } else { model.go(.route(.session(id))) }
     }
 
+    private func click(_ id: UUID) {
+        let flags = NSEvent.modifierFlags
+        selection = CalendarSessionSelection.click(id, state: selection, ordered: orderedIds,
+                                                   command: flags.contains(.command),
+                                                   shift: flags.contains(.shift))
+    }
+
+    private func adoptRightClick(_ id: UUID) {
+        selection = CalendarSessionSelection.rightClick(id, state: selection)
+    }
+
+    /// Live marquee: `base` is the selection when the hold began. ⌘ or ⇧
+    /// at that moment adds; otherwise the rectangle replaces the selection.
+    private func applyMarquee(_ hit: Set<UUID>, base: CalendarSessionSelection.State, adding: Bool) {
+        selection = CalendarSessionSelection.marquee(hit, state: base, adding: adding, ordered: orderedIds)
+    }
+
+    /// Skip is the action that marks a session as not happening. Those that
+    /// already did not happen are named and left as they are.
+    private func applySkip(_ reason: SkipReason) {
+        let found = selectedSessions
+        let missing = CalendarBulkSessionActions.missing(selected: selection.ids, found: found)
+        guard !found.isEmpty || !missing.isEmpty else { return }
+        let split = CalendarBulkSessionActions.partitionSkip(found)
+        var skipped: [UUID] = []
+        var failed: [SessionEvent] = []
+        undoManager?.beginUndoGrouping()
+        for id in split.apply {
+            if data.skipSession(id: id, reason: reason) {
+                skipped.append(id)
+            } else if let session = found.first(where: { $0.id == id }) {
+                failed.append(session)
+            }
+        }
+        for id in skipped {
+            undoManager?.registerUndo(withTarget: data) { dm in dm.reopenSession(id: id) }
+        }
+        undoManager?.endUndoGrouping()
+        if !skipped.isEmpty {
+            undoManager?.setActionName(skipped.count > 1 ? tr("Skip Sessions", "跳过课程") : tr("Skip Session", "跳过课程"))
+        }
+        leftoverNotice = leftoverText(
+            action: tr("skipped", "跳过"),
+            leftOut: split.leftOut.compactMap { id in found.first { $0.id == id } } + failed,
+            missing: missing.count,
+            reason: { session in
+                SessionLifecycle.didNotHappen(session)
+                    ? tr("already marked as not happening", "已经标为没有上")
+                    : tr("could not be skipped", "无法跳过")
+            })
+        selection.ids.subtract(skipped)
+        if selection.ids.isEmpty { selection.anchor = nil }
+    }
+
+    private func applyDelete() {
+        let targets = deleting
+        deleting = []
+        let found = targets.compactMap { session in data.sessionEvents.first { $0.id == session.id } }
+        let missing = CalendarBulkSessionActions.missing(selected: Set(targets.map(\.id)), found: found)
+        var gone: [UUID] = []
+        var failed: [SessionEvent] = []
+        for session in found {
+            data.deleteSessionEvent(session)
+            if data.sessionEvents.contains(where: { $0.id == session.id }) {
+                failed.append(session)
+            } else {
+                gone.append(session.id)
+            }
+        }
+        leftoverNotice = leftoverText(
+            action: tr("deleted", "删除"),
+            leftOut: failed,
+            missing: missing.count,
+            reason: { _ in tr("could not be deleted", "无法删除") })
+        selection.ids.subtract(gone)
+        if selection.ids.isEmpty { selection.anchor = nil }
+    }
+
+    private func leftoverText(action: String, leftOut: [SessionEvent], missing: Int,
+                              reason: (SessionEvent) -> String) -> String? {
+        guard !leftOut.isEmpty || missing > 0 else { return nil }
+        var lines: [String] = []
+        if !leftOut.isEmpty {
+            lines.append(tr("These sessions were not \(action):", "这些课程没有\(action)："))
+            for session in leftOut {
+                let when = session.startTime.shown(date: .abbreviated, time: .shortened)
+                lines.append("· \(session.title) · \(when) — \(reason(session))")
+            }
+        }
+        if missing > 0 {
+            lines.append(tr("\(missing) selected session(s) were no longer on the calendar.",
+                            "有 \(missing) 节所选课程已不在日历上。"))
+        }
+        return lines.joined(separator: "\n")
+    }
+
     /// The checkbox a session falls under in the left pane.
     private func filterKey(for s: SessionEvent) -> String {
         if let p = s.programId { return p.uuidString }
@@ -208,22 +389,37 @@ struct CalendarPage: View {
 
     @ViewBuilder
     private func eventMenu(_ s: SessionEvent) -> some View {
-        Button(tr("Open", "打开")) { open(s.id, newWindow: false) }
-        Button(tr("Open in New Window", "在新窗口中打开")) { open(s.id, newWindow: true) }
-        Divider()
-        Button(tr("Copy Details", "拷贝详情")) {
-            let text = "\(s.title)\n\(s.startTime.shown(date: .complete, time: .shortened)) – \(s.endTime.shown(date: .omitted, time: .shortened))"
-                + (s.location.map { "\n\($0)" } ?? "")
-            NSPasteboard.general.clearContents()
-            NSPasteboard.general.setString(text, forType: .string)
-        }
-        Divider()
-        Button(tr("Delete Session…", "删除课程…"), role: .destructive) { deleting = s }
-        // LEDGER CAL-014: what is still ahead of its series, never one already held.
-        let ahead = data.upcomingInSeries(of: s).count
-        if ahead > 1 {
-            Button(tr("Delete Upcoming in Series (\(ahead))…", "删除这组里还没上的（\(ahead)）…"), role: .destructive) { deletingSeries = s }
-                .accessibilityIdentifier("calendar.deleteSeries")
+        let many = selection.ids.count > 1 && selection.ids.contains(s.id)
+        if many {
+            Button(tr("Skip \(selection.ids.count) Sessions…", "跳过 \(selection.ids.count) 节课…")) { skipping = true }
+                .disabled(skippableSelected.isEmpty)
+            Divider()
+            Button(tr("Delete \(selection.ids.count) Sessions…", "删除 \(selection.ids.count) 节课…"), role: .destructive) {
+                deleting = selectedSessions
+            }
+        } else {
+            Button(tr("Open", "打开")) { open(s.id, newWindow: false) }
+            Button(tr("Open in New Window", "在新窗口中打开")) { open(s.id, newWindow: true) }
+            Divider()
+            Button(tr("Copy Details", "拷贝详情")) {
+                let text = "\(s.title)\n\(s.startTime.shown(date: .complete, time: .shortened)) – \(s.endTime.shown(date: .omitted, time: .shortened))"
+                    + (s.location.map { "\n\($0)" } ?? "")
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(text, forType: .string)
+            }
+            Divider()
+            if CalendarBulkSessionActions.canSkip(s) {
+                Button(s.status == .completed ? tr("Didn't Happen — Skip…", "没有上 — 跳过…") : tr("Skip Session…", "跳过课程…")) {
+                    skipping = true
+                }
+            }
+            Button(tr("Delete Session…", "删除课程…"), role: .destructive) { deleting = [s] }
+            // LEDGER CAL-014: what is still ahead of its series, never one already held.
+            let ahead = data.upcomingInSeries(of: s).count
+            if ahead > 1 {
+                Button(tr("Delete Upcoming in Series (\(ahead))…", "删除这组里还没上的（\(ahead)）…"), role: .destructive) { deletingSeries = s }
+                    .accessibilityIdentifier("calendar.deleteSeries")
+            }
         }
     }
 }
@@ -288,11 +484,16 @@ private struct MonthGrid: View {
     @EnvironmentObject private var data: DataManager
     @Binding var day: Date
     let sessions: [SessionEvent]
-    @Binding var selected: UUID?
+    let selected: Set<UUID>
+    let click: (UUID) -> Void
+    let rightClick: (UUID) -> Void
+    let clear: () -> Void
+    let marquee: (Set<UUID>, CalendarSessionSelection.State, Bool) -> Void
     let open: (UUID, Bool) -> Void
     let newSession: (Date) -> Void
     let menu: (SessionEvent) -> AnyView
     private let cal = Calendar.current
+    @State private var frames: [UUID: CGRect] = [:]
 
     private var days: [Date] {
         let month = cal.dateInterval(of: .month, for: day)!
@@ -326,6 +527,9 @@ private struct MonthGrid: View {
                         Divider()
                     }
                 }
+                .coordinateSpace(name: CalendarMarquee.space)
+                .onPreferenceChange(CalendarSessionFrameKey.self) { frames = $0 }
+                .calendarMarquee(frames: frames, selected: selected, apply: marquee)
             }
         }
     }
@@ -344,10 +548,13 @@ private struct MonthGrid: View {
                     .background(isToday ? Color.red : Color.clear, in: Capsule())
             }
             ForEach(events.prefix(fits)) { s in
-                EventChip(session: s, selected: selected == s.id, compact: true)
+                EventChip(session: s, selected: selected.contains(s.id), compact: true)
+                    .calendarSessionFrame(s.id)
                     .onTapGesture(count: 2) { open(s.id, false) }
-                    .onTapGesture { selected = s.id }
-                    .contextMenu { menu(s) }
+                    .onTapGesture { click(s.id) }
+                    .contextMenu {
+                        menu(s).onAppear { rightClick(s.id) }
+                    }
             }
             if events.count > fits, fits >= 0 {
                 Text(tr("\(events.count - fits) more", "还有 \(events.count - fits) 节")).font(.caption2).foregroundStyle(.secondary)
@@ -359,7 +566,7 @@ private struct MonthGrid: View {
         .background(day == date ? Color.accentColor.opacity(0.08) : Color.clear)
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { newSession(date) }
-        .onTapGesture { day = date }
+        .onTapGesture { day = date; clear() }
         .overlay(alignment: .trailing) { Divider() }
     }
 }
@@ -369,7 +576,11 @@ private struct MonthGrid: View {
 private struct TimeGrid: View {
     let days: [Date]
     let sessions: [SessionEvent]
-    @Binding var selected: UUID?
+    let selected: Set<UUID>
+    let click: (UUID) -> Void
+    let rightClick: (UUID) -> Void
+    let clear: () -> Void
+    let marquee: (Set<UUID>, CalendarSessionSelection.State, Bool) -> Void
     let open: (UUID, Bool) -> Void
     let move: (UUID, Date) -> Void
     let resize: (UUID, Date) -> Void
@@ -381,6 +592,7 @@ private struct TimeGrid: View {
     private let hourHeight: CGFloat = 52
     @State private var drag: (id: UUID, offset: CGSize)?
     @State private var stretch: (id: UUID, dy: CGFloat)?
+    @State private var frames: [UUID: CGRect] = [:]
 
     var body: some View {
         VStack(spacing: 0) {
@@ -409,6 +621,7 @@ private struct TimeGrid: View {
                                 Rectangle().fill(Color.clear).contentShape(Rectangle())
                                     .frame(width: colWidth, height: CGFloat(lastHour - firstHour) * hourHeight)
                                     .offset(x: 52 + CGFloat(i) * colWidth)
+                                    .onTapGesture { clear() }
                                     .gesture(SpatialTapGesture(count: 2).onEnded { tap in
                                         newSession(time(on: d, y: tap.location.y))
                                     })
@@ -420,6 +633,9 @@ private struct TimeGrid: View {
                         }
                         .frame(width: width, height: CGFloat(lastHour - firstHour) * hourHeight, alignment: .topLeading)
                         .padding(.top, 10)
+                        .coordinateSpace(name: CalendarMarquee.space)
+                        .onPreferenceChange(CalendarSessionFrameKey.self) { frames = $0 }
+                        .calendarMarquee(frames: frames, selected: selected, apply: marquee)
                         .id("grid")
                     }
                     .onAppear { proxy.scrollTo("grid", anchor: UnitPoint(x: 0, y: 0.45)) }
@@ -459,8 +675,9 @@ private struct TimeGrid: View {
         let baseHeight = max(22, y(s.endTime) - top)
         let dragging = drag?.id == s.id ? drag?.offset ?? .zero : .zero
         let extra = stretch?.id == s.id ? stretch?.dy ?? 0 : 0
-        return EventChip(session: s, selected: selected == s.id, compact: false)
+        return EventChip(session: s, selected: selected.contains(s.id), compact: false)
             .frame(width: colWidth - 6, height: max(22, baseHeight + extra), alignment: .topLeading)
+            .calendarSessionFrame(s.id)
             .overlay(alignment: .bottom) {
                 Rectangle().fill(Color.clear).frame(height: 6).contentShape(Rectangle())
                     .onHover { inside in if inside { NSCursor.resizeUpDown.push() } else { NSCursor.pop() } }
@@ -472,7 +689,7 @@ private struct TimeGrid: View {
             }
             .offset(x: 52 + CGFloat(column) * colWidth + 3 + dragging.width, y: top + dragging.height)
             .onTapGesture(count: 2) { open(s.id, false) }
-            .onTapGesture { selected = s.id }
+            .onTapGesture { click(s.id) }
             .gesture(DragGesture(minimumDistance: 6)
                 .onChanged { g in drag = (s.id, g.translation) }
                 .onEnded { g in
@@ -481,7 +698,9 @@ private struct TimeGrid: View {
                     let newDay = cal.date(byAdding: .day, value: shift, to: s.startTime) ?? s.startTime
                     move(s.id, time(on: newDay, y: top + g.translation.height))
                 })
-            .contextMenu { menu(s) }
+            .contextMenu {
+                menu(s).onAppear { rightClick(s.id) }
+            }
             .help(tr("Drag to move · drag the lower edge to change the length · double-click to open",
                      "拖动可移动 · 拖动下边缘改时长 · 双击打开"))
     }
@@ -527,11 +746,36 @@ private struct EventChip: View {
 
 private struct SessionInspector: View {
     @EnvironmentObject private var data: DataManager
-    let session: SessionEvent?
+    let sessions: [SessionEvent]
     let open: (UUID, Bool) -> Void
+    var skip: (() -> Void)?
+    var delete: (() -> Void)?
 
     var body: some View {
-        if let s = session {
+        if sessions.count > 1 {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(tr("\(sessions.count) Sessions Selected", "已选 \(sessions.count) 节课")).font(.title3.weight(.semibold))
+                Text(tr("Skip marks them as not happening and leaves them on the calendar. Delete removes them.",
+                        "跳过会把它们标为没有上并留在日历上。删除会去掉它们。"))
+                    .font(.callout).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                ForEach(sessions.prefix(8)) { s in
+                    Text("\(s.startTime.shown(.dateTime.weekday(.abbreviated).day().month(.abbreviated))) · \(s.startTime.shown(date: .omitted, time: .shortened))  \(s.title)")
+                        .font(.callout)
+                        .strikethrough(SessionLifecycle.didNotHappen(s))
+                }
+                if sessions.count > 8 {
+                    Text(tr("and \(sessions.count - 8) more", "还有 \(sessions.count - 8) 节")).font(.caption).foregroundStyle(.secondary)
+                }
+                HStack {
+                    if let skip { Button(tr("Skip…", "跳过…"), action: skip) }
+                    if let delete { Button(tr("Delete…", "删除…"), role: .destructive, action: delete) }
+                }
+                Spacer()
+            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        } else if let s = sessions.first {
             let program = s.programId.flatMap { id in data.programs.first { $0.id == id } }
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
@@ -557,6 +801,10 @@ private struct SessionInspector: View {
                         Button(tr("Open", "打开")) { open(s.id, false) }.keyboardShortcut(.return, modifiers: [])
                         Button(tr("New Window", "新窗口")) { open(s.id, true) }
                     }
+                    HStack {
+                        if let skip { Button(tr("Skip…", "跳过…"), action: skip) }
+                        if let delete { Button(tr("Delete…", "删除…"), role: .destructive, action: delete) }
+                    }
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -573,5 +821,88 @@ private struct SessionInspector: View {
             Text(value).textSelection(.enabled)
         }
         .font(.callout)
+    }
+}
+
+// MARK: - Marquee
+
+private enum CalendarMarquee {
+    static let space = "calendarGrid"
+    static let hold: Double = 0.3
+}
+
+private struct CalendarSessionFrameKey: PreferenceKey {
+    static var defaultValue: [UUID: CGRect] = [:]
+    static func reduce(value: inout [UUID: CGRect], nextValue: () -> [UUID: CGRect]) {
+        value.merge(nextValue(), uniquingKeysWith: { $1 })
+    }
+}
+
+private extension View {
+    func calendarSessionFrame(_ id: UUID) -> some View {
+        background {
+            GeometryReader { geo in
+                Color.clear.preference(key: CalendarSessionFrameKey.self,
+                                       value: [id: geo.frame(in: .named(CalendarMarquee.space))])
+            }
+        }
+    }
+
+    /// Click and hold on empty space, then drag: a rectangle that selects
+    /// every session it touches. A hold that starts on a session is ignored
+    /// so Day / Week can still drag that session to move it.
+    func calendarMarquee(frames: [UUID: CGRect], selected: Set<UUID>,
+                         apply: @escaping (Set<UUID>, CalendarSessionSelection.State, Bool) -> Void) -> some View {
+        modifier(CalendarMarqueeModifier(frames: frames, selected: selected, apply: apply))
+    }
+}
+
+private struct CalendarMarqueeModifier: ViewModifier {
+    let frames: [UUID: CGRect]
+    let selected: Set<UUID>
+    let apply: (Set<UUID>, CalendarSessionSelection.State, Bool) -> Void
+
+    @State private var box: CGRect?
+    @State private var origin: CGPoint?
+    @State private var base = CalendarSessionSelection.State.empty
+    @State private var adding = false
+    @State private var active = false
+
+    func body(content: Content) -> some View {
+        content
+            .overlay(alignment: .topLeading) {
+                if let box {
+                    Rectangle()
+                        .fill(Color.accentColor.opacity(0.12))
+                        .overlay(Rectangle().stroke(Color.accentColor.opacity(0.7), lineWidth: 1))
+                        .frame(width: max(box.width, 1), height: max(box.height, 1))
+                        .offset(x: box.minX, y: box.minY)
+                        .allowsHitTesting(false)
+                }
+            }
+            .simultaneousGesture(
+                LongPressGesture(minimumDuration: CalendarMarquee.hold)
+                    .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .named(CalendarMarquee.space)))
+                    .onChanged { value in
+                        guard case .second(true, let drag) = value, let drag else { return }
+                        if !active {
+                            guard !CalendarSessionSelection.hitsSession(drag.startLocation, frames: frames) else { return }
+                            active = true
+                            origin = drag.startLocation
+                            base = CalendarSessionSelection.State(ids: selected, anchor: selected.first)
+                            let flags = NSEvent.modifierFlags
+                            adding = flags.contains(.command) || flags.contains(.shift)
+                        }
+                        guard let origin else { return }
+                        let rect = CalendarSessionSelection.rect(from: origin, to: drag.location)
+                        box = rect
+                        apply(CalendarSessionSelection.ids(touching: rect, frames: frames), base, adding)
+                    }
+                    .onEnded { _ in
+                        box = nil
+                        origin = nil
+                        active = false
+                    }
+            )
     }
 }

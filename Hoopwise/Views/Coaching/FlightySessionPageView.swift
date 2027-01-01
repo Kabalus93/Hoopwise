@@ -69,6 +69,9 @@ struct FlightySessionPageView: View {
     @State private var removingFromSession: Student?
     @State private var markFlush: Task<Void, Never>?
     @State private var confirmingAllPresent = false
+    /// Attend-tab roster filter: Present lists only kids marked present;
+    /// Expected (the default) lists the full expected roster.
+    @State private var attendanceShowsPresentOnly = false
     @Environment(\.scenePhase) private var scenePhase
     /// What the plan generator read and decided on its last run here.
     @State private var planRationale: DrillPlanGenerator.PlanRationale?
@@ -239,6 +242,14 @@ struct FlightySessionPageView: View {
     var enrolledStudents: [Student] {
         let ids = SessionRoster.ids(of: session, programs: dataManager.programs)
         return dataManager.students.filter { ids.contains($0.id) }
+    }
+
+    /// The Attend-tab list: everyone `enrolledStudents` already lists, or
+    /// only those marked present. Present is `actualAttendeeIds` — the same
+    /// count the summary bar already shows.
+    private var attendanceListedStudents: [Student] {
+        guard attendanceShowsPresentOnly else { return enrolledStudents }
+        return enrolledStudents.filter { session.actualAttendeeIds.contains($0.id) }
     }
     
     /// Who can be player of the session: those marked present once roll call
@@ -2333,7 +2344,7 @@ struct FlightySessionPageView: View {
     /// No swipes here, so Photo is in the card's menu.
     private var attendanceGrid: some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
-            ForEach(enrolledStudents) { student in
+            ForEach(attendanceListedStudents) { student in
                 attendanceCard(student: student)
             }
         }
@@ -2447,7 +2458,7 @@ struct FlightySessionPageView: View {
     }
 
     private var attendanceList: some View {
-        let students = enrolledStudents
+        let students = attendanceListedStudents
         // Each row rounded UP to whole points, because that is how tall the
         // List makes its cells. Summing the raw fractions left the frame a
         // sliver short: the last divider was clipped, and the List kept a
@@ -2514,7 +2525,7 @@ struct FlightySessionPageView: View {
                 attendanceStats
                 ScrollView(showsIndicators: false) {
                     LazyVStack(spacing: 8) {
-                        ForEach(enrolledStudents) { student in
+                        ForEach(attendanceListedStudents) { student in
                             attendanceRow(student: student)
                         }
 
@@ -2865,19 +2876,27 @@ struct FlightySessionPageView: View {
         let rate = enrolledStudents.isEmpty ? 0 : Double(session.actualAttendeeIds.count) / Double(enrolledStudents.count)
 
         return HStack(spacing: 0) {
-            attendanceStat(
+            attendanceFilterStat(
                 value: "\(session.actualAttendeeIds.count)",
                 label: isChinese ? "到场" : "Present",
-                tint: AnyShapeStyle(Color.green)
-            )
+                tint: AnyShapeStyle(Color.green),
+                isActive: attendanceShowsPresentOnly,
+                identifier: "attendance.filter.present"
+            ) {
+                attendanceShowsPresentOnly.toggle()
+            }
 
             Divider().frame(height: 40)
 
-            attendanceStat(
+            attendanceFilterStat(
                 value: "\(enrolledStudents.count)",
                 label: isChinese ? "预期" : "Expected",
-                tint: AnyShapeStyle(HierarchicalShapeStyle.primary)
-            )
+                tint: AnyShapeStyle(HierarchicalShapeStyle.primary),
+                isActive: !attendanceShowsPresentOnly,
+                identifier: "attendance.filter.expected"
+            ) {
+                attendanceShowsPresentOnly = false
+            }
 
             Divider().frame(height: 40)
 
@@ -2889,6 +2908,29 @@ struct FlightySessionPageView: View {
         }
         .padding(.vertical, 14)
         .background(isBookSpread ? AnyShapeStyle(Color.clear) : AnyShapeStyle(.filmMaterial))
+    }
+
+    private func attendanceFilterStat(
+        value: String,
+        label: String,
+        tint: AnyShapeStyle,
+        isActive: Bool,
+        identifier: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            attendanceStat(value: value, label: label, tint: tint)
+                .padding(.vertical, 6)
+                .padding(.horizontal, 10)
+                .background {
+                    Capsule(style: .continuous)
+                        .fill(Color.primary.opacity(isActive ? 0.08 : 0))
+                }
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity)
+        .accessibilityIdentifier(identifier)
+        .accessibilityAddTraits(isActive ? .isSelected : [])
     }
 
     private func attendanceStat(value: String, label: String, tint: AnyShapeStyle) -> some View {

@@ -4,14 +4,18 @@ import SwiftUI
 /// "Skipped: <reason>", whatever it used is returned, its plan moves on.
 struct SkipSessionSheet: View {
     @Environment(\.dismiss) private var dismiss
+    var count: Int = 1
     let onSkip: (SkipReason) -> Void
     @State private var reason: SkipReason = .holiday
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(tr("Skip This Session", "跳过这节课")).font(.headline)
-            Text(tr("It stays on the calendar marked as skipped. Sessions it used go back to their balances, and its plan moves to the next session.",
-                    "它会以「已跳过」留在日历上。用掉的课时会退回，它的计划顺延到下一节课。"))
+            Text(count > 1 ? tr("Skip \(count) Sessions", "跳过 \(count) 节课") : tr("Skip This Session", "跳过这节课")).font(.headline)
+            Text(count > 1
+                 ? tr("They stay on the calendar marked as skipped. Sessions they used go back to their balances, and each plan moves to the next session.",
+                      "它们会以「已跳过」留在日历上。用掉的课时会退回，计划顺延到下一节课。")
+                 : tr("It stays on the calendar marked as skipped. Sessions it used go back to their balances, and its plan moves to the next session.",
+                      "它会以「已跳过」留在日历上。用掉的课时会退回，它的计划顺延到下一节课。"))
                 .font(.callout).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             Picker(tr("Reason", "原因"), selection: $reason) {
@@ -24,7 +28,7 @@ struct SkipSessionSheet: View {
                 Spacer()
                 Button(tr("Cancel", "取消"), role: .cancel) { dismiss() }
                     .keyboardShortcut(.cancelAction)
-                Button(tr("Skip Session", "跳过课程")) { onSkip(reason); dismiss() }
+                Button(count > 1 ? tr("Skip Sessions", "跳过课程") : tr("Skip Session", "跳过课程")) { onSkip(reason); dismiss() }
                     .keyboardShortcut(.defaultAction)
             }
         }
